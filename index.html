@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="行きたい場所を都道府県ごとに記録して、経路や予算を比べられる旅行リストサイトです。">
+<meta name="description" content="行きたい場所を都道府県ごとに記録して、経路や予算、しおり、割り勘を管理できる旅行リストサイトです。">
 <title>日本全国 旅行スポット図鑑 | TRAVEL ARCHIVE JAPAN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,7 @@ body{
 }
 .nav.scrolled .nav-brand, .nav.solid .nav-brand{color:var(--ink)}
 .nav-dot{width:8px;height:8px;border-radius:50%;background:#68c39b}
-.nav-links{display:flex;align-items:center;gap:12px}
+.nav-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .nav-link{
   color:rgba(255,255,255,.92);background:none;border:0;font:inherit;
   font-size:13px;font-weight:500;cursor:pointer;padding:6px 10px;border-radius:999px;
@@ -289,7 +289,7 @@ body{
   background:var(--surface);border:1px solid var(--line);border-radius:22px;
   padding:28px;box-shadow:var(--shadow-sm);
 }
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 .search-wrap{position:relative;flex:1;min-width:230px}
 .search-wrap input{
   width:100%;padding:12px 16px 12px 42px;
@@ -304,10 +304,13 @@ body{
   position:absolute;left:15px;top:50%;transform:translateY(-50%);
   font-size:14px;color:var(--muted);pointer-events:none;
 }
+.genre-chips{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;
+}
 .chip-btn{
   border:1px solid var(--line);background:#fff;color:var(--ink);
-  padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;
-  cursor:pointer;transition:.2s;
+  padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:.2s;font-family:inherit;
 }
 .chip-btn:hover{background:var(--accent-soft);border-color:#c2d4cc}
 .chip-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -329,7 +332,7 @@ body{
 .bulk-btn{
   border:1px solid var(--line);background:#fff;color:var(--ink);
   padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;
-  cursor:pointer;transition:.15s;
+  cursor:pointer;transition:.15s;font-family:inherit;
 }
 .bulk-btn:hover{background:var(--accent-soft);border-color:#c2d4cc}
 
@@ -369,6 +372,19 @@ body{
   font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;
   backdrop-filter:blur(6px);
 }
+.spot-genre-badge{
+  position:absolute;left:10px;bottom:8px;z-index:2;
+  background:rgba(16,46,36,.78);color:#fff;
+  font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;
+}
+.spot-media:not(.real)::before{
+  content:"イメージ写真";position:absolute;right:8px;bottom:8px;z-index:2;
+  font-size:10px;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:999px;
+}
+.spot-media.real::before{
+  content:"Wikipedia写真";position:absolute;right:8px;bottom:8px;z-index:2;
+  font-size:10px;color:#fff;background:rgba(26,71,56,.78);padding:2px 7px;border-radius:999px;
+}
 .spot-heart{
   position:absolute;top:10px;right:10px;z-index:2;
   width:34px;height:34px;border-radius:50%;border:0;
@@ -386,12 +402,10 @@ body{
 .spot-title{
   font-size:15.5px;font-weight:700;line-height:1.45;color:var(--ink);cursor:pointer;
 }
-.spot-custom{
-  display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:700;
-  color:var(--gold);background:var(--gold-soft);padding:2px 8px;border-radius:999px;
-}
+.wiki{font-size:12px;color:var(--muted);margin:0;line-height:1.55}
+.wiki a{color:var(--blue);font-weight:600}
 .spot-bottom{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:6px;
   padding-top:10px;border-top:1px solid #efede7;
 }
 .del-custom-btn{
@@ -401,14 +415,17 @@ body{
 .del-custom-btn:hover{background:var(--red-soft)}
 .map-btn{
   font-size:11.5px;font-weight:600;color:var(--blue);text-decoration:none;
-  background:var(--blue-soft);padding:5px 11px;border-radius:999px;
-  transition:.15s;display:inline-flex;align-items:center;gap:4px;margin-left:auto;
+  background:var(--blue-soft);padding:5px 10px;border-radius:999px;
+  transition:.15s;display:inline-flex;align-items:center;gap:4px;
 }
 .map-btn:hover{background:#dceaf3}
+.visit-btn{
+  font:inherit;font-size:11.5px;font-weight:700;border:1px solid var(--line);
+  background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;margin-right:auto;
+}
+.visit-btn.on{background:var(--gold-soft);color:var(--gold);border-color:var(--gold)}
 
-.spot-bottom{flex-wrap:wrap;justify-content:flex-end}
-.map-btn.route{margin-left:0}
-.route-all{display:block;padding:10px 15px;font-size:12.5px;font-weight:700;color:var(--blue);border-top:1px solid var(--line)}
+.route-all{display:block;padding:10px 15px;font-size:12.5px;font-weight:700;color:var(--blue);border-top:1px solid var(--line);text-decoration:none}
 
 .b-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;font-size:12px;font-weight:700;color:var(--muted)}
 .b-form input,.b-row input{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;width:100%}
@@ -417,6 +434,39 @@ body{
 .b-bar i{display:block;height:8px;border-radius:4px;background:var(--accent)}
 .b-bar i.over{background:var(--red)}
 @media(max-width:700px){.b-row{grid-template-columns:1fr 1fr}.b-bar{grid-column:1/-1}}
+
+/* Plan / Itinerary */
+.plan-day{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  margin:22px 0 8px;font-size:15px;padding-top:10px;border-top:1px solid var(--line);
+}
+.plan-day:first-child{margin-top:14px;border-top:0}
+.plan-day-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.plan-day a{font-size:12.5px;font-weight:700;color:var(--blue);text-decoration:none}
+.plan-row{display:grid;grid-template-columns:1fr 7.5em 8em 1.4fr;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #f0ede6;font-size:13.5px}
+.plan-row select,.plan-row input{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;width:100%;min-width:0;background:#fff}
+@media(max-width:700px){.plan-row{grid-template-columns:1fr 1fr}.plan-row strong,.plan-row .memo{grid-column:1/-1}}
+
+.route-suggestion{
+  background:var(--accent-soft);border:1px solid #c6dad0;border-radius:14px;
+  padding:14px 16px;margin:8px 0 12px;font-size:13px;
+}
+.route-suggestion-head{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;
+}
+.route-suggestion-steps{
+  display:grid;gap:6px;margin:8px 0;padding-left:0;list-style:none;
+}
+.route-suggestion-steps li{
+  background:#fff;border:1px solid #d7e4dd;border-radius:10px;padding:7px 12px;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.route-leg{font-size:11.5px;color:var(--muted)}
+.route-suggestion-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+.split-result{font-size:22px;font-weight:700;margin:16px 0 0;color:var(--accent-deep)}
+.meter{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:8px 0}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#5cc095);transition:width .35s ease}
 
 /* My Travel List */
 .list-panel{
@@ -445,11 +495,11 @@ body{
 .remove-btn:hover{background:var(--red-soft);color:var(--red)}
 .empty{color:var(--muted);font-size:13.5px;padding:30px 0;text-align:center;grid-column:1/-1}
 
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .btn-action{
   border:1px solid var(--line);background:#fff;color:var(--ink);
-  padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;
-  cursor:pointer;transition:.2s;
+  padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;
+  cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:6px;font-family:inherit;
 }
 .btn-action:hover{background:var(--accent-soft);border-color:#c2d4cc}
 .btn-action.primary{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -490,6 +540,25 @@ footer{
 }
 .footer-brand{color:#fff;font-size:16px;font-weight:700;letter-spacing:.12em;margin-bottom:8px}
 
+/* Print / PDF Area */
+#planPrintArea{display:none}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff!important;color:#111!important;font-size:12px}
+  body > *:not(#planPrintArea){display:none!important}
+  #planPrintArea{display:block!important;font-family:"Noto Sans JP",sans-serif}
+  .print-header{border-bottom:2px solid #1a4738;padding-bottom:10px;margin-bottom:16px}
+  .print-header h1{margin:0 0 4px;font-size:22px;color:#1a4738}
+  .print-meta{font-size:12px;color:#555}
+  .print-day{margin-top:16px;page-break-inside:avoid}
+  .print-day h2{font-size:15px;background:#eaf1ee;color:#102e24;padding:6px 10px;border-radius:6px;margin:0 0 8px}
+  .print-table{width:100%;border-collapse:collapse;font-size:12px}
+  .print-table th,.print-table td{border:1px solid #d5d1c8;padding:6px 8px;text-align:left;vertical-align:top}
+  .print-table th{background:#f6f4ef;width:12%}
+  .print-route{font-size:11px;color:#1c5b85;margin:6px 0 0}
+  .print-split{margin-top:20px;border-top:1px solid #ccc;padding-top:10px;font-size:12px;page-break-inside:avoid}
+}
+
 @media(max-width:900px){
   .regions{grid-template-columns:repeat(2,1fr)}
   .add-form{grid-template-columns:1fr 1fr}
@@ -497,27 +566,21 @@ footer{
   .add-form .btn-add{grid-column:1/-1}
 }
 @media(max-width:600px){
-  .nav{padding:12px 16px}
-  .nav-link{display:none}
-  .hero{min-height:74vh;padding:96px 18px 48px}
+  .nav{padding:12px 16px;flex-wrap:wrap;row-gap:6px}
+  .nav-links{width:100%;justify-content:space-between;gap:2px}
+  .nav-link{display:inline-block;font-size:12px;padding:6px}
+  .nav-pill{font-size:12px;padding:6px 10px}
+  .hero{min-height:74vh;padding:124px 18px 48px}
   .hero-stats{width:100%;min-width:0}
   .container{padding:36px 14px 88px}
-  .container.subpage{padding-top:80px}
+  .container.subpage{padding-top:112px}
+  .section{scroll-margin-top:108px}
   .regions{gap:10px}
   .region-card{aspect-ratio:4/4.6}
   .region-name{font-size:18px}
   .add-panel,.explorer-box,.list-panel{padding:18px}
   .add-form{grid-template-columns:1fr}
   .spots,.selected-groups{grid-template-columns:1fr}
-}
-@media(max-width:600px){
-  .nav{flex-wrap:wrap;row-gap:6px}
-  .nav-links{width:100%;justify-content:space-between;gap:2px}
-  .nav-link{display:inline-block;font-size:12px;padding:6px}
-  .nav-pill{font-size:12px;padding:6px 10px}
-  .hero{padding-top:124px}
-  .container.subpage{padding-top:112px}
-  .section{scroll-margin-top:108px}
   input,select{font-size:16px!important}
 }
 </style>
@@ -530,6 +593,8 @@ footer{
     <button type="button" class="nav-link" id="navExploreBtn">エリアから探す</button>
     <button type="button" class="nav-link" id="navListBtn">行きたいリスト</button>
     <button type="button" class="nav-link" id="navBudgetBtn">予算比較</button>
+    <button type="button" class="nav-link" id="navPlanBtn">しおり</button>
+    <button type="button" class="nav-link" id="navSplitBtn">割り勘</button>
     <button type="button" class="nav-pill" id="navSearchBtn">全国検索</button>
   </div>
 </nav>
@@ -542,7 +607,7 @@ footer{
       <div class="hero-copy">
         <div class="hero-kicker sans-en">MY TRAVEL ARCHIVE</div>
         <h1 class="serif">まだ見ぬ日本へ、<br>自分だけの旅図鑑。</h1>
-        <p class="hero-desc">行きたい日本の絶景・名所を、都道府県ごとに記録できます。気になった場所を追加して、自分だけの図鑑を作りましょう。</p>
+        <p class="hero-desc">行きたい日本の絶景・名所を、都道府県ごとに記録できます。ジャンル絞り込みやWikipedia連携、行った記録、割り勘計算、しおりの経路提案・PDF保存までこれひとつ。</p>
         <div class="hero-actions">
           <button type="button" class="btn-hero primary" id="heroExploreBtn">エリアから探す</button>
           <a href="#addSection" class="btn-hero ghost">＋ スポットを追加</a>
@@ -559,8 +624,12 @@ footer{
   <main class="container">
     <section class="section">
       <div class="add-panel">
-        <div class="field"><label for="originInput">出発地（経路の検索に使います）</label><input id="originInput" type="text" placeholder="例：大阪駅、札幌駅"></div>
-        <div class="actions"><button type="button" class="btn-action" id="exportBtn">リストを保存</button><label class="btn-action">リストを読み込む<input type="file" id="importFile" accept=".json" hidden></label></div>
+        <div class="field"><label for="originInput">出発地（経路の検索・提案に使います）</label><input id="originInput" type="text" placeholder="例：東京駅、大阪駅、札幌駅"></div>
+        <div class="actions">
+          <button type="button" class="btn-action primary" id="exportBtn">バックアップを保存（JSON）</button>
+          <label class="btn-action">バックアップを読み込む<input type="file" id="importFile" accept=".json" hidden></label>
+        </div>
+        <p class="add-hint">※選んだ場所・追加した場所・しおり・行った記録をまとめてJSONファイルで保存でき、別の端末へ移せます。</p>
       </div>
     </section>
 
@@ -643,6 +712,26 @@ footer{
           <label class="toggle-pill"><input id="selectedOnly" type="checkbox">選択済みだけ表示</label>
           <input id="customOnly" type="checkbox" hidden>
         </div>
+        <div class="genre-chips" id="genreChips" role="group" aria-label="ジャンルで絞り込む">
+          <button type="button" class="chip-btn active" data-genre="">すべて</button>
+          <button type="button" class="chip-btn" data-genre="絶景">絶景</button>
+          <button type="button" class="chip-btn" data-genre="神社仏閣">神社仏閣</button>
+          <button type="button" class="chip-btn" data-genre="城">城</button>
+          <button type="button" class="chip-btn" data-genre="海">海</button>
+          <button type="button" class="chip-btn" data-genre="温泉">温泉</button>
+          <button type="button" class="chip-btn" data-genre="歴史・街並み">歴史・街並み</button>
+          <button type="button" class="chip-btn" data-genre="その他">その他</button>
+        </div>
+        <select id="genre" hidden>
+          <option value="">すべて</option>
+          <option value="絶景">絶景</option>
+          <option value="神社仏閣">神社仏閣</option>
+          <option value="城">城</option>
+          <option value="海">海</option>
+          <option value="温泉">温泉</option>
+          <option value="歴史・街並み">歴史・街並み</option>
+          <option value="その他">その他</option>
+        </select>
         <div class="spot-banner">
           <span id="spotBannerText"><strong>0</strong>件表示中（選択済み <strong>0</strong>件）</span>
           <div class="bulk-actions">
@@ -694,13 +783,62 @@ footer{
         <div class="actions">
           <button type="button" class="btn-action primary" id="copyBtn">選択リストをコピー</button>
           <button type="button" class="btn-action" id="csvBtn">CSVで保存</button>
+          <button type="button" class="btn-action" id="exportBtnList">バックアップを保存（JSON）</button>
+          <label class="btn-action">バックアップを読み込む<input type="file" id="importFileList" accept=".json" hidden></label>
           <button type="button" class="btn-action danger" id="clearBtn">すべて解除</button>
         </div>
         <p class="footnote">※選択内容および追加したスポットは、このブラウザに自動保存されます。観光地の営業状況・アクセス情報は、旅行前に公式情報をご確認ください。</p>
       </div>
     </section>
+
+    <section class="section" id="nearSection">
+      <div class="section-head"><div>
+        <h2 class="sec-title serif">近くの場所</h2>
+        <p class="sec-sub">選んだ場所と同じ県や、隣の県にある登録済みの場所です。一緒に回る候補にどうぞ。</p>
+      </div></div>
+      <div class="list-panel"><div id="nearBox" class="selected-groups"></div></div>
+    </section>
+
+    <section class="section" id="planSection">
+      <div class="section-head"><div>
+        <h2 class="sec-title serif">旅のしおり</h2>
+        <p class="sec-sub">行きたい場所を日ごとに分けて、時間・メモ・おすすめ経路の提案・PDF保存ができます。</p>
+      </div></div>
+      <div class="list-panel">
+        <div class="field"><label for="planTitle">旅のタイトル</label><input id="planTitle" type="text" placeholder="例：京都2泊3日"></div>
+        <div id="planBox"></div>
+        <div class="actions">
+          <button type="button" class="btn-action primary" id="planPdfBtn">📄 PDF保存 / 印刷</button>
+          <button type="button" class="btn-action" id="planCopyBtn">しおりをコピー</button>
+          <button type="button" class="btn-action" id="planSortBtn">時間順に並べ替え</button>
+        </div>
+        <p class="footnote">※PDF保存は、開いた印刷画面で送信先を「PDFに保存」にしてください。A4サイズで見やすく出力されます。</p>
+      </div>
+    </section>
+
+    <section class="section" id="splitSection">
+      <div class="section-head"><div><h2 class="sec-title serif">割り勘の計算</h2><p class="sec-sub">みんなで分ける費用を入れると、1人分がわかります。</p></div></div>
+      <div class="list-panel">
+        <div class="b-form" id="splitForm">
+          <label>人数<input id="sN" type="number" min="1" value="2"></label>
+          <label>宿代の合計（円）<input class="share" type="number" min="0"></label>
+          <label>レンタカー代（円）<input class="share" type="number" min="0"></label>
+          <label>ガソリン・高速代（円）<input class="share" type="number" min="0"></label>
+          <label>その他の共有費（円）<input class="share" type="number" min="0"></label>
+          <label>1人ずつの交通費（円）<input id="sOwn" type="number" min="0"></label>
+        </div>
+        <p id="splitResult" class="split-result"></p>
+      </div>
+    </section>
+
+    <section class="section" id="recordSection">
+      <div class="section-head"><div><h2 class="sec-title serif">行った記録</h2><p class="sec-sub">スポットの「行った？」を押すと記録され、都道府県の制覇率が出ます。</p></div></div>
+      <div class="list-panel" id="record"></div>
+    </section>
   </main>
 </div>
+
+<div id="planPrintArea" aria-hidden="true"></div>
 
 <div class="fab hidden" id="fabBar">
   <span id="fabText">0件選択中</span>
@@ -715,54 +853,79 @@ footer{
 
 <script>
 const baseData = [
-  ["北海道","北海道",[]],
-  ["東北","青森県",[]],
-  ["東北","岩手県",[]],
-  ["東北","宮城県",[]],
-  ["東北","秋田県",[]],
-  ["東北","山形県",[]],
-  ["東北","福島県",[]],
-  ["関東","茨城県",[]],
-  ["関東","栃木県",[]],
-  ["関東","群馬県",[]],
-  ["関東","埼玉県",[]],
-  ["関東","千葉県",[]],
-  ["関東","東京都",[]],
-  ["関東","神奈川県",[]],
-  ["中部","新潟県",[]],
-  ["中部","富山県",[]],
-  ["中部","石川県",[]],
-  ["中部","福井県",[]],
-  ["中部","山梨県",[]],
-  ["中部","長野県",[]],
-  ["中部","岐阜県",[]],
-  ["中部","静岡県",[]],
-  ["中部","愛知県",[]],
-  ["近畿","三重県",[]],
-  ["近畿","滋賀県",[]],
-  ["近畿","京都府",[]],
-  ["近畿","大阪府",[]],
-  ["近畿","兵庫県",[]],
-  ["近畿","奈良県",[]],
-  ["近畿","和歌山県",[]],
-  ["中国","鳥取県",[]],
-  ["中国","島根県",[]],
-  ["中国","岡山県",[]],
-  ["中国","広島県",[]],
-  ["中国","山口県",[]],
-  ["四国","徳島県",[]],
-  ["四国","香川県",[]],
-  ["四国","愛媛県",[]],
-  ["四国","高知県",[]],
-  ["九州・沖縄","福岡県",[]],
-  ["九州・沖縄","佐賀県",[]],
-  ["九州・沖縄","長崎県",[]],
-  ["九州・沖縄","熊本県",[]],
-  ["九州・沖縄","大分県",[]],
-  ["九州・沖縄","宮崎県",[]],
-  ["九州・沖縄","鹿児島県",[]],
-  ["九州・沖縄","沖縄県",[]]
+  ["北海道","北海道",["さっぽろ時計台","北海道神宮","函館山","五稜郭公園","小樽運河","富良野・ファーム富田","美瑛・青い池","知床五湖","阿寒湖"]],
+  ["東北","青森県",["弘前城","奥入瀬渓流","十和田湖","三内丸山遺跡","大間崎"]],
+  ["東北","岩手県",["中尊寺金色堂","小岩井農場","浄土ヶ浜","龍泉洞"]],
+  ["東北","宮城県",["松島","瑞巌寺","仙台城跡","蔵王のお釜","秋保温泉"]],
+  ["東北","秋田県",["角館武家屋敷","田沢湖","男鹿半島","乳頭温泉郷"]],
+  ["東北","山形県",["銀山温泉","山寺（立石寺）","蔵王樹氷","羽黒山五重塔"]],
+  ["東北","福島県",["鶴ヶ城","大内宿","五色沼","猪苗代湖"]],
+  ["関東","茨城県",["国営ひたち海浜公園","袋田の滝","偕楽園","大洗磯前神社"]],
+  ["関東","栃木県",["日光東照宮","華厳の滝","中禅寺湖","鬼怒川温泉","あしかがフラワーパーク"]],
+  ["関東","群馬県",["草津温泉","伊香保温泉","富岡製糸場","尾瀬ヶ原"]],
+  ["関東","埼玉県",["川越・蔵造りの町並み","長瀞渓谷","三峯神社"]],
+  ["関東","千葉県",["成田山新勝寺","犬吠埼","鴨川シーワールド","濃溝の滝"]],
+  ["関東","東京都",["浅草寺","明治神宮","東京タワー","渋谷スカイ","高尾山","上野恩賜公園"]],
+  ["関東","神奈川県",["箱根神社","鎌倉大仏","鶴岡八幡宮","江の島","横浜中華街"]],
+  ["中部","新潟県",["清津峡渓谷","佐渡金山","弥彦神社","星峠の棚田"]],
+  ["中部","富山県",["黒部ダム","立山黒部アルペンルート","雨晴海岸","五箇山合掌造り集落"]],
+  ["中部","石川県",["兼六園","金沢城公園","ひがし茶屋街","千里浜なぎさドライブウェイ","近江町市場"]],
+  ["中部","福井県",["東尋坊","永平寺","丸岡城","恐竜博物館"]],
+  ["中部","山梨県",["河口湖","忍野八海","新倉山浅間公園","昇仙峡"]],
+  ["中部","長野県",["松本城","善光寺","上高地","白川郷ではなく妻籠宿","地獄谷野猿公苑","軽井沢"]],
+  ["中部","岐阜県",["白川郷","飛騨高山・古い町並み","下呂温泉","岐阜城"]],
+  ["中部","静岡県",["三保松原","白糸の滝","熱海温泉","大室山","駿府城公園"]],
+  ["中部","愛知県",["名古屋城","犬山城","熱田神宮","ジブリパーク"]],
+  ["近畿","三重県",["伊勢神宮","おかげ横丁","夫婦岩","鬼ヶ城","長島スパーランド"]],
+  ["近畿","滋賀県",["彦根城","琵琶湖","白鬚神社","比叡山延暦寺"]],
+  ["近畿","京都府",["清水寺","伏見稲荷大社","金閣寺","嵐山・竹林の小径","天橋立","平等院鳳凰堂"]],
+  ["近畿","大阪府",["大阪城","道頓堀","通天閣","住吉大社","万博記念公園"]],
+  ["近畿","兵庫県",["姫路城","城崎温泉","有馬温泉","竹田城跡","明石海峡大橋"]],
+  ["近畿","奈良県",["東大寺","奈良公園","春日大社","法隆寺","吉野山"]],
+  ["近畿","和歌山県",["高野山","那智の滝","熊野本宮大社","白良浜","アドベンチャーワールド"]],
+  ["中国","鳥取県",["鳥取砂丘","白兎神社","水木しげるロード","三徳山投入堂"]],
+  ["中国","島根県",["出雲大社","松江城","石見銀山","宍道湖"]],
+  ["中国","岡山県",["倉敷美観地区","岡山後楽園","岡山城","吉備津神社"]],
+  ["中国","広島県",["厳島神社","原爆ドーム","平和記念公園","尾道","しまなみ海道"]],
+  ["中国","山口県",["角島大橋","元乃隅神社","秋吉台","錦帯橋","松下村塾"]],
+  ["四国","徳島県",["鳴門の渦潮","祖谷のかずら橋","大塚国際美術館","眉山"]],
+  ["四国","香川県",["金刀比羅宮","栗林公園","直島","父母ヶ浜","丸亀城"]],
+  ["四国","愛媛県",["道後温泉","松山城","下灘駅","今治城"]],
+  ["四国","高知県",["桂浜","四万十川","高知城","仁淀川","室戸岬"]],
+  ["九州・沖縄","福岡県",["太宰府天満宮","門司港レトロ","糸島・桜井二見ヶ浦","宮地嶽神社","福岡タワー"]],
+  ["九州・沖縄","佐賀県",["吉野ヶ里遺跡","祐徳稲荷神社","唐津城","嬉野温泉"]],
+  ["九州・沖縄","長崎県",["グラバー園","大浦天主堂","軍艦島","稲佐山","ハウステンボス"]],
+  ["九州・沖縄","熊本県",["熊本城","阿蘇山","黒川温泉","上色見熊野座神社"]],
+  ["九州・沖縄","大分県",["別府温泉","由布院温泉","九重“夢”大吊橋","宇佐神宮"]],
+  ["九州・沖縄","宮崎県",["高千穂峡","青島神社","鵜戸神宮","サンメッセ日南"]],
+  ["九州・沖縄","鹿児島県",["桜島","屋久島","仙巌園","指宿温泉","霧島神宮"]],
+  ["九州・沖縄","沖縄県",["美ら海水族館","首里城","古宇利島","万座毛","国際通り","竹富島"]]
 ];
+
+// 長野県の typo 補正
+baseData.forEach(row => {
+  row[2] = row[2].map(s => s === "白川郷ではなく妻籠宿" ? "妻籠宿" : s);
+});
+
+// 47都道府県の代表座標（Wikipediaから座標が取れない場合のフォールバック）
+const prefCoords = {
+  "北海道":[43.0642,141.3469],"青森県":[40.8244,140.7400],"岩手県":[39.7036,141.1527],
+  "宮城県":[38.2682,140.8694],"秋田県":[39.7186,140.1024],"山形県":[38.2404,140.3633],
+  "福島県":[37.7503,140.4676],"茨城県":[36.3418,140.4468],"栃木県":[36.5657,139.8836],
+  "群馬県":[36.3907,139.0604],"埼玉県":[35.8570,139.6489],"千葉県":[35.6047,140.1233],
+  "東京都":[35.6812,139.7671],"神奈川県":[35.4478,139.6425],"新潟県":[37.9022,139.0236],
+  "富山県":[36.6953,137.2113],"石川県":[36.5947,136.6256],"福井県":[36.0652,136.2219],
+  "山梨県":[35.6642,138.5684],"長野県":[36.6513,138.1810],"岐阜県":[35.3912,136.7223],
+  "静岡県":[34.9769,138.3831],"愛知県":[35.1802,136.9066],"三重県":[34.7303,136.5086],
+  "滋賀県":[35.0045,135.8686],"京都府":[35.0211,135.7556],"大阪府":[34.6863,135.5200],
+  "兵庫県":[34.6913,135.1830],"奈良県":[34.6851,135.8327],"和歌山県":[34.2260,135.1675],
+  "鳥取県":[35.5039,134.2377],"島根県":[35.4723,133.0505],"岡山県":[34.6618,133.9344],
+  "広島県":[34.3963,132.4594],"山口県":[34.1861,131.4706],"徳島県":[34.0658,134.5593],
+  "香川県":[34.3401,134.0434],"愛媛県":[33.8416,132.7657],"高知県":[33.5597,133.5311],
+  "福岡県":[33.6064,130.4183],"佐賀県":[33.2494,130.2988],"長崎県":[32.7448,129.8737],
+  "熊本県":[32.7898,130.7417],"大分県":[33.2382,131.6126],"宮崎県":[31.9111,131.4239],
+  "鹿児島県":[31.5602,130.5581],"沖縄県":[26.2124,127.6809]
+};
 
 function safeLoadJSON(key, fallback) {
   try {
@@ -775,8 +938,12 @@ function safeLoadJSON(key, fallback) {
 
 let customSpots = safeLoadJSON("travelCustomSpots", []);
 let chosen = new Set(safeLoadJSON("travelChosen", []));
-
 let origin = safeLoadJSON("travelOrigin", "");
+let visited = new Set(safeLoadJSON("travelVisited", []));
+let plan = safeLoadJSON("travelPlan", {});
+let fares = safeLoadJSON("travelFares", {});
+let daySuggestions = {}; // day番号 -> 提案結果キャッシュ
+
 const keyOf = (p, s) => p + "|" + s;
 const has = (p, s) => chosen.has(keyOf(p, s));
 const splitKey = k => { const i = k.indexOf("|"); return [k.slice(0, i), k.slice(i + 1)]; };
@@ -784,27 +951,27 @@ const routeUrl = (dest, pts) => "https://www.google.com/maps/dir/?api=1" + (orig
   "&destination=" + encodeURIComponent(dest) + (pts && pts.length ? "&waypoints=" + encodeURIComponent(pts.join("|")) : "");
 
 const regionMeta = {
-  "北海道": { en:"Hokkaido", photo:"photo-1506744038136-46273834b3fb" }, // 雄大な山と湖の自然風景
-  "東北":   { en:"Tohoku",   photo:"photo-1470071459604-3b5ec3a7fe05" }, // 霧の山並みと森
-  "関東":   { en:"Kanto",    photo:"photo-1540959733332-eab4deabeeaf" }, // 東京・関東
-  "中部":   { en:"Chubu",    photo:"photo-1490806843957-31f4c9a91c65" }, // 富士山と自然
-  "近畿":   { en:"Kinki",    photo:"photo-1493976040374-85c8e12f0c0e" }, // 京都・寺社
-  "中国":   { en:"Chugoku",  photo:"photo-1501785888041-af3ef285b470" }, // 穏やかな湖と山
-  "四国":   { en:"Shikoku",  photo:"photo-1470252649378-9c29740c9fa8" }, // 自然の朝焼け
-  "九州・沖縄": { en:"Kyushu & Okinawa", photo:"photo-1507525428034-b723cf961d3e" } // 海と砂浜
+  "北海道": { en:"Hokkaido", photo:"photo-1506744038136-46273834b3fb" },
+  "東北":   { en:"Tohoku",   photo:"photo-1470071459604-3b5ec3a7fe05" },
+  "関東":   { en:"Kanto",    photo:"photo-1540959733332-eab4deabeeaf" },
+  "中部":   { en:"Chubu",    photo:"photo-1490806843957-31f4c9a91c65" },
+  "近畿":   { en:"Kinki",    photo:"photo-1493976040374-85c8e12f0c0e" },
+  "中国":   { en:"Chugoku",  photo:"photo-1501785888041-af3ef285b470" },
+  "四国":   { en:"Shikoku",  photo:"photo-1470252649378-9c29740c9fa8" },
+  "九州・沖縄": { en:"Kyushu & Okinawa", photo:"photo-1507525428034-b723cf961d3e" }
 };
 
 const prefPhotos = [
-  "photo-1528164344705-47542687000d","photo-1490806843957-31f4c9a91c65",
-  "photo-1545569341-9eb8b30979d9","photo-1478436127897-769e1b3f0f36",
-  "photo-1501785888041-af3ef285b470","photo-1506744038136-46273834b3fb",
-  "photo-1470071459604-3b5ec3a7fe05","photo-1464822759023-fed622ff2c3b",
-  "photo-1500530855697-b586d89ba3ee","photo-1470770841072-f978cf4d019e"
+  "photo-1506744038136-46273834b3fb","photo-1470071459604-3b5ec3a7fe05",
+  "photo-1501785888041-af3ef285b470","photo-1464822759023-fed622ff2c3b",
+  "photo-1470770841072-f978cf4d019e","photo-1500530855697-b586d89ba3ee",
+  "photo-1507525428034-b723cf961d3e","photo-1478436127897-769e1b3f0f36",
+  "photo-1545569341-9eb8b30979d9","photo-1528164344705-47542687000d"
 ];
 
-// ジャンル別の写真リスト（京都や渋谷などの写真が自然スポットに出ないように分類）
+// ジャンル別の厳密な写真プール（札幌などに渋谷の写真が出ないよう分離）
 const spotPhotoCategories = {
-  nature: [ // 山・森・渓谷・高原・公園・滝など
+  "絶景": [
     "photo-1506744038136-46273834b3fb",
     "photo-1470071459604-3b5ec3a7fe05",
     "photo-1464822759023-fed622ff2c3b",
@@ -812,54 +979,69 @@ const spotPhotoCategories = {
     "photo-1500530855697-b586d89ba3ee",
     "photo-1501785888041-af3ef285b470"
   ],
-  sea: [ // 海・岬・島・浜・海岸・運河・橋など
+  "海": [
     "photo-1507525428034-b723cf961d3e",
     "photo-1518837695005-2083093ee35b",
     "photo-1501785888041-af3ef285b470"
   ],
-  shrine: [ // 神社・寺・大社・鳥居など
+  "神社仏閣": [
     "photo-1478436127897-769e1b3f0f36",
     "photo-1528164344705-47542687000d",
-    "photo-1545569341-9eb8b30979d9"
+    "photo-1493976040374-85c8e12f0c0e"
   ],
-  castle: [ // 城・遺跡・歴史的建造物など
+  "城": [
     "photo-1545569341-9eb8b30979d9",
     "photo-1528164344705-47542687000d"
   ],
-  city: [ // 駅・街・展望台など都市・施設系
+  "温泉": [
+    "photo-1540541338287-41700207dee6",
+    "photo-1470071459604-3b5ec3a7fe05",
+    "photo-1501785888041-af3ef285b470"
+  ],
+  "歴史・街並み": [
+    "photo-1493976040374-85c8e12f0c0e",
+    "photo-1528164344705-47542687000d",
+    "photo-1545569341-9eb8b30979d9"
+  ],
+  "東京都市": [
     "photo-1540959733332-eab4deabeeaf",
     "photo-1503899036084-c55cdd92da26"
+  ],
+  "その他": [
+    "photo-1470770841072-f978cf4d019e",
+    "photo-1500530855697-b586d89ba3ee"
   ]
 };
 
-const regions = [...new Set(baseData.map(x => x[0]))];
-// 以前の保存形式（名前だけ）を「都道府県|名前」に変換
-chosen = new Set([...chosen].flatMap(k => k.includes("|") ? [k] :
-  getCombinedData().filter(x => x[2].includes(k)).map(x => keyOf(x[1], k))));
-let currentView = "home";
-let region = "", pref = "", mode = "normal";
-const $ = id => document.getElementById(id);
+function genreOf(n) {
+  if (/神社|寺|大社|神宮|不動尊|鳥居|観音|稲荷|満宮|金色堂|天主堂|大仏|延暦寺|金刀比羅宮/.test(n)) return "神社仏閣";
+  if (/城(?!ヶ)|五稜郭/.test(n)) return "城";
+  if (/温泉|地獄谷|乳頭温泉/.test(n)) return "温泉";
+  if (/海|岬|島|浜|崎|浦|桟橋|渦潮|運河|松島|天橋立|砂丘|水族館|白良浜|万座毛/.test(n)) return "海";
+  if (/山|岳|峰|高原|湖|池|滝|渓|峡|洞|林|川|原|丘|棚田|樹氷|公園|展望|庭園|兼六園|後楽園|偕楽園|栗林公園|上高地|尾瀬/.test(n)) return "絶景";
+  if (/時計台|遺跡|古墳|製糸場|学校|塾|屋敷|金山|石見銀山|茶屋街|美観地区|炭鉱|白川郷|大内宿|妻籠宿|レトロ|町並み|横丁|グラバー園|原爆ドーム/.test(n)) return "歴史・街並み";
+  return "その他";
+}
 
-function getSpotPhotoUrl(name) {
-  let cat = "nature";
-  if (/神社|寺|大社|神宮|不動尊|鳥居|観音|祈願所|妙立寺|久遠寺|金色堂|満宮/.test(name)) {
-    cat = "shrine";
-  } else if (/城|遺跡|古墳|製糸場|学校|炭鉱|武家屋敷|松下村塾|金山/.test(name)) {
-    cat = "castle";
-  } else if (/海|岬|島|浜|海岸|桟橋|砂丘|渦潮|浦|運河|松原|橋/.test(name)) {
-    cat = "sea";
-  } else if (/駅|街|センター|通天閣|水族館|鉄道|ロープウェイ|展望|駐車場/.test(name)) {
-    cat = "city";
-  } else {
-    cat = "nature";
+function getSpotPhotoUrl(name, prefName) {
+  let g = genreOf(name);
+  // 渋谷・東京タワーなどの都市写真は東京都の該当スポットのみで使用
+  if (prefName === "東京都" && /渋谷|東京タワー|浅草|上野/.test(name)) {
+    g = "東京都市";
   }
-  const pool = spotPhotoCategories[cat];
+  const pool = spotPhotoCategories[g] || spotPhotoCategories["絶景"];
   let hash = 0;
   for (let i = 0; i < name.length; i++) {
     hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
   }
   return `https://images.unsplash.com/${pool[hash % pool.length]}?auto=format&fit=crop&w=700&q=78`;
 }
+
+const regions = [...new Set(baseData.map(x => x[0]))];
+let currentView = "home";
+let region = "", pref = "", mode = "normal";
+const $ = id => document.getElementById(id);
+const esc = v => String(v || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 function getCombinedData() {
   return baseData.map(([r, p, spots]) => {
@@ -869,9 +1051,6 @@ function getCombinedData() {
 }
 function isCustomSpot(p, name) {
   return customSpots.some(c => c.pref === p && c.name === name);
-}
-function findPrefBySpot(s) {
-  return getCombinedData().find(x => x[2].includes(s))?.[1] || "";
 }
 function findRegionByPref(p) {
   return baseData.find(x => x[1] === p)?.[0] || "";
@@ -883,6 +1062,12 @@ function showToast(msg) {
   clearTimeout(t._timer);
   t._timer = setTimeout(() => t.classList.remove("show"), 2400);
 }
+function persist() {
+  try {
+    localStorage.setItem("travelCustomSpots", JSON.stringify(customSpots));
+    localStorage.setItem("travelChosen", JSON.stringify([...chosen]));
+  } catch(e){}
+}
 function saveChosen() {
   try { localStorage.setItem("travelChosen", JSON.stringify([...chosen])); } catch(e){}
   render();
@@ -891,6 +1076,16 @@ function saveCustom() {
   try { localStorage.setItem("travelCustomSpots", JSON.stringify(customSpots)); } catch(e){}
   render();
 }
+function saveVisited() {
+  try { localStorage.setItem("travelVisited", JSON.stringify([...visited])); } catch(e){}
+}
+function savePlan() {
+  try { localStorage.setItem("travelPlan", JSON.stringify(plan)); } catch(e){}
+}
+
+// 以前の形式（名前のみ）を「都道府県|名前」へ変換
+chosen = new Set([...chosen].flatMap(k => k.includes("|") ? [k] :
+  getCombinedData().filter(x => x[2].includes(k)).map(x => keyOf(x[1], k))));
 
 function switchView(viewName) {
   currentView = viewName;
@@ -928,10 +1123,7 @@ $("addSpotForm").addEventListener("submit", e => {
 
   customSpots.push({ region: r, pref: p, name });
   if ($("addAndSelect").checked) chosen.add(keyOf(p, name));
-  try {
-    localStorage.setItem("travelCustomSpots", JSON.stringify(customSpots));
-    localStorage.setItem("travelChosen", JSON.stringify([...chosen]));
-  } catch(err){}
+  persist();
 
   $("addName").value = "";
   mode = "normal";
@@ -1030,13 +1222,80 @@ function getVisibleSpots() {
   const q = $("search").value.trim().toLowerCase();
   const only = $("selectedOnly").checked;
   const customOnly = $("customOnly").checked;
+  const gVal = $("genre").value;
   return getTargetSpots().filter(({ p, s }) => {
     if (q && !s.toLowerCase().includes(q) && !p.toLowerCase().includes(q)) return false;
     if (only && !has(p, s)) return false;
     if (customOnly && !isCustomSpot(p, s)) return false;
+    if (gVal && genreOf(s) !== gVal) return false;
     return true;
   });
 }
+
+// Wikipedia API 連携（要約・写真・座標）
+const wikiCache = {};
+async function fetchWikiSummary(name) {
+  if (wikiCache[name] !== undefined) return wikiCache[name];
+  try {
+    const clean = name.split("・")[0].replace(/[（(].*?[)）]/g, "").trim();
+    const res = await fetch("https://ja.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(clean));
+    if (res.ok) {
+      const d = await res.json();
+      if (d && d.type === "standard") {
+        wikiCache[name] = d;
+        return d;
+      }
+    }
+    // 完全一致しない場合は検索APIにフォールバック
+    const sRes = await fetch("https://ja.wikipedia.org/w/api.php?action=query&list=search&srsearch=" + encodeURIComponent(clean) + "&srlimit=1&format=json&origin=*");
+    if (sRes.ok) {
+      const sData = await sRes.json();
+      const hit = sData?.query?.search?.[0]?.title;
+      if (hit) {
+        const res2 = await fetch("https://ja.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(hit));
+        if (res2.ok) {
+          const d2 = await res2.json();
+          if (d2 && d2.type === "standard") {
+            wikiCache[name] = d2;
+            return d2;
+          }
+        }
+      }
+    }
+  } catch(e){}
+  wikiCache[name] = null;
+  return null;
+}
+
+const seen = new IntersectionObserver(entries => entries.forEach(async e => {
+  if (!e.isIntersecting) return;
+  seen.unobserve(e.target);
+  const card = e.target;
+  const titleEl = card.querySelector(".spot-title");
+  if (!titleEl) return;
+  const d = await fetchWikiSummary(titleEl.textContent.trim());
+  if (!d) return;
+  if (d.thumbnail?.source) {
+    const img = card.querySelector(".spot-media img");
+    if (img) {
+      img.src = d.thumbnail.source;
+      card.querySelector(".spot-media").classList.add("real");
+    }
+  }
+  const row = card.querySelector(".spot-title-row");
+  if (row && !row.querySelector(".wiki") && d.extract) {
+    const pEl = document.createElement("p");
+    pEl.className = "wiki";
+    pEl.textContent = d.extract.slice(0, 70) + "… ";
+    const a = document.createElement("a");
+    a.href = d.content_urls?.desktop?.page || ("https://ja.wikipedia.org/wiki/" + encodeURIComponent(d.title));
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.textContent = "Wikipedia";
+    pEl.append(a);
+    row.append(pEl);
+  }
+}), { rootMargin: "200px" });
 
 function renderSpots() {
   $("spotHeading").textContent = mode === "all" ? "全国スポット検索" : `${pref}の観光名所`;
@@ -1045,7 +1304,8 @@ function renderSpots() {
   $("spotBannerText").innerHTML = `<strong>${list.length}</strong>件表示中（選択済み <strong>${selectedInList}</strong>件）`;
 
   if (!list.length) {
-    $("spots").innerHTML = getTargetSpots().length ? '<div class="empty">条件に該当する観光名所はありません。</div>'
+    $("spots").innerHTML = getTargetSpots().length
+      ? '<div class="empty">条件に該当する観光名所はありません。</div>'
       : '<div class="empty">まだスポットがありません。<br><button type="button" class="btn-add" onclick="goAdd()">＋ スポットを追加</button></div>';
     return;
   }
@@ -1053,29 +1313,33 @@ function renderSpots() {
   $("spots").innerHTML = list.map(({ p, s }) => {
     const isChecked = has(p, s);
     const isCustom = isCustomSpot(p, s);
+    const isVisited = visited.has(keyOf(p, s));
+    const g = genreOf(s);
     const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p + " " + s)}`;
     const encoded = encodeURIComponent(keyOf(p, s));
     const rawName = encodeURIComponent(s);
     return `<div class="spot-card ${isChecked ? "checked" : ""}">
       <div class="spot-media" data-toggle-spot="${encoded}">
-        <img src="${getSpotPhotoUrl(s)}" alt="${s}" loading="lazy">
-        <span class="spot-pref-badge">${p}</span>
+        <img src="${getSpotPhotoUrl(s, p)}" alt="${esc(s)}" loading="lazy">
+        <span class="spot-pref-badge">${esc(p)}</span>
+        <span class="spot-genre-badge">${esc(g)}</span>
         <button type="button" class="spot-heart ${isChecked ? "active" : ""}" aria-label="選択切り替え" data-toggle-spot="${encoded}">${isChecked ? "♥" : "♡"}</button>
       </div>
       <div class="spot-body">
         <div class="spot-title-row">
-          <div class="spot-title" data-toggle-spot="${encoded}">${s}</div>
-          
+          <div class="spot-title" data-toggle-spot="${encoded}">${esc(s)}</div>
         </div>
         <div class="spot-bottom">
+          <button type="button" class="visit-btn ${isVisited ? "on" : ""}" data-visit="${encoded}">${isVisited ? "✓ 行った" : "行った？"}</button>
           ${isCustom ? `<button type="button" class="del-custom-btn" data-del-pref="${encodeURIComponent(p)}" data-del-name="${rawName}">削除</button>` : ''}
           <a class="map-btn" href="${mapUrl}" target="_blank" rel="noopener">📍 地図</a>
-          <a class="map-btn route" href="${routeUrl(p + " " + s)}" target="_blank" rel="noopener">🚃 経路</a>
-          <a class="map-btn route" href="https://www.google.com/search?q=${encodeURIComponent((origin ? origin + "から " : "") + p + " " + s + " 行き方 料金")}" target="_blank" rel="noopener">🔎 行き方を検索</a>
+          <a class="map-btn" href="${routeUrl(p + " " + s)}" target="_blank" rel="noopener">🚃 経路</a>
         </div>
       </div>
     </div>`;
   }).join("");
+
+  $("spots").querySelectorAll(".spot-card").forEach(card => seen.observe(card));
 
   document.querySelectorAll("[data-toggle-spot]").forEach(el => {
     el.onclick = e => {
@@ -1092,12 +1356,32 @@ function renderSpots() {
       const name = decodeURIComponent(btn.dataset.delName);
       customSpots = customSpots.filter(c => !(c.pref === p && c.name === name));
       chosen.delete(keyOf(p, name));
-      try { localStorage.setItem("travelChosen", JSON.stringify([...chosen])); } catch(err){}
+      persist();
       saveCustom();
       showToast(`「${name}」を削除しました`);
     };
   });
 }
+
+$("spots").addEventListener("click", e => {
+  const b = e.target.closest("[data-visit]");
+  if (!b) return;
+  const k = decodeURIComponent(b.dataset.visit);
+  if (visited.has(k)) visited.delete(k); else visited.add(k);
+  saveVisited();
+  b.classList.toggle("on", visited.has(k));
+  b.textContent = visited.has(k) ? "✓ 行った" : "行った？";
+  renderRecord();
+});
+
+// ジャンルチップ連動
+$("genreChips").addEventListener("click", e => {
+  const btn = e.target.closest("[data-genre]");
+  if (!btn) return;
+  $("genreChips").querySelectorAll("[data-genre]").forEach(b => b.classList.toggle("active", b === btn));
+  $("genre").value = btn.dataset.genre;
+  renderSpots();
+});
 
 function renderSelected() {
   const data = getCombinedData();
@@ -1128,15 +1412,16 @@ function renderSelected() {
 
   $("selectedList").innerHTML = keys.map(key => {
     const items = grouped[key];
+    const pName = key.split("｜")[1];
     return `<div class="group-card">
-      <div class="group-head"><span>${key}</span><span>${items.length}件</span></div>
+      <div class="group-head"><span>${esc(key)}</span><span>${items.length}件</span></div>
       <div class="group-items">
         ${items.map(s => `<div class="sel-item">
-          <span>${s}</span>
-          <button type="button" class="remove-btn" aria-label="削除" data-remove="${encodeURIComponent(keyOf(key.split("｜")[1], s))}">×</button>
+          <span>${esc(s)}</span>
+          <button type="button" class="remove-btn" aria-label="削除" data-remove="${encodeURIComponent(keyOf(pName, s))}">×</button>
         </div>`).join("")}
       </div>
-      <a class="route-all" href="${routeUrl(key.split("｜")[1] + " " + items[items.length-1], items.slice(0,-1).slice(0,9).map(s => key.split("｜")[1] + " " + s))}" target="_blank" rel="noopener">ルートを地図で見る</a>
+      <a class="route-all" href="${routeUrl(pName + " " + items[items.length-1], items.slice(0,-1).slice(0,9).map(s => pName + " " + s))}" target="_blank" rel="noopener">ルートを地図で見る</a>
     </div>`;
   }).join("");
 
@@ -1146,6 +1431,344 @@ function renderSelected() {
       saveChosen();
     };
   });
+}
+
+function renderBudget() {
+  const num = id => Math.max(0, Number($(id).value) || 0);
+  const nights = num("bNights"), stay = nights * num("bHotel"), food = (nights + 1) * num("bFood"), limit = num("bLimit");
+  const picked = new Set([...chosen].map(k => splitKey(k)[0]));
+  const all = $("bAll").checked;
+  const rows = baseData.map(x => x[1]).filter(p => all || picked.has(p))
+    .map(p => ({ p, total: fares[p] === undefined ? null : fares[p] + stay + food }))
+    .sort((a, b) => (a.total ?? 1e12) - (b.total ?? 1e12));
+  const max = Math.max(1, ...rows.map(r => r.total || 0));
+  const yen = n => n.toLocaleString("ja-JP") + "円";
+  $("bRows").innerHTML = rows.map(({ p, total }) => `<div class="b-row">
+    <strong>${p}</strong>
+    <label>往復 <input type="number" min="0" step="500" value="${fares[p] ?? ""}" data-fare="${p}">円</label>
+    <div class="b-bar"><i style="width:${(total || 0) / max * 100}%" class="${limit && total > limit ? "over" : ""}"></i></div>
+    <span>${total === null ? "交通費を入力" : yen(total) + (limit && total > limit ? "（予算超え）" : "")}</span>
+    <a href="${routeUrl(p)}" target="_blank" rel="noopener">経路</a>
+  </div>`).join("") || '<div class="empty">行きたい場所を選ぶと、その県がここに並びます。</div>';
+  document.querySelectorAll("[data-fare]").forEach(i => i.onchange = () => {
+    if (i.value === "") delete fares[i.dataset.fare]; else fares[i.dataset.fare] = Math.max(0, Number(i.value));
+    try { localStorage.setItem("travelFares", JSON.stringify(fares)); } catch(e){}
+    renderBudget();
+  });
+}
+
+// Haversine 距離計算 (km)
+function haversineKm(c1, c2) {
+  const R = 6371;
+  const toRad = d => d * Math.PI / 180;
+  const dLat = toRad(c2[0] - c1[0]);
+  const dLon = toRad(c2[1] - c1[1]);
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(c1[0])) * Math.cos(toRad(c2[0])) * Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function estimateLegText(km) {
+  const roadKm = km * 1.25;
+  if (roadKm < 1.5) {
+    return `約${roadKm.toFixed(1)}km（徒歩 約${Math.max(5, Math.round(roadKm * 15))}分）`;
+  }
+  const speed = roadKm > 100 ? 65 : 35;
+  const mins = Math.max(5, Math.round((roadKm / speed) * 60));
+  const h = Math.floor(mins / 60), m = mins % 60;
+  const tStr = h ? `${h}時間${m ? m + "分" : ""}` : `${m}分`;
+  return `約${Math.round(roadKm)}km（車・移動目安 ${tStr}）`;
+}
+
+async function resolveCoord(spotName, prefName) {
+  const d = await fetchWikiSummary(spotName);
+  if (d && d.coordinates && typeof d.coordinates.lat === "number" && typeof d.coordinates.lon === "number") {
+    return { coord: [d.coordinates.lat, d.coordinates.lon], approx: false };
+  }
+  if (prefCoords[prefName]) {
+    return { coord: prefCoords[prefName], approx: true };
+  }
+  return { coord: [35.6812, 139.7671], approx: true };
+}
+
+async function suggestRouteForDay(dayNum) {
+  const group = planDays().find(g => g.d === dayNum);
+  if (!group || group.items.length < 1) return;
+  showToast(`${group.label}のおすすめ経路を計算中...`);
+
+  const points = [];
+  for (const item of group.items) {
+    const info = await resolveCoord(item.s, item.p);
+    points.push({ ...item, coord: info.coord, approx: info.approx });
+  }
+
+  let startCoord = null;
+  if (origin) {
+    const oInfo = await resolveCoord(origin, "");
+    if (!oInfo.approx) startCoord = oInfo.coord;
+  }
+
+  // 最近傍法で回りやすい順番を計算
+  const remaining = [...points];
+  const ordered = [];
+  if (startCoord) {
+    remaining.sort((a, b) => haversineKm(startCoord, a.coord) - haversineKm(startCoord, b.coord));
+  }
+  let current = remaining.shift();
+  ordered.push({ ...current, legKm: startCoord ? haversineKm(startCoord, current.coord) : null, fromOrigin: !!startCoord });
+  while (remaining.length) {
+    remaining.sort((a, b) => haversineKm(current.coord, a.coord) - haversineKm(current.coord, b.coord));
+    const next = remaining.shift();
+    ordered.push({ ...next, legKm: haversineKm(current.coord, next.coord), fromOrigin: false });
+    current = next;
+  }
+
+  const totalKm = ordered.reduce((sum, x) => sum + (x.legKm || 0), 0);
+  daySuggestions[dayNum] = { ordered, totalKm, hasOrigin: !!startCoord };
+  renderPlan();
+  showToast(`${group.label}のおすすめ経路を作成しました`);
+}
+
+function applySuggestedOrder(dayNum) {
+  const sug = daySuggestions[dayNum];
+  if (!sug) return;
+  // 順番を反映するため 09:00 から1時間半おきの目安時刻を設定
+  sug.ordered.forEach((item, idx) => {
+    const mins = 9 * 60 + idx * 90;
+    const hh = String(Math.floor(mins / 60) % 24).padStart(2, "0");
+    const mm = String(mins % 60).padStart(2, "0");
+    plan[item.k] = { ...plan[item.k], day: String(dayNum), time: `${hh}:${mm}` };
+  });
+  savePlan();
+  renderPlan();
+  showToast("提案した順番と目安時間をしおりに反映しました");
+}
+
+function planDays() {
+  const items = [...chosen].map(k => ({
+    k, p: splitKey(k)[0], s: splitKey(k)[1],
+    day: Number(plan[k]?.day) || 0,
+    time: plan[k]?.time || "",
+    memo: plan[k]?.memo || ""
+  }));
+  return [1,2,3,4,5,6,7,0].map(d => ({
+    d, label: d ? d + "日目" : "日付未定",
+    items: items.filter(i => i.day === d).sort((a, b) => (a.time || "99").localeCompare(b.time || "99"))
+  })).filter(g => g.items.length);
+}
+
+function renderPlan() {
+  const groups = planDays();
+  $("planBox").innerHTML = groups.map(g => {
+    const names = g.items.map(i => i.p + " " + i.s);
+    const link = g.d
+      ? `<a href="${routeUrl(names[names.length - 1], names.slice(0, -1).slice(0, 9))}" target="_blank" rel="noopener">地図でルートを見る</a>`
+      : "";
+    const suggestBtn = g.d && (g.items.length >= 2 || origin)
+      ? `<button type="button" class="bulk-btn" data-suggest-day="${g.d}">✨ おすすめ経路を提案</button>`
+      : "";
+    const sug = g.d ? daySuggestions[g.d] : null;
+    const sugHtml = sug ? `<div class="route-suggestion">
+      <div class="route-suggestion-head">
+        <strong>✨ ${g.label}のおすすめ順（合計直線 約${Math.round(sug.totalKm)}km）</strong>
+        <button type="button" class="bulk-btn" data-close-suggest="${g.d}">閉じる</button>
+      </div>
+      <ol class="route-suggestion-steps">
+        ${sug.ordered.map((it, idx) => `<li>
+          <span><strong>${idx + 1}.</strong> ${esc(it.s)}（${esc(it.p)}）</span>
+          ${it.legKm !== null ? `<span class="route-leg">${it.fromOrigin ? `${esc(origin)}から ` : "前地点から "}${estimateLegText(it.legKm)}</span>` : `<span class="route-leg">スタート地点</span>`}
+        </li>`).join("")}
+      </ol>
+      <div class="route-suggestion-actions">
+        <button type="button" class="btn-action primary" data-apply-suggest="${g.d}">この順番を適用（目安時間も入力）</button>
+        <a class="btn-action" href="${routeUrl(sug.ordered[sug.ordered.length - 1].p + " " + sug.ordered[sug.ordered.length - 1].s, sug.ordered.slice(0, -1).slice(0, 9).map(x => x.p + " " + x.s))}" target="_blank" rel="noopener">Googleマップでこの順番を開く</a>
+      </div>
+    </div>` : "";
+
+    return `<div class="plan-day">
+      <strong>${g.label}（${g.items.length}件）</strong>
+      <div class="plan-day-actions">${suggestBtn}${link}</div>
+    </div>
+    ${sugHtml}
+    ` + g.items.map(i => `<div class="plan-row" data-key="${encodeURIComponent(i.k)}">
+      <strong>${esc(i.s)}（${esc(i.p)}）</strong>
+      <select data-f="day" aria-label="何日目">${[0,1,2,3,4,5,6,7].map(d => `<option value="${d}" ${d === i.day ? "selected" : ""}>${d ? d + "日目" : "日付未定"}</option>`).join("")}</select>
+      <input data-f="time" type="time" aria-label="時間" value="${esc(i.time)}">
+      <input data-f="memo" class="memo" type="text" aria-label="メモ" placeholder="メモ（予約、持ち物など）" value="${esc(i.memo)}">
+    </div>`).join("");
+  }).join("") || '<div class="empty">行きたい場所を選ぶと、ここで日ごとに分けられます。</div>';
+}
+
+function buildPrintArea() {
+  const title = $("planTitle").value.trim() || "旅のしおり";
+  const groups = planDays();
+  const splitText = $("splitResult").textContent;
+  const nVal = $("sN").value;
+  $("planPrintArea").innerHTML = `
+    <div class="print-header">
+      <h1>${esc(title)}</h1>
+      <div class="print-meta">出発地：${esc(origin || "未設定")} ／ 登録スポット：${chosen.size}件 ／ 作成日：${new Date().toLocaleDateString("ja-JP")}</div>
+    </div>
+    ${groups.map(g => {
+      const sug = daySuggestions[g.d];
+      return `<div class="print-day">
+        <h2>${g.label}（${g.items.length}件）</h2>
+        <table class="print-table">
+          <thead><tr><th>時間</th><th>スポット名</th><th>都道府県</th><th>メモ</th></tr></thead>
+          <tbody>
+            ${g.items.map(i => `<tr><td>${esc(i.time || "—")}</td><td><strong>${esc(i.s)}</strong></td><td>${esc(i.p)}</td><td>${esc(i.memo || "")}</td></tr>`).join("")}
+          </tbody>
+        </table>
+        ${sug ? `<p class="print-route">おすすめ順：${sug.ordered.map(x => esc(x.s)).join(" → ")}（直線距離合計 約${Math.round(sug.totalKm)}km）</p>` : ""}
+      </div>`;
+    }).join("")}
+    <div class="print-split"><strong>割り勘目安（${esc(nVal)}人）：</strong>${esc(splitText)}</div>
+  `;
+}
+
+function planText() {
+  return "【旅のしおり】" + $("planTitle").value + "\n" + planDays().map(g => "\n■" + g.label + "\n" +
+    g.items.map(i => (i.time ? i.time + " " : "・") + i.s + "（" + i.p + "）" + (i.memo ? " " + i.memo : "")).join("\n")).join("\n");
+}
+
+$("planBox").addEventListener("change", e => {
+  const row = e.target.closest("[data-key]");
+  if (!row) return;
+  const k = decodeURIComponent(row.dataset.key);
+  plan[k] = { ...plan[k], [e.target.dataset.f]: e.target.value };
+  savePlan();
+  if (e.target.dataset.f === "day") renderPlan();
+});
+$("planBox").addEventListener("click", e => {
+  const sBtn = e.target.closest("[data-suggest-day]");
+  if (sBtn) return suggestRouteForDay(Number(sBtn.dataset.suggestDay));
+  const aBtn = e.target.closest("[data-apply-suggest]");
+  if (aBtn) return applySuggestedOrder(Number(aBtn.dataset.applySuggest));
+  const cBtn = e.target.closest("[data-close-suggest]");
+  if (cBtn) { delete daySuggestions[Number(cBtn.dataset.closeSuggest)]; renderPlan(); }
+});
+
+$("planTitle").value = safeLoadJSON("travelPlanTitle", "");
+$("planTitle").onchange = () => { try { localStorage.setItem("travelPlanTitle", JSON.stringify($("planTitle").value)); } catch(e){} };
+$("planSortBtn").onclick = renderPlan;
+$("planCopyBtn").onclick = () => {
+  if (!chosen.size) return showToast("しおりに入れる場所がありません");
+  navigator.clipboard.writeText(planText()).then(() => showToast("しおりをコピーしました"), () => showToast("コピーできませんでした"));
+};
+$("planPdfBtn").onclick = () => {
+  if (!chosen.size) return showToast("しおりに入れる場所がありません");
+  buildPrintArea();
+  window.print();
+};
+
+// 隣り合う県
+const adj = {};
+const fullPref = n => baseData.find(x => x[1].startsWith(n))[1];
+("青森:岩手,秋田;岩手:秋田,宮城;宮城:秋田,山形,福島;秋田:山形;山形:福島,新潟;福島:新潟,群馬,栃木,茨城;茨城:栃木,埼玉,千葉;栃木:埼玉,群馬;" +
+ "群馬:埼玉,長野,新潟;埼玉:長野,山梨,東京,千葉;千葉:東京,神奈川;東京:山梨,神奈川;神奈川:山梨,静岡;新潟:長野,富山;富山:長野,岐阜,石川;石川:岐阜,福井;" +
+ "福井:岐阜,滋賀,京都;山梨:静岡,長野;長野:静岡,愛知,岐阜;岐阜:滋賀,三重,愛知;静岡:愛知;愛知:三重;三重:滋賀,京都,奈良,和歌山;滋賀:京都;京都:奈良,大阪,兵庫;" +
+ "大阪:奈良,和歌山,兵庫;兵庫:鳥取,岡山,徳島;奈良:和歌山;鳥取:岡山,広島,島根;島根:広島,山口;岡山:広島,香川;広島:山口,愛媛;山口:福岡;徳島:香川,愛媛,高知;" +
+ "香川:愛媛;愛媛:高知;福岡:佐賀,熊本,大分;佐賀:長崎;熊本:大分,宮崎,鹿児島;大分:宮崎;宮崎:鹿児島").split(";").forEach(row => {
+  const [a, list] = row.split(":");
+  list.split(",").forEach(b => {
+    const x = fullPref(a), y = fullPref(b);
+    (adj[x] ||= new Set()).add(y);
+    (adj[y] ||= new Set()).add(x);
+  });
+});
+
+function renderNearby() {
+  const data = getCombinedData();
+  const picked = [...new Set([...chosen].map(k => splitKey(k)[0]))];
+  $("nearBox").innerHTML = picked.map(p => {
+    const items = data.filter(x => x[1] === p || adj[p]?.has(x[1]))
+      .flatMap(x => x[2].filter(n => x[1] !== p || !has(p, n)).map(n => ({ q: x[1], n })));
+    if (!items.length) return "";
+    return `<div class="group-card"><div class="group-head"><span>${p}の近く</span><span>${items.length}件</span></div>
+      <div class="group-items">${items.slice(0, 12).map(({ q, n }) => `<div class="sel-item"><span>${esc(n)}（${q}）</span>${has(q, n)
+        ? '<span class="pref-meta">選択中</span>'
+        : `<button type="button" class="bulk-btn" data-near="${encodeURIComponent(keyOf(q, n))}">＋ 選ぶ</button>`}</div>`).join("")}</div></div>`;
+  }).join("") || '<div class="empty">行きたい場所を選ぶと、同じ県や隣の県のスポットがここに表示されます。</div>';
+}
+$("nearBox").addEventListener("click", e => {
+  const btn = e.target.closest("[data-near]");
+  if (!btn) return;
+  chosen.add(decodeURIComponent(btn.dataset.near));
+  saveChosen();
+  showToast("行きたい場所に追加しました");
+});
+
+function renderRecord() {
+  const prefs = [...new Set([...visited].map(k => splitKey(k)[0]))].filter(p => baseData.some(x => x[1] === p));
+  const rate = ((prefs.length / baseData.length) * 100).toFixed(1);
+  $("record").innerHTML = `<p style="font-size:16px;margin:0 0 6px"><strong>${prefs.length} / ${baseData.length}</strong> 都道府県を制覇（<strong>${rate}%</strong> ／ ${visited.size}スポット）</p>
+    <div class="meter"><i style="width:${rate}%"></i></div>
+    <p class="footnote">${prefs.length ? "制覇した都道府県：" + prefs.map(esc).join("、") : "まだ記録はありません。スポットカードの「行った？」ボタンを押すと記録されます。"}</p>`;
+}
+
+function renderSplit() {
+  const n = Math.max(1, Math.floor(Number($("sN").value)) || 1);
+  const shared = [...document.querySelectorAll(".share")].reduce((t, i) => t + Math.max(0, Number(i.value) || 0), 0);
+  const own = Math.max(0, Number($("sOwn").value) || 0);
+  $("splitResult").textContent = "1人分：" + (Math.ceil(shared / n) + own).toLocaleString("ja-JP") + "円";
+}
+
+function doExport() {
+  const payload = { spots: customSpots, chosen: [...chosen], plan, title: $("planTitle").value, visited: [...visited], origin, fares };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" }));
+  a.download = "travel-archive-backup.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("バックアップファイル（JSON）を保存しました");
+}
+
+async function doImport(e) {
+  try {
+    const file = e.target.files[0];
+    if (!file) return;
+    const d = JSON.parse(await file.text());
+    let count = 0;
+    for (const c of (d.spots || [])) {
+      const name = String(c.name).replace(/[<>"]/g, "").trim();
+      if (!name || !findRegionByPref(c.pref) || isCustomSpot(c.pref, name)) continue;
+      customSpots.push({ region: findRegionByPref(c.pref), pref: c.pref, name });
+      count++;
+    }
+    (d.chosen || []).forEach(k => chosen.add(String(k)));
+    Object.assign(plan, d.plan || {});
+    (d.visited || []).forEach(k => visited.add(String(k)));
+    if (d.origin !== undefined) {
+      origin = String(d.origin);
+      $("originInput").value = origin;
+      try { localStorage.setItem("travelOrigin", JSON.stringify(origin)); } catch(err){}
+    }
+    if (d.fares && typeof d.fares === "object") {
+      Object.assign(fares, d.fares);
+      try { localStorage.setItem("travelFares", JSON.stringify(fares)); } catch(err){}
+    }
+    if (d.title) {
+      $("planTitle").value = d.title;
+      try { localStorage.setItem("travelPlanTitle", JSON.stringify(d.title)); } catch(err){}
+    }
+    saveVisited();
+    savePlan();
+    persist();
+    render();
+    showToast(`バックアップを読み込みました（追加スポット${count}件）`);
+  } catch(err) {
+    showToast("読み込めませんでした。JSON形式を確認してください");
+  }
+  e.target.value = "";
+}
+
+function goAdd() {
+  if (pref) {
+    $("addRegion").value = findRegionByPref(pref);
+    $("addRegion").dispatchEvent(new Event("change"));
+    $("addPref").value = pref;
+  }
+  switchView("home");
+  setTimeout(() => $("addSection").scrollIntoView({ behavior: "smooth" }), 300);
 }
 
 function render() {
@@ -1158,6 +1781,9 @@ function render() {
   if (showStep3) renderSpots();
   renderSelected();
   renderBudget();
+  renderPlan();
+  renderNearby();
+  renderRecord();
 }
 
 window.addEventListener("scroll", () => {
@@ -1168,6 +1794,9 @@ $("brandHomeBtn").onclick = () => switchView("home");
 $("heroExploreBtn").onclick = () => switchView("explore");
 $("navExploreBtn").onclick = () => switchView("explore");
 $("navListBtn").onclick = () => switchView("list");
+$("navBudgetBtn").onclick = () => { switchView("list"); setTimeout(() => $("budgetSection").scrollIntoView({ behavior: "smooth" }), 250); };
+$("navPlanBtn").onclick = () => { switchView("list"); setTimeout(() => $("planSection").scrollIntoView({ behavior: "smooth" }), 250); };
+$("navSplitBtn").onclick = () => { switchView("list"); setTimeout(() => $("splitSection").scrollIntoView({ behavior: "smooth" }), 250); };
 $("navSearchBtn").onclick = openAllSearch;
 $("allSearchToggle").onclick = openAllSearch;
 $("backFromExplore").onclick = () => switchView("home");
@@ -1177,6 +1806,20 @@ $("fabJump").onclick = () => switchView("list");
 $("search").addEventListener("input", renderSpots);
 $("selectedOnly").addEventListener("change", renderSpots);
 $("customOnly").addEventListener("change", renderSpots);
+["bNights","bHotel","bFood","bLimit","bAll"].forEach(id => $(id).addEventListener("change", renderBudget));
+$("splitForm").addEventListener("input", renderSplit);
+
+$("originInput").value = origin;
+$("originInput").onchange = () => {
+  origin = $("originInput").value.trim();
+  try { localStorage.setItem("travelOrigin", JSON.stringify(origin)); } catch(e){}
+  render();
+};
+
+$("exportBtn").onclick = doExport;
+$("exportBtnList").onclick = doExport;
+$("importFile").onchange = doImport;
+$("importFileList").onchange = doImport;
 
 $("selectAllVisibleBtn").onclick = () => {
   getVisibleSpots().forEach(({ p, s }) => chosen.add(keyOf(p, s)));
@@ -1242,75 +1885,8 @@ $("csvBtn").onclick = () => {
   showToast("CSVファイルを保存しました");
 };
 
-let fares = safeLoadJSON("travelFares", {});
-const fareOf = p => fares[p];
-function renderBudget() {
-  const num = id => Math.max(0, Number($(id).value) || 0);
-  const nights = num("bNights"), stay = nights * num("bHotel"), food = (nights + 1) * num("bFood"), limit = num("bLimit");
-  const picked = new Set([...chosen].map(k => splitKey(k)[0]));
-  const all = $("bAll").checked;
-  const rows = baseData.map(x => x[1]).filter(p => all || picked.has(p))
-    .map(p => ({ p, total: fareOf(p) === undefined ? null : fareOf(p) + stay + food })).sort((a, b) => (a.total ?? 1e12) - (b.total ?? 1e12));
-  const max = Math.max(1, ...rows.map(r => r.total || 0));
-  const yen = n => n.toLocaleString("ja-JP") + "円";
-  $("bRows").innerHTML = rows.map(({ p, total }) => `<div class="b-row">
-    <strong>${p}</strong>
-    <label>往復 <input type="number" min="0" step="500" value="${fareOf(p) ?? ""}" data-fare="${p}">円</label>
-    <div class="b-bar"><i style="width:${total / max * 100}%" class="${limit && total > limit ? "over" : ""}"></i></div>
-    <span>${total === null ? "交通費を入力" : yen(total) + (limit && total > limit ? "（予算超え）" : "")}</span>
-    <a href="${routeUrl(p)}" target="_blank" rel="noopener">経路</a>
-  </div>`).join("") || '<div class="empty">行きたい場所を選ぶと、その県がここに並びます。</div>';
-  document.querySelectorAll("[data-fare]").forEach(i => i.onchange = () => {
-    if (i.value === "") delete fares[i.dataset.fare]; else fares[i.dataset.fare] = Math.max(0, Number(i.value));
-    try { localStorage.setItem("travelFares", JSON.stringify(fares)); } catch(e){}
-    renderBudget();
-  });
-}
-["bNights","bHotel","bFood","bLimit","bAll"].forEach(id => $(id).addEventListener("change", renderBudget));
-$("navBudgetBtn").onclick = () => { switchView("list"); setTimeout(() => $("budgetSection").scrollIntoView({ behavior: "smooth" }), 300); };
-
-function goAdd() {
-  if (pref) { $("addRegion").value = findRegionByPref(pref); $("addRegion").dispatchEvent(new Event("change")); $("addPref").value = pref; }
-  switchView("home");
-  setTimeout(() => $("addSection").scrollIntoView({ behavior: "smooth" }), 300);
-}
-function persist() {
-  try { localStorage.setItem("travelCustomSpots", JSON.stringify(customSpots)); localStorage.setItem("travelChosen", JSON.stringify([...chosen])); } catch(e){}
-}
-// 以前選んでいた場所は、自分のスポットとして残す
-chosen.forEach(k => { const [p, name] = splitKey(k); if (!isCustomSpot(p, name)) customSpots.push({ region: findRegionByPref(p), pref: p, name }); });
-persist();
-$("originInput").value = origin;
-$("originInput").onchange = () => {
-  origin = $("originInput").value.trim();
-  try { localStorage.setItem("travelOrigin", JSON.stringify(origin)); } catch(e){}
-  render();
-};
-$("exportBtn").onclick = () => {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([JSON.stringify({ spots: customSpots, chosen: [...chosen] })], { type: "application/json" }));
-  a.download = "マイリスト.json";
-  a.click();
-};
-$("importFile").onchange = async e => {
-  try {
-    const d = JSON.parse(await e.target.files[0].text());
-    let count = 0;
-    for (const c of d.spots) {
-      const name = String(c.name).replace(/[<>"]/g, "").trim();
-      if (!name || !findRegionByPref(c.pref) || isCustomSpot(c.pref, name)) continue;
-      customSpots.push({ region: findRegionByPref(c.pref), pref: c.pref, name });
-      count++;
-    }
-    (d.chosen || []).forEach(k => { const [p, name] = splitKey(k); if (isCustomSpot(p, name)) chosen.add(k); });
-    persist();
-    render();
-    showToast(`${count}件を読み込みました`);
-  } catch(err) { showToast("読み込めませんでした"); }
-  e.target.value = "";
-};
-
 initAddForm();
+renderSplit();
 render();
 </script>
 <dialog id="routeBox">
