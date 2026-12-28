@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="行きたい場所を都道府県ごとに記録して、経路や予算を比べられる旅行リストサイトです。">
 <title>日本全国 旅行スポット図鑑 | TRAVEL ARCHIVE JAPAN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -539,9 +540,9 @@ footer{
     <img class="hero-bg" src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1800&q=85" alt="日本の風景">
     <div class="hero-inner">
       <div class="hero-copy">
-        <div class="hero-kicker sans-en">TOKYO DEPARTURE · CURATED SPOTS</div>
+        <div class="hero-kicker sans-en">MY TRAVEL ARCHIVE</div>
         <h1 class="serif">まだ見ぬ日本へ、<br>自分だけの旅図鑑。</h1>
-        <p class="hero-desc">東京を起点に巡りたい日本全国の絶景・名所・神社仏閣を美しく整理。気になった場所はフォームからどんどん追加して、自分専用の図鑑に育てられます。</p>
+        <p class="hero-desc">行きたい日本の絶景・名所を、都道府県ごとに記録できます。気になった場所を追加して、自分だけの図鑑を作りましょう。</p>
         <div class="hero-actions">
           <button type="button" class="btn-hero primary" id="heroExploreBtn">エリアから探す</button>
           <a href="#addSection" class="btn-hero ghost">＋ スポットを追加</a>
@@ -556,6 +557,13 @@ footer{
   </header>
 
   <main class="container">
+    <section class="section">
+      <div class="add-panel">
+        <div class="field"><label for="originInput">出発地（経路の検索に使います）</label><input id="originInput" type="text" placeholder="例：大阪駅、札幌駅"></div>
+        <div class="actions"><button type="button" class="btn-action" id="exportBtn">リストを保存</button><label class="btn-action">リストを読み込む<input type="file" id="importFile" accept=".json" hidden></label></div>
+      </div>
+    </section>
+
     <section class="section" id="addSection">
       <div class="section-head">
         <div>
@@ -584,7 +592,7 @@ footer{
           <input type="checkbox" id="addAndSelect" checked>
           追加と同時に「行きたい場所一覧」にもチェックを入れる
         </label>
-        <p class="add-hint">※追加したスポットには「追加」ラベルが付きます。ブラウザに自動保存され、不要になったらカード左下の「削除」から消せます。</p>
+        <p class="add-hint">※追加したスポットは、この端末のブラウザに自動保存され、不要になったらカード左下の「削除」から消せます。</p>
       </div>
     </section>
   </main>
@@ -633,7 +641,7 @@ footer{
             <input id="search" type="search" placeholder="スポット名・都道府県名で検索...">
           </div>
           <label class="toggle-pill"><input id="selectedOnly" type="checkbox">選択済みだけ表示</label>
-          <label class="toggle-pill"><input id="customOnly" type="checkbox">追加した場所だけ</label>
+          <input id="customOnly" type="checkbox" hidden>
         </div>
         <div class="spot-banner">
           <span id="spotBannerText"><strong>0</strong>件表示中（選択済み <strong>0</strong>件）</span>
@@ -657,7 +665,7 @@ footer{
 
     <section class="section" id="budgetSection">
       <div class="section-head"><div>
-        <h2 class="sec-title serif">東京からの予算比較</h2>
+        <h2 class="sec-title serif">予算比較</h2>
         <p class="sec-sub">1人分の合計が安い順に並びます。行きたい場所を選ぶと、その県だけを比べます。</p>
       </div></div>
       <div class="list-panel">
@@ -669,7 +677,7 @@ footer{
         </div>
         <label class="add-check"><input type="checkbox" id="bAll">全国を表示する</label>
         <div id="bRows"></div>
-        <p class="footnote">交通費は調べた料金ではなく仮の値です。予約サイトなどで確認した金額に書き換えてください（空欄にすると仮の値に戻ります）。現地の移動費と入場料は含みません。離島は別に大きくかかります。</p>
+        <p class="footnote">出発地からの往復交通費を、予約サイトなどで調べて入力してください。現地の移動費と入場料は含みません。離島は別に大きくかかります。</p>
       </div>
     </section>
 
@@ -702,56 +710,58 @@ footer{
 
 <footer>
   <div class="footer-brand serif">日本全国 旅行スポット図鑑</div>
-  <div>TOKYO START · TRAVEL ARCHIVE JAPAN</div>
+  <div>TRAVEL ARCHIVE JAPAN</div>
 </footer>
 
 <script>
 const baseData = [
-  ["北海道","北海道",["宗谷岬","白い道","日本海オロロンライン","タウシュベツ川橋梁展望台","小樽運河","登別地獄谷","神の子池","星野リゾート トマム 雲海テラス","函館山","五稜郭公園","摩周湖","青い池","知床五湖"]],
-  ["東北","青森県",["青森魚菜センター 本店","津軽鉄道㈱","鶴の舞橋","仏ヶ浦","三内丸山遺跡","世界遺産の径 ブナ林散策道","弘前城","奥入瀬渓流","十和田神社","八戸駅"]],
-  ["東北","岩手県",["猊鼻渓","厳美渓","八幡平市","龍泉洞","浄土ヶ浜海浜","金色堂"]],
-  ["東北","宮城県",["日本三景 松島","松島町","瑞巌寺","みやぎ蔵王三十六景 御釜"]],
-  ["東北","秋田県",["横手市","大曲の花火","寒風山回転展望台","元滝伏流水","田沢湖","角館武家屋敷通り"]],
-  ["東北","山形県",["蔵王の樹氷（山形県）","垂水遺跡 大駐車場","銀山温泉","出羽三山神社・羽黒山"]],
-  ["東北","福島県",["猪苗代湖","第一只見川橋梁ビューポイント","鶴ヶ城","福島県耶麻郡猪苗代町若宮横向山甲","中野不動尊"]],
-  ["関東","茨城県",["偕楽園","筑波山神社","袋田","日立駅","鹿島神宮"]],
-  ["関東","栃木県",["那須高原 恋人の聖地 展望台","殺生石","足利織姫神社","日光東照宮","龍王峡"]],
-  ["関東","群馬県",["富岡製糸場","迦葉山龍華院弥勒寺","吾妻峡","土合駅","榛名神社"]],
-  ["関東","埼玉県",["三十槌の氷柱","秩父御嶽神社祈祷殿","川越氷川神社","長瀞岩畳","三峯神社","花園神社"]],
-  ["関東","千葉県",["原岡桟橋（岡本桟橋）"]],
-  ["関東","東京都",["御岳山","奥多摩湖","根津神社","世田谷区立等々力渓谷公園","神津島","小笠原諸島"]],
-  ["関東","神奈川県",["第一番 杉本寺","明月院","長谷寺","報国寺","江の島","城ヶ島","大山阿夫利神社","平和の鳥居","根府川駅","猿島"]],
-  ["中部","新潟県",["史跡 佐渡金山","美人林","彌彦神社","清津峡渓谷トンネル","星峠の棚田","青海川駅","金峰神社"]],
-  ["中部","富山県",["立山","室堂平","黒部ダム","瑞龍寺"]],
-  ["中部","石川県",["千里浜なぎさドライブウェイ","正久山 妙立寺（忍者寺）","ひがし茶屋街","兼六園","那谷寺"]],
-  ["中部","福井県",["東尋坊","永平寺","三方五湖レインボーライン（日向周辺）"]],
-  ["中部","山梨県",["大菩薩嶺","身延山 久遠寺","忍野八海","新倉山浅間公園","昇仙峡","河口浅間神社"]],
-  ["中部","長野県",["白馬村","立石公園","高ボッチ高原","姨捨駅","上高地","戸隠神社 奥社","千畳敷カール"]],
-  ["中部","岐阜県",["長良川鵜飼","根道神社","新穂高ロープウェイ","白川郷"]],
-  ["中部","静岡県",["大井川鐵道 きかんしゃトーマス号/SL急行","來宮神社","城ヶ崎海岸","白糸の滝","爪木崎","竜ヶ岩洞","柿田川公園","蓬莱橋","三保松原","寸又峡 夢のつり橋"]],
-  ["中部","愛知県",["伊良湖岬","名古屋城","香嵐渓","犬山城","熱田神宮"]],
-  ["近畿","三重県",["皇大神宮（伊勢神宮 内宮）","熊野古道 伊勢路 馬越峠 登り口","鬼ヶ城","伊勢國一之宮 椿大神社","花の窟神社"]],
-  ["近畿","滋賀県",["延暦寺","金勝寺"]],
-  ["近畿","京都府",["龍安寺","鞍馬寺","天橋立","東山慈照寺","伏見稲荷大社","金閣寺","清水寺"]],
-  ["近畿","大阪府",["百舌鳥古市古墳群","大仙公園","通天閣","箕面大滝・箕面公園"]],
-  ["近畿","兵庫県",["明石海峡大橋・舞子公園","淡路島","掬星台","竹田城跡","姫路城"]],
-  ["近畿","奈良県",["法隆寺","東大寺","春日大社","室生寺","吉野山","金峯山寺","谷瀬の吊り橋"]],
-  ["近畿","和歌山県",["荒神峰見晴台","千畳敷","白良浜","熊野古道中辺路","熊野本宮大社","御瀧本祈願所（飛瀧神社）"]],
-  ["中国","鳥取県",["白兎神社","鳥取砂丘"]],
-  ["中国","島根県",["石見銀山","宍道湖","八重垣神社","出雲大社"]],
-  ["中国","岡山県",["旧閑谷学校","吉備津神社","倉敷美観地区"]],
-  ["中国","広島県",["阿伏兎観音","尾道駅","広島城","原爆ドーム","嚴島神社"]],
-  ["中国","山口県",["別府弁天池","防府天満宮","千畳敷","松下村塾","秋吉台カルスト展望台","元乃隅神社","角島大橋","秋芳洞","東光寺","秋芳稲荷宮"]],
-  ["四国","徳島県",["鳴門の渦潮","祖谷のかずら橋"]],
-  ["四国","香川県",["瀬戸大橋","寒霞渓ロープウェイ","小豆島","金刀比羅宮","父母ヶ浜","高屋神社 本宮鳥居"]],
-  ["四国","愛媛県",["淡路ヶ峠展望デッキ","近見山（今治市）"]],
-  ["四国","高知県",["天狗高原 展望台"]],
-  ["九州・沖縄","福岡県",["糸島市","宮地嶽神社","太宰府天満宮","筑後国一の宮 高良大社","高塔山展望台","英彦山","高住神社"]],
-  ["九州・沖縄","佐賀県",["鏡山展望台","吉野ヶ里歴史公園","七ツ釜","御船山楽園","武雄神社","祐徳稲荷神社"]],
-  ["九州・沖縄","長崎県",["大浦天主堂","端島炭鉱総合事務所","岩戸神社"]],
-  ["九州・沖縄","熊本県",["倉岳神社","上色見熊野座神社"]],
-  ["九州・沖縄","鹿児島県",["仙巌園","霧島神宮","湯之平展望所","高千穂峰（鹿児島・宮崎県境）"]],
-  ["九州・沖縄","沖縄県",["今帰仁村","沖縄美ら海水族館","那覇市"]]
+  ["北海道","北海道",[]],
+  ["東北","青森県",[]],
+  ["東北","岩手県",[]],
+  ["東北","宮城県",[]],
+  ["東北","秋田県",[]],
+  ["東北","山形県",[]],
+  ["東北","福島県",[]],
+  ["関東","茨城県",[]],
+  ["関東","栃木県",[]],
+  ["関東","群馬県",[]],
+  ["関東","埼玉県",[]],
+  ["関東","千葉県",[]],
+  ["関東","東京都",[]],
+  ["関東","神奈川県",[]],
+  ["中部","新潟県",[]],
+  ["中部","富山県",[]],
+  ["中部","石川県",[]],
+  ["中部","福井県",[]],
+  ["中部","山梨県",[]],
+  ["中部","長野県",[]],
+  ["中部","岐阜県",[]],
+  ["中部","静岡県",[]],
+  ["中部","愛知県",[]],
+  ["近畿","三重県",[]],
+  ["近畿","滋賀県",[]],
+  ["近畿","京都府",[]],
+  ["近畿","大阪府",[]],
+  ["近畿","兵庫県",[]],
+  ["近畿","奈良県",[]],
+  ["近畿","和歌山県",[]],
+  ["中国","鳥取県",[]],
+  ["中国","島根県",[]],
+  ["中国","岡山県",[]],
+  ["中国","広島県",[]],
+  ["中国","山口県",[]],
+  ["四国","徳島県",[]],
+  ["四国","香川県",[]],
+  ["四国","愛媛県",[]],
+  ["四国","高知県",[]],
+  ["九州・沖縄","福岡県",[]],
+  ["九州・沖縄","佐賀県",[]],
+  ["九州・沖縄","長崎県",[]],
+  ["九州・沖縄","熊本県",[]],
+  ["九州・沖縄","大分県",[]],
+  ["九州・沖縄","宮崎県",[]],
+  ["九州・沖縄","鹿児島県",[]],
+  ["九州・沖縄","沖縄県",[]]
 ];
 
 function safeLoadJSON(key, fallback) {
@@ -766,10 +776,11 @@ function safeLoadJSON(key, fallback) {
 let customSpots = safeLoadJSON("travelCustomSpots", []);
 let chosen = new Set(safeLoadJSON("travelChosen", []));
 
+let origin = safeLoadJSON("travelOrigin", "");
 const keyOf = (p, s) => p + "|" + s;
 const has = (p, s) => chosen.has(keyOf(p, s));
 const splitKey = k => { const i = k.indexOf("|"); return [k.slice(0, i), k.slice(i + 1)]; };
-const routeUrl = (dest, pts) => "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent("東京駅") +
+const routeUrl = (dest, pts) => "https://www.google.com/maps/dir/?api=1" + (origin ? "&origin=" + encodeURIComponent(origin) : "") +
   "&destination=" + encodeURIComponent(dest) + (pts && pts.length ? "&waypoints=" + encodeURIComponent(pts.join("|")) : "");
 
 const regionMeta = {
@@ -907,7 +918,7 @@ $("addSpotForm").addEventListener("submit", e => {
   e.preventDefault();
   const r = $("addRegion").value;
   const p = $("addPref").value;
-  const name = $("addName").value.trim();
+  const name = $("addName").value.replace(/[<>"]/g, "").trim();
   if (!name) return;
 
   const existing = getCombinedData().find(x => x[1] === p)?.[2] || [];
@@ -1034,7 +1045,8 @@ function renderSpots() {
   $("spotBannerText").innerHTML = `<strong>${list.length}</strong>件表示中（選択済み <strong>${selectedInList}</strong>件）`;
 
   if (!list.length) {
-    $("spots").innerHTML = '<div class="empty">条件に該当する観光名所はありません。</div>';
+    $("spots").innerHTML = getTargetSpots().length ? '<div class="empty">条件に該当する観光名所はありません。</div>'
+      : '<div class="empty">まだスポットがありません。<br><button type="button" class="btn-add" onclick="goAdd()">＋ スポットを追加</button></div>';
     return;
   }
 
@@ -1053,13 +1065,13 @@ function renderSpots() {
       <div class="spot-body">
         <div class="spot-title-row">
           <div class="spot-title" data-toggle-spot="${encoded}">${s}</div>
-          ${isCustom ? '<span class="spot-custom">追加</span>' : ''}
+          
         </div>
         <div class="spot-bottom">
           ${isCustom ? `<button type="button" class="del-custom-btn" data-del-pref="${encodeURIComponent(p)}" data-del-name="${rawName}">削除</button>` : ''}
           <a class="map-btn" href="${mapUrl}" target="_blank" rel="noopener">📍 地図</a>
-          <a class="map-btn route" href="${routeUrl(p + " " + s)}" target="_blank" rel="noopener">🚃 東京から</a>
-          <a class="map-btn route" href="https://www.google.com/search?q=${encodeURIComponent("東京から " + p + " " + s + " 行き方 料金")}" target="_blank" rel="noopener">🔎 行き方を検索</a>
+          <a class="map-btn route" href="${routeUrl(p + " " + s)}" target="_blank" rel="noopener">🚃 経路</a>
+          <a class="map-btn route" href="https://www.google.com/search?q=${encodeURIComponent((origin ? origin + "から " : "") + p + " " + s + " 行き方 料金")}" target="_blank" rel="noopener">🔎 行き方を検索</a>
         </div>
       </div>
     </div>`;
@@ -1124,7 +1136,7 @@ function renderSelected() {
           <button type="button" class="remove-btn" aria-label="削除" data-remove="${encodeURIComponent(keyOf(key.split("｜")[1], s))}">×</button>
         </div>`).join("")}
       </div>
-      <a class="route-all" href="${routeUrl(key.split("｜")[1] + " " + items[items.length-1], items.slice(0,-1).slice(0,9).map(s => key.split("｜")[1] + " " + s))}" target="_blank" rel="noopener">東京からのルートを地図で見る</a>
+      <a class="route-all" href="${routeUrl(key.split("｜")[1] + " " + items[items.length-1], items.slice(0,-1).slice(0,9).map(s => key.split("｜")[1] + " " + s))}" target="_blank" rel="noopener">ルートを地図で見る</a>
     </div>`;
   }).join("");
 
@@ -1230,26 +1242,24 @@ $("csvBtn").onclick = () => {
   showToast("CSVファイルを保存しました");
 };
 
-// 往復交通費の初期値（千円・1人）。夜行バス・在来線・LCCなどを想定した大まかな仮の値
-const fareDefault = {北海道:18,青森県:12,岩手県:10,宮城県:7,秋田県:12,山形県:8,福島県:6,茨城県:3,栃木県:3,群馬県:4,埼玉県:2,千葉県:3,東京都:2,神奈川県:2,新潟県:8,富山県:9,石川県:10,福井県:11,山梨県:4,長野県:7,岐阜県:9,静岡県:6,愛知県:8,三重県:10,滋賀県:10,京都府:10,大阪府:9,兵庫県:11,奈良県:11,和歌山県:12,鳥取県:17,島根県:19,岡山県:16,広島県:16,山口県:18,徳島県:14,香川県:15,愛媛県:16,高知県:16,福岡県:18,佐賀県:18,長崎県:20,熊本県:20,鹿児島県:20,沖縄県:22};
 let fares = safeLoadJSON("travelFares", {});
-const fareOf = p => fares[p] ?? fareDefault[p] * 1000;
+const fareOf = p => fares[p];
 function renderBudget() {
   const num = id => Math.max(0, Number($(id).value) || 0);
   const nights = num("bNights"), stay = nights * num("bHotel"), food = (nights + 1) * num("bFood"), limit = num("bLimit");
   const picked = new Set([...chosen].map(k => splitKey(k)[0]));
-  const all = $("bAll").checked || !picked.size;
+  const all = $("bAll").checked;
   const rows = baseData.map(x => x[1]).filter(p => all || picked.has(p))
-    .map(p => ({ p, total: fareOf(p) + stay + food })).sort((a, b) => a.total - b.total);
-  const max = Math.max(1, ...rows.map(r => r.total));
+    .map(p => ({ p, total: fareOf(p) === undefined ? null : fareOf(p) + stay + food })).sort((a, b) => (a.total ?? 1e12) - (b.total ?? 1e12));
+  const max = Math.max(1, ...rows.map(r => r.total || 0));
   const yen = n => n.toLocaleString("ja-JP") + "円";
   $("bRows").innerHTML = rows.map(({ p, total }) => `<div class="b-row">
     <strong>${p}</strong>
-    <label>往復 <input type="number" min="0" step="500" value="${fareOf(p)}" data-fare="${p}">円</label>
+    <label>往復 <input type="number" min="0" step="500" value="${fareOf(p) ?? ""}" data-fare="${p}">円</label>
     <div class="b-bar"><i style="width:${total / max * 100}%" class="${limit && total > limit ? "over" : ""}"></i></div>
-    <span>${yen(total)}${limit && total > limit ? "（予算超え）" : ""}</span>
+    <span>${total === null ? "交通費を入力" : yen(total) + (limit && total > limit ? "（予算超え）" : "")}</span>
     <a href="${routeUrl(p)}" target="_blank" rel="noopener">経路</a>
-  </div>`).join("");
+  </div>`).join("") || '<div class="empty">行きたい場所を選ぶと、その県がここに並びます。</div>';
   document.querySelectorAll("[data-fare]").forEach(i => i.onchange = () => {
     if (i.value === "") delete fares[i.dataset.fare]; else fares[i.dataset.fare] = Math.max(0, Number(i.value));
     try { localStorage.setItem("travelFares", JSON.stringify(fares)); } catch(e){}
@@ -1259,12 +1269,53 @@ function renderBudget() {
 ["bNights","bHotel","bFood","bLimit","bAll"].forEach(id => $(id).addEventListener("change", renderBudget));
 $("navBudgetBtn").onclick = () => { switchView("list"); setTimeout(() => $("budgetSection").scrollIntoView({ behavior: "smooth" }), 300); };
 
+function goAdd() {
+  if (pref) { $("addRegion").value = findRegionByPref(pref); $("addRegion").dispatchEvent(new Event("change")); $("addPref").value = pref; }
+  switchView("home");
+  setTimeout(() => $("addSection").scrollIntoView({ behavior: "smooth" }), 300);
+}
+function persist() {
+  try { localStorage.setItem("travelCustomSpots", JSON.stringify(customSpots)); localStorage.setItem("travelChosen", JSON.stringify([...chosen])); } catch(e){}
+}
+// 以前選んでいた場所は、自分のスポットとして残す
+chosen.forEach(k => { const [p, name] = splitKey(k); if (!isCustomSpot(p, name)) customSpots.push({ region: findRegionByPref(p), pref: p, name }); });
+persist();
+$("originInput").value = origin;
+$("originInput").onchange = () => {
+  origin = $("originInput").value.trim();
+  try { localStorage.setItem("travelOrigin", JSON.stringify(origin)); } catch(e){}
+  render();
+};
+$("exportBtn").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ spots: customSpots, chosen: [...chosen] })], { type: "application/json" }));
+  a.download = "マイリスト.json";
+  a.click();
+};
+$("importFile").onchange = async e => {
+  try {
+    const d = JSON.parse(await e.target.files[0].text());
+    let count = 0;
+    for (const c of d.spots) {
+      const name = String(c.name).replace(/[<>"]/g, "").trim();
+      if (!name || !findRegionByPref(c.pref) || isCustomSpot(c.pref, name)) continue;
+      customSpots.push({ region: findRegionByPref(c.pref), pref: c.pref, name });
+      count++;
+    }
+    (d.chosen || []).forEach(k => { const [p, name] = splitKey(k); if (isCustomSpot(p, name)) chosen.add(k); });
+    persist();
+    render();
+    showToast(`${count}件を読み込みました`);
+  } catch(err) { showToast("読み込めませんでした"); }
+  e.target.value = "";
+};
+
 initAddForm();
 render();
 </script>
 <dialog id="routeBox">
   <div class="route-head"><strong id="routeTitle"></strong><button type="button" class="chip-btn" id="routeClose">閉じる</button></div>
-  <iframe id="routeFrame" title="東京からの経路" loading="lazy"></iframe>
+  <iframe id="routeFrame" title="経路の地図" loading="lazy"></iframe>
   <p class="footnote">地図が表示されないときや、乗り換え・料金を詳しく見たいときは <a id="routeOut" target="_blank" rel="noopener">Googleマップで開く</a></p>
 </dialog>
 <style>
@@ -1280,9 +1331,10 @@ document.addEventListener("click", e => {
   e.preventDefault();
   const q = new URL(a.href).searchParams;
   const stops = (q.get("waypoints") || "").split("|").filter(Boolean).concat(q.get("destination"));
-  document.getElementById("routeTitle").textContent = "東京駅から " + q.get("destination");
-  document.getElementById("routeFrame").src = "https://maps.google.com/maps?hl=ja&output=embed&saddr=" +
-    encodeURIComponent("東京駅") + "&daddr=" + stops.map(encodeURIComponent).join("+to:");
+  document.getElementById("routeTitle").textContent = q.get("origin") ? q.get("origin") + " から " + q.get("destination") : q.get("destination") + "（出発地を入力すると経路が出ます）";
+  document.getElementById("routeFrame").src = "https://maps.google.com/maps?hl=ja&output=embed&" + (q.get("origin")
+    ? "saddr=" + encodeURIComponent(q.get("origin")) + "&daddr=" + stops.map(encodeURIComponent).join("+to:")
+    : "q=" + encodeURIComponent(q.get("destination")));
   document.getElementById("routeOut").href = a.href;
   document.getElementById("routeBox").showModal();
 });
