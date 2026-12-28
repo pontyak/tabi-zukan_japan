@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="行きたい場所を都道府県ごとに記録して、経路や予算、しおり、割り勘を管理できる旅行リストサイトです。">
-<title>日本全国 旅行スポット図鑑 | TRAVEL ARCHIVE JAPAN</title>
+<title>日本全国 旅行スポット図鑑 v9 | TRAVEL ARCHIVE JAPAN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
@@ -378,12 +378,10 @@ body{
   font-size:10px;font-weight:600;padding:2px 8px;border-radius:999px;
 }
 .spot-media:not(.real)::before{
-  content:"イメージ写真";position:absolute;right:8px;bottom:8px;z-index:2;
-  font-size:10px;color:#fff;background:rgba(0,0,0,.55);padding:2px 7px;border-radius:999px;
+  content:none;display:none;
 }
 .spot-media.real::before{
-  content:"Wikipedia写真";position:absolute;right:8px;bottom:8px;z-index:2;
-  font-size:10px;color:#fff;background:rgba(26,71,56,.78);padding:2px 7px;border-radius:999px;
+  content:none;display:none;
 }
 .spot-heart{
   position:absolute;top:10px;right:10px;z-index:2;
@@ -540,6 +538,30 @@ footer{
 }
 .footer-brand{color:#fff;font-size:16px;font-weight:700;letter-spacing:.12em;margin-bottom:8px}
 
+
+.travel-mode-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+.travel-mode-label{font-size:12px;font-weight:700;color:var(--muted);margin-right:4px}
+.mode-chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:5px 12px;border-radius:999px;font-size:12px;font-weight:600;
+  cursor:pointer;transition:.15s;font-family:inherit;
+}
+.mode-chip:hover{background:var(--accent-soft);border-color:#c2d4cc}
+.mode-chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.plan-leg-links{
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+  padding:5px 0 8px 16px;font-size:11.5px;color:var(--muted);
+  border-left:2px dashed #c8d6cf;margin:0 0 0 10px;
+}
+.plan-leg-links a{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:3px 10px;border-radius:999px;text-decoration:none;font-weight:600;
+  border:1px solid var(--line);background:#fff;color:var(--blue);transition:.15s;
+}
+.plan-leg-links a:hover{background:var(--blue-soft);border-color:#a8c8df}
+.plan-leg-links a.yahoo{color:#c0392b;border-color:#ebd0cd;background:#fdf6f6}
+.plan-leg-links a.yahoo:hover{background:#fae8e6}
+
 /* Print / PDF Area */
 #planPrintArea{display:none}
 @media print{
@@ -583,6 +605,689 @@ footer{
   .spots,.selected-groups{grid-template-columns:1fr}
   input,select{font-size:16px!important}
 }
+
+.field-spot{position:relative}
+.suggest-list{
+  position:absolute;left:0;right:0;top:100%;z-index:50;
+  background:#fff;border:1px solid var(--line);border-radius:12px;
+  box-shadow:var(--shadow-md);margin-top:4px;max-height:280px;overflow-y:auto;
+  display:none;
+}
+.suggest-list.open{display:block}
+.suggest-item{
+  width:100%;text-align:left;border:0;background:#fff;
+  padding:10px 14px;cursor:pointer;font:inherit;
+  border-bottom:1px solid #f0ede6;display:flex;flex-direction:column;gap:2px;
+}
+.suggest-item:last-child{border-bottom:0}
+.suggest-item:hover{background:var(--accent-soft)}
+.suggest-title{font-size:13.5px;font-weight:700;color:var(--ink)}
+.suggest-desc{font-size:11.5px;color:var(--muted)}
+.suggest-empty{padding:10px 14px;font-size:12px;color:var(--muted)}
+
+.pref-warning{
+  display:none;
+  margin-top:8px;
+  padding:9px 12px;
+  border-radius:10px;
+  background:var(--red-soft);
+  border:1px solid #e9c7c4;
+  color:var(--red);
+  font-size:12.5px;
+  font-weight:700;
+  line-height:1.5;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.pref-warning.show{display:flex}
+.pref-warning-btn{
+  border:1px solid var(--red);
+  background:#fff;
+  color:var(--red);
+  border-radius:999px;
+  padding:4px 10px;
+  font:inherit;
+  font-size:11.5px;
+  font-weight:700;
+  cursor:pointer;
+  white-space:nowrap;
+  transition:.15s;
+}
+.pref-warning-btn:hover{background:var(--red);color:#fff}
+
+.preset-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  padding:24px 28px;box-shadow:var(--shadow-sm);
+}
+.preset-head{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.preset-title{font-size:17px;font-weight:700;margin:0;color:var(--ink)}
+.preset-sub{font-size:13px;color:var(--muted);margin:3px 0 0}
+.preset-main-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.preset-regions{display:flex;gap:8px;flex-wrap:wrap}
+.preset-region-btn{
+  border:1px solid var(--line);background:#faf9f6;color:var(--ink);
+  padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:.15s;font-family:inherit;
+}
+.preset-region-btn:hover{background:var(--accent-soft);border-color:#c2d4cc;color:var(--accent-deep)}
+.preset-status{font-size:12px;color:var(--muted);margin:12px 0 0}
+.preset-badge{
+  display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;
+  font-size:10px;font-weight:700;background:var(--accent-soft);color:var(--accent-deep);
+  vertical-align:middle;
+}
+
+/* === Added in v5: Heatmap (visited only), Roulette, Multi/Exclude Genre Chips === */
+.chip-btn.exclude{
+  background:var(--red-soft);border-color:var(--red);color:var(--red);
+  text-decoration:line-through;
+}
+.chip-btn.exclude:hover{background:#f7dedc}
+.genre-hint{font-size:11.5px;color:var(--muted);margin:-8px 0 14px}
+
+/* Roulette Section */
+.roulette-panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  padding:26px 28px;box-shadow:var(--shadow-sm);
+}
+.roulette-controls{
+  display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:18px;
+}
+.roulette-controls .field{min-width:150px;flex:0 1 180px}
+.roulette-stage{
+  background:linear-gradient(135deg,var(--accent-soft),#f8f6f1);
+  border:1px solid #c6dad0;border-radius:18px;padding:24px 20px;
+  text-align:center;min-height:124px;display:flex;flex-direction:column;
+  justify-content:center;align-items:center;gap:8px;
+}
+.roulette-pref{
+  font-size:12.5px;font-weight:700;color:var(--accent);
+  background:#fff;border:1px solid #c6dad0;border-radius:999px;padding:3px 12px;
+}
+.roulette-spot{
+  font-size:clamp(22px,4vw,30px);font-weight:700;color:var(--accent-deep);
+  line-height:1.3;min-height:1.4em;
+}
+.roulette-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.roulette-stage.spinning .roulette-spot{opacity:.75;transform:scale(.98);transition:opacity .08s, transform .08s}
+
+/* Japan Tile Heatmap (visited ONLY changes color) */
+.jp-map-wrap{margin-top:18px}
+.jp-map-legend{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  font-size:12px;color:var(--muted);margin-bottom:10px;
+}
+.jp-legend-item{display:inline-flex;align-items:center;gap:6px}
+.jp-legend-swatch{
+  width:14px;height:14px;border-radius:4px;border:1px solid var(--line);background:#efede8;display:inline-block;
+}
+.jp-legend-swatch.visited{background:var(--accent);border-color:var(--accent-deep)}
+.jp-tile-map{
+  display:grid;
+  grid-template-columns:repeat(12, minmax(0, 1fr));
+  gap:5px;
+  max-width:760px;
+}
+.jp-tile{
+  aspect-ratio:1 / 0.9;
+  border-radius:7px;
+  border:1px solid #dcd8cf;
+  background:#efede8;
+  color:#4f5b55;
+  font-size:11px;
+  font-weight:700;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;padding:2px;line-height:1.15;
+  transition:transform .15s, box-shadow .15s;
+}
+.jp-tile:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(0,0,0,.1)}
+.jp-tile.visited{
+  background:var(--accent);
+  border-color:var(--accent-deep);
+  color:#fff;
+}
+@media(max-width:600px){
+  .jp-tile-map{gap:3px}
+  .jp-tile{font-size:9px;border-radius:5px}
+}
+
+
+/* === v7 Editorial Travel Magazine & Boarding Pass Theme === */
+:root{
+  --sand:#f4f0e8;
+  --paper:#fbf9f4;
+  --accent:#1a4738;
+  --accent-deep:#0f2d23;
+  --terracotta:#b85a3a;
+  --terracotta-soft:#f8ece7;
+  --ink:#1b221e;
+  --line:#dcd5c7;
+}
+body{
+  background-color:var(--sand);
+  background-image:radial-gradient(rgba(26,71,56,.045) 1px, transparent 1px);
+  background-size:20px 20px;
+}
+
+/* Chapter Timetable Bar (inspired by editorial story flow) */
+.chapter-bar{
+  position:sticky;top:54px;z-index:55;
+  background:rgba(251,249,244,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:8px 20px;
+  display:flex;justify-content:center;gap:6px;flex-wrap:wrap;
+}
+.chapter-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11.5px;font-weight:700;letter-spacing:.04em;
+  color:var(--muted);text-decoration:none;
+  padding:5px 12px;border-radius:999px;border:1px solid transparent;
+  transition:.2s;background:none;cursor:pointer;font-family:inherit;
+}
+.chapter-pill .ch-num{
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:10px;color:var(--terracotta);font-weight:800;
+}
+.chapter-pill:hover{
+  background:#fff;border-color:var(--line);color:var(--accent-deep);
+}
+@media(max-width:600px){
+  .chapter-bar{top:88px;justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;padding:7px 12px}
+  .chapter-pill{white-space:nowrap}
+}
+
+/* Editorial Boarding Pass Hero Card */
+.ticket-hero{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:0 14px 36px rgba(15,45,35,.08);
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:1fr 240px;
+  position:relative;
+}
+.ticket-main{
+  padding:28px 30px;
+  border-right:2px dashed var(--line);
+  position:relative;
+}
+.ticket-main::before, .ticket-main::after{
+  content:"";position:absolute;right:-11px;width:20px;height:20px;
+  background:var(--sand);border:1px solid var(--line);border-radius:50%;
+}
+.ticket-main::before{top:-11px}
+.ticket-main::after{bottom:-11px}
+.ticket-kicker{
+  font-size:10.5px;letter-spacing:.22em;font-weight:800;
+  color:var(--terracotta);text-transform:uppercase;margin-bottom:6px;
+  display:flex;align-items:center;gap:8px;
+}
+.ticket-title{
+  font-size:20px;font-weight:700;margin:0 0 14px;color:var(--accent-deep);
+}
+.ticket-stub{
+  background:linear-gradient(160deg,#1a4738,#102e24);
+  color:#fff;padding:24px 20px;
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+  text-align:center;
+}
+.stub-code{
+  font-family:"Plus Jakarta Sans",sans-serif;
+  font-size:24px;font-weight:800;letter-spacing:.14em;line-height:1.1;
+}
+.stub-route{
+  font-size:11px;letter-spacing:.12em;opacity:.85;margin-top:4px;
+}
+.stub-stamp{
+  border:2px dashed rgba(255,255,255,.55);
+  border-radius:50%;width:82px;height:82px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transform:rotate(-8deg);
+  font-size:10px;font-weight:700;letter-spacing:.08em;
+  margin:14px 0;
+}
+.stub-stamp strong{font-size:14px;color:#8ee0b8;letter-spacing:.04em}
+.stub-barcode{
+  width:100%;height:26px;opacity:.75;
+  background:repeating-linear-gradient(90deg,#fff 0px,#fff 2px,transparent 2px,transparent 5px,#fff 5px,#fff 6px,transparent 6px,transparent 9px);
+  border-radius:2px;
+}
+@media(max-width:760px){
+  .ticket-hero{grid-template-columns:1fr}
+  .ticket-main{border-right:0;border-bottom:2px dashed var(--line);padding:22px 20px}
+  .ticket-main::before{top:auto;bottom:-11px;left:-11px;right:auto}
+  .ticket-main::after{top:auto;bottom:-11px;right:-11px}
+}
+
+/* Folded corner / Polaroid editorial touch on spot cards */
+.spot-card{
+  background:var(--paper);
+  border:1px solid #dfd8ca;
+  position:relative;
+}
+.spot-card::after{
+  content:"";position:absolute;top:0;right:0;
+  border-width:0 0 0 0;pointer-events:none;
+}
+.section-head{
+  border-bottom:1px solid var(--line);
+}
+.sec-en{
+  color:var(--terracotta);
+}
+
+/* Stamp badge in header */
+.hero-stamp-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(184,90,58,.92);color:#fff;
+  font-size:11px;font-weight:700;letter-spacing:.08em;
+  padding:4px 12px;border-radius:999px;margin-bottom:12px;
+}
+
+/* Paper plane click effect */
+.spark-plane{
+  position:fixed;pointer-events:none;z-index:999;
+  font-size:18px;
+  animation:flyPlane 1.1s ease-out forwards;
+}
+@keyframes flyPlane{
+  0%{opacity:1;transform:translate(-50%,-50%) scale(.8) rotate(-10deg)}
+  100%{opacity:0;transform:translate(calc(-50% + 48px), calc(-50% - 64px)) scale(1.25) rotate(12deg)}
+}
+
+/* Refined panel paper feel */
+.add-panel,.preset-box,.roulette-panel,.explorer-box,.list-panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  box-shadow:0 8px 26px rgba(15,45,35,.06);
+}
+
+
+/* === v8 Bold Editorial Magazine Redesign === */
+:root{
+  --sand:#f1ede4;
+  --paper:#fdfbf7;
+  --accent:#173d31;
+  --accent-deep:#0c241c;
+  --terracotta:#c85a32;
+  --gold-line:#c9a25e;
+  --ink:#181e1b;
+  --line:#d5cebf;
+}
+body{
+  background-color:var(--sand);
+  background-image:
+    linear-gradient(rgba(23,61,49,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23,61,49,.03) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+
+/* Marquee Editorial Ticker under Hero */
+.editorial-ticker{
+  background:var(--accent-deep);
+  color:#f5efe4;
+  overflow:hidden;
+  white-space:nowrap;
+  padding:11px 0;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.18em;
+  border-top:2px solid var(--gold-line);
+  border-bottom:2px solid var(--gold-line);
+}
+.ticker-track{
+  display:inline-block;
+  animation:tickerScroll 28s linear infinite;
+}
+@keyframes tickerScroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* Dramatic Magazine Hero Framing */
+.hero{
+  min-height:84vh;
+  border-bottom:1px solid var(--line);
+}
+.hero h1{
+  font-size:clamp(38px,6.8vw,68px);
+  letter-spacing:.04em;
+}
+.hero-kicker{
+  background:rgba(200,90,50,.92);
+  color:#fff;
+  padding:6px 14px;
+  border-radius:999px;
+  font-size:11px;
+  letter-spacing:.18em;
+  box-shadow:0 6px 18px rgba(0,0,0,.22);
+}
+.hero-kicker::before{display:none}
+.hero-stats{
+  background:rgba(12,36,28,.72);
+  border:1px solid rgba(201,162,94,.55);
+  box-shadow:0 16px 40px rgba(0,0,0,.32);
+}
+.h-stat strong{color:#f5d59c}
+
+/* Distinct Magazine Chapter Bar */
+.chapter-bar{
+  background:#fdfbf7;
+  border-bottom:2px solid var(--accent-deep);
+  padding:10px 18px;
+  box-shadow:0 6px 18px rgba(12,36,28,.06);
+}
+.chapter-pill{
+  border:1px solid var(--line);
+  background:#f4f0e7;
+  color:var(--accent-deep);
+  padding:6px 14px;
+}
+.chapter-pill:hover{
+  background:var(--accent-deep);
+  border-color:var(--accent-deep);
+  color:#fff;
+}
+.chapter-pill:hover .ch-num{color:#f5d59c}
+
+/* Bold Section Headers with Oversized Magazine Number */
+.section-head{
+  border-bottom:2px solid var(--accent-deep);
+  padding-bottom:16px;
+  position:relative;
+}
+.sec-en{
+  display:inline-block;
+  background:var(--terracotta);
+  color:#fff;
+  padding:3px 10px;
+  border-radius:4px;
+  font-size:10.5px;
+  letter-spacing:.16em;
+  margin-bottom:8px;
+}
+.sec-title{
+  font-size:clamp(24px,3.4vw,34px);
+  color:var(--accent-deep);
+}
+
+/* Tactile Ticket & Panels with crisp offset editorial shadow */
+.ticket-hero{
+  border:2px solid var(--accent-deep);
+  box-shadow:8px 8px 0 rgba(23,61,49,.12);
+}
+.ticket-main{
+  background:linear-gradient(135deg,#fdfbf7,#f6f1e6);
+}
+.preset-box,.roulette-panel,.add-panel,.explorer-box,.list-panel{
+  border:1.5px solid var(--accent-deep);
+  box-shadow:6px 6px 0 rgba(23,61,49,.09);
+  border-radius:18px;
+}
+
+/* Polaroid / Magazine Spot Cards */
+.spot-card{
+  background:#fff;
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  padding:10px 10px 0 10px;
+  box-shadow:0 8px 20px rgba(12,36,28,.08);
+  transition:transform .28s cubic-bezier(.22,1,.36,1), box-shadow .28s ease, border-color .2s;
+}
+.spot-card:hover{
+  transform:translateY(-6px) rotate(-.6deg);
+  box-shadow:0 16px 32px rgba(12,36,28,.16);
+  border-color:var(--accent);
+}
+.spot-media{
+  border-radius:9px;
+  aspect-ratio:16/11;
+}
+.spot-body{
+  padding:14px 6px 12px;
+}
+.spot-title{
+  font-family:"Noto Serif JP",Georgia,serif;
+  font-size:16px;
+  letter-spacing:.02em;
+}
+.spot-desc-fallback{
+  font-size:12px;
+  color:var(--muted);
+  margin:2px 0 0;
+  line-height:1.5;
+}
+.wiki{
+  color:#46524c;
+  font-size:12.2px;
+}
+
+/* Roulette Stage glow & ticket vibe */
+.roulette-stage{
+  background:linear-gradient(135deg,#173d31,#0e2820);
+  color:#fff;
+  border:2px solid var(--gold-line);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
+}
+.roulette-pref{
+  background:var(--terracotta);
+  color:#fff;
+  border:0;
+}
+.roulette-spot{
+  color:#f8e2b5;
+}
+.roulette-stage .btn-action{
+  background:rgba(255,255,255,.14);
+  color:#fff;
+  border-color:rgba(255,255,255,.35);
+}
+.roulette-stage .btn-action.primary{
+  background:#f5d59c;
+  color:#0c241c;
+  border-color:#f5d59c;
+}
+
+
+/* === v9 Luxury Travel Magazine Polish === */
+:root{
+  --sand:#f6f3ec;
+  --paper:#ffffff;
+  --accent:#143d32;
+  --accent-deep:#0a221c;
+  --terracotta:#b85d38;
+  --gold-line:#c5a059;
+  --line:#e2dcd0;
+  --shadow-soft:0 10px 30px rgba(10,34,28,.07);
+  --shadow-hover:0 18px 40px rgba(10,34,28,.14);
+}
+body{
+  background:radial-gradient(circle at 12% 0%, #fcfaf6 0%, #f4f0e6 55%, #ece6d9 100%);
+  color:#1b221f;
+}
+.hero::after{
+  background:linear-gradient(180deg, rgba(10,24,19,.38) 0%, rgba(10,24,19,.18) 42%, rgba(10,24,19,.78) 100%);
+}
+.hero-stats{
+  background:rgba(10,34,28,.62);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(197,160,89,.45);
+  border-radius:22px;
+}
+.editorial-ticker{
+  background:var(--accent-deep);
+  border-top:1px solid var(--gold-line);
+  border-bottom:1px solid var(--gold-line);
+  letter-spacing:.22em;
+}
+.chapter-bar{
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 4px 20px rgba(10,34,28,.04);
+}
+.chapter-pill{
+  background:transparent;
+  border:1px solid rgba(20,61,50,.14);
+  transition:all .22s ease;
+}
+.chapter-pill:hover{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+  transform:translateY(-1px);
+}
+.ticket-hero{
+  border:1px solid var(--line);
+  border-radius:24px;
+  box-shadow:var(--shadow-soft);
+}
+.preset-box,.roulette-panel,.add-panel,.explorer-box,.list-panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:22px;
+  box-shadow:var(--shadow-soft);
+}
+.spot-card{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:8px 8px 0 8px;
+  box-shadow:0 6px 18px rgba(10,34,28,.05);
+  transition:transform .3s cubic-bezier(.22,1,.36,1), box-shadow .3s ease, border-color .25s ease;
+}
+.spot-card:hover{
+  transform:translateY(-6px);
+  box-shadow:var(--shadow-hover);
+  border-color:var(--gold-line);
+}
+.spot-media{
+  border-radius:12px;
+}
+.spot-pref-badge{
+  background:rgba(255,255,255,.94);
+  color:var(--accent-deep);
+  box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+.spot-genre-badge{
+  background:rgba(10,34,28,.82);
+  backdrop-filter:blur(6px);
+}
+.btn-add,.btn-action.primary{
+  background:linear-gradient(135deg,#184a3d,#10332a);
+  box-shadow:0 4px 12px rgba(20,61,50,.22);
+}
+.btn-add:hover,.btn-action.primary:hover{
+  background:linear-gradient(135deg,#1e5c4c,#143d32);
+  transform:translateY(-1px);
+}
+.section-head{
+  border-bottom:1px solid var(--line);
+}
+.sec-en{
+  background:var(--terracotta);
+  border-radius:999px;
+  padding:3px 12px;
+  font-size:10px;
+  letter-spacing:.18em;
+}
+
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#2b3a9b;--accent-deep:#141c52;--accent-soft:#eef0fc;--sand:#f2f5fd;--paper:#fff;--ink:#171d3a;--muted:#59627f;--line:#e2e6f6;--terracotta:#ff5a3c;--terracotta-soft:#fff0ec;--gold-line:#ffb627}
+body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gradient(900px 600px at 0 30%,#ffe7de,transparent 70%),radial-gradient(900px 700px at 100% 65%,#ddf3f3,transparent 70%),var(--sand)}
+.serif,h1,h2{font-family:"Shippori Mincho B1",serif}
+.hero-kicker,.editorial-ticker,.ch-num,.ticket-kicker,.region-en,.sec-en{display:none}
+.hero{min-height:92vh;max-height:860px}
+.hero[data-time=morning]{--s1:#3b4a8c;--s2:#f58a7a;--s3:#ffd59a;--sun:#fff1c1;--m1:#565a96;--m2:#353b70;--sea:#2f5d86}
+.hero[data-time=day]{--s1:#1668c7;--s2:#5bb8ee;--s3:#cdeeff;--sun:#fff6cf;--m1:#3f78a8;--m2:#1f5a78;--sea:#0d7f9c}
+.hero[data-time=evening]{--s1:#2b1f5c;--s2:#e5486a;--s3:#ffb04a;--sun:#ffe08a;--m1:#64306a;--m2:#3a1f4d;--sea:#3d2a5e}
+.hero[data-time=night]{--s1:#050a22;--s2:#17245c;--s3:#33498f;--sun:#f4f1d0;--m1:#1d2958;--m2:#0e1638;--sea:#0b1740}
+.scene{animation:none;transform:none}.stars{opacity:0}.hero[data-time=night] .stars{opacity:1;animation:twinkle 3s ease-in-out infinite alternate}
+.sun{transition:transform 1s,fill 1s}.hero[data-time=day] .sun{transform:translateY(-110px)}.hero[data-time=night] .sun{transform:translateY(-100px)}
+.waves{animation:drift 7s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(60px)}}@keyframes twinkle{from{opacity:.35}}
+.hero::after{background:linear-gradient(75deg,rgba(8,12,40,.65),rgba(8,12,40,.05) 55%,transparent);pointer-events:none}
+.hero-copy{display:grid;grid-template-columns:1fr auto;column-gap:48px;align-items:end;max-width:660px}
+.hero-desc{text-shadow:0 1px 10px rgba(5,10,40,.9)}
+.hero h1{grid-column:2;grid-row:1/3;writing-mode:vertical-rl;font-size:clamp(30px,5.4vh,54px);letter-spacing:.14em;line-height:1.6;margin:0;font-weight:800;text-shadow:0 2px 20px rgba(5,10,40,.6)}
+.hero-desc{grid-column:1;grid-row:1}.hero-actions{grid-column:1;grid-row:2}
+.btn-hero.primary{background:linear-gradient(135deg,#ff6a3d,#ff3d71);color:#fff}.btn-hero.primary:hover{background:#ff4d55}
+.hero-stats{background:rgba(10,16,50,.35);border-color:rgba(255,255,255,.25)}.h-stat strong{color:#fff}
+.time-switch{position:absolute;z-index:3;left:24px;top:110px;display:flex;gap:6px}
+.time-switch button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(10,16,50,.3);color:#fff;font:700 14px "Shippori Mincho B1",serif;cursor:pointer}
+.time-switch button[aria-pressed=true]{background:#fff;color:#171d3a}
+.nav{margin:10px 12px 0;border-radius:28px}.nav.scrolled,.nav.solid{background:rgba(255,255,255,.88);box-shadow:0 10px 30px -12px rgba(39,52,139,.35)}
+.chapter-bar{top:72px;background:rgba(255,255,255,.82)}
+.sec-title::before,.ticket-title::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--terracotta);margin-right:.45em}
+.add-panel,.list-panel,.explorer-box{border:0;border-radius:28px;box-shadow:0 20px 50px -24px rgba(39,52,139,.38)}
+.btn-add,.btn-action.primary,.fab button{background:linear-gradient(135deg,#ff6a3d,#ff3d71);border:0;color:#fff;border-radius:999px}
+.roulette-stage{background:linear-gradient(135deg,#fff0ec,#eef0fc);border:2px dashed #ff9a86}
+.region-card{border-radius:24px}.region-card:nth-child(1){--c:#1e7fd0}.region-card:nth-child(2){--c:#0f9d7a}.region-card:nth-child(3){--c:#5b4bd6}.region-card:nth-child(4){--c:#e2603b}.region-card:nth-child(5){--c:#c3326b}.region-card:nth-child(6){--c:#d18a08}.region-card:nth-child(7){--c:#2f9e44}.region-card:nth-child(8){--c:#d93a3a}
+.region-card::after{background:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,0) 45%,color-mix(in srgb,var(--c) 90%,transparent))}
+.region-name,.region-foot{text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.photo-credit{font-size:11.5px;color:var(--muted);margin:12px 0 0}.photo-credit a{color:var(--muted)}
+.region-content{top:16px}.region-name{position:absolute;right:0;top:0;writing-mode:vertical-rl;font-size:30px;letter-spacing:.12em}.region-foot{position:absolute;left:0;right:0;bottom:0}
+.spot-card{border-radius:24px;border:0;box-shadow:0 14px 34px -20px rgba(39,52,139,.45)}.spot-card:hover{transform:translateY(-8px) rotate(-.4deg);box-shadow:0 26px 44px -20px rgba(255,90,60,.5)}
+.spot-card.checked{box-shadow:0 0 0 3px var(--terracotta)}.spot-media{aspect-ratio:4/3}
+.spot-heart.active{background:#ff3d71;animation:pop .45s}@keyframes pop{50%{transform:scale(1.35)}}
+.petal{position:fixed;z-index:200;width:11px;height:8px;border-radius:80% 0 80% 0;background:#ff9ab5;pointer-events:none}
+@media(max-width:600px){.hero{padding-top:170px;max-height:none}.time-switch{top:116px;left:18px}.hero-copy{column-gap:16px}.hero h1{font-size:31px}.region-name{font-size:24px}.nav{margin:6px 6px 0;border-radius:22px}.chapter-bar{top:100px}.nav-link{font-size:11px;padding:6px 3px}.nav-pill{font-size:11px;padding:5px 8px}}
+@media(min-width:700px){.torii{transform:translate(-245px,0)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>
+#bFrom{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;width:100%}
+.bc-styles{display:flex;gap:8px;margin-bottom:14px}.bc-styles button{flex:1;font:700 13.5px inherit;padding:11px 8px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.15s}.bc-styles button.on{border-color:#ff5a3c;background:#fff0ec;color:#c0362c}
+.bc-controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin:14px 0 6px;padding-top:12px;border-top:1px solid var(--line)}
+.bc-checks{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.bc-checks .add-check{margin-top:0}
+.bc-sort-wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:12.5px;font-weight:700;color:var(--muted)}
+.bc-sort-wrap select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.bc-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0 6px}
+.bc-stat{background:linear-gradient(135deg,#f8faff,#eef0fc);border:1px solid #d9def4;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.bc-stat span{font-size:11.5px;font-weight:700;color:var(--muted)}
+.bc-stat strong{font-size:20px;color:var(--accent-deep);line-height:1.25}
+.bc-stat small{font-size:11px;color:var(--muted)}
+#bRows{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(310px,100%),1fr));gap:14px;margin-top:14px}
+.bc{border:1px solid var(--line);border-radius:20px;padding:16px;background:#fff;box-shadow:0 12px 30px -22px rgba(39,52,139,.45);display:flex;flex-direction:column;gap:8px;position:relative;transition:transform .18s,box-shadow .18s}
+.bc:hover{transform:translateY(-2px);box-shadow:0 16px 34px -20px rgba(39,52,139,.5)}
+.bc.best{border-color:#ff5a3c;box-shadow:0 0 0 2px rgba(255,90,60,.14),0 12px 30px -22px rgba(255,90,60,.5)}
+.bc-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bc-title{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bc-head strong{font-size:18px;color:var(--ink)}
+.bc-rank{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;background:#fff0ec;color:#c0362c}
+.bc-head b{font-size:25px;color:var(--accent);letter-spacing:-.02em}
+.bc-meta-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:var(--muted)}
+.bc-tag{display:inline-block;font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:#e3f6ee;color:#0f7a55}
+.bc-tag.over{background:#ffe9e6;color:#c0362c}
+.bc-tag.input{background:#eef0fc;color:var(--accent)}
+.bc-bar-wrap{margin:2px 0 0}
+.bc-bar{display:flex;height:13px;border-radius:999px;overflow:hidden;background:var(--line);margin-bottom:6px}
+.bc-bar .c1{background:#ff5a3c}.bc-bar .c2{background:#3d55c9}.bc-bar .c3{background:#ffb627}.bc-bar .c4{background:#0f9d7a}
+.bc-legend{display:flex;flex-wrap:wrap;gap:3px 10px;font-size:11.5px;color:#333}
+.bc-legend span::before{content:"●";margin-right:3px}
+.bc-legend .c1::before{color:#ff5a3c}.bc-legend .c2::before{color:#3d55c9}.bc-legend .c3::before{color:#ffb627}.bc-legend .c4::before{color:#0f9d7a}
+.bc-modes{display:flex;gap:6px;margin:4px 0}
+.bc-modes button{flex:1;font:inherit;font-size:11px;line-height:1.4;padding:7px 4px;border-radius:12px;border:1.5px solid var(--line);background:#fafbff;color:var(--ink);cursor:pointer;transition:.15s}
+.bc-modes button.on{border-color:var(--accent);background:var(--accent-soft);font-weight:700;color:var(--accent-deep)}
+.bc-modes em{display:inline-block;font-style:normal;color:#c0362c;font-size:10px;font-weight:700;margin-left:3px}
+.bc-modes small{display:block;font-size:10px;color:var(--muted);font-weight:500}
+.bc-foot{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:11.5px;padding-top:8px;border-top:1px dashed var(--line)}
+.bc-foot label{display:flex;align-items:center;gap:4px;font-weight:600;color:var(--muted)}
+.bc-foot input{width:6.8em;padding:4px 6px;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--ink)}
+.bc-foot a{color:var(--blue);font-weight:700;text-decoration:none}
+.bc-foot a:hover{text-decoration:underline}
+.bc-diff{font-size:11px;color:#0f7a55;font-weight:700}
+.bc-diff.up{color:#c0362c}
 </style>
 </head>
 <body>
@@ -602,7 +1307,19 @@ footer{
 <!-- HOME VIEW -->
 <div class="view active" id="viewHome">
   <header class="hero">
-    <img class="hero-bg" src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1800&q=85" alt="日本の風景">
+    <svg class="hero-bg scene" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s1)"/><stop offset=".55" style="stop-color:var(--s2)"/><stop offset=".85" style="stop-color:var(--s3)"/></linearGradient></defs>
+<rect width="1440" height="800" fill="url(#sky)"/>
+<g class="stars" fill="#fff"><circle cx="120" cy="140" r="2"/><circle cx="330" cy="90" r="1.5"/><circle cx="520" cy="200" r="2"/><circle cx="640" cy="80" r="1.5"/><circle cx="760" cy="170" r="2"/><circle cx="930" cy="110" r="1.5"/><circle cx="1120" cy="220" r="2"/><circle cx="1310" cy="120" r="1.5"/></g>
+<circle class="sun" cx="830" cy="330" r="62" style="fill:var(--sun)"/>
+<path d="M140 650 L545 300 Q600 262 655 300 L1070 650Z" style="fill:var(--m1)"/>
+<path d="M466 368 L545 300 Q600 262 655 300 L738 370 L696 356 L665 392 L625 352 L590 398 L548 356 L512 388Z" fill="#fff" opacity=".93"/>
+<path d="M0 560 Q180 450 360 580 T760 590 Q980 500 1140 560 T1440 500 V800 H0Z" style="fill:var(--m2)"/>
+<rect y="650" width="1440" height="150" style="fill:var(--sea)"/>
+<g class="waves" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"><path d="M-80 690 q40 -18 80 0 t80 0 t80 0 M420 720 q40 -18 80 0 t80 0 t80 0 M900 685 q40 -18 80 0 t80 0 M1220 735 q40 -18 80 0 t80 0 t80 0"/></g>
+<g class="torii" style="fill:#ff5a3c" transform="translate(-115 0)"><path d="M838 590 Q900 604 962 590 L958 606 Q900 618 842 606Z"/><rect x="850" y="626" width="100" height="10"/><rect x="862" y="604" width="12" height="96"/><rect x="926" y="604" width="12" height="96"/></g>
+</svg>
+<div class="time-switch" role="group" aria-label="空の時間帯"><button type="button" data-time="morning">朝</button><button type="button" data-time="day">昼</button><button type="button" data-time="evening">夕</button><button type="button" data-time="night">夜</button></div>
     <div class="hero-inner">
       <div class="hero-copy">
         <div class="hero-kicker sans-en">MY TRAVEL ARCHIVE</div>
@@ -620,23 +1337,115 @@ footer{
       </div>
     </div>
   </header>
+  <div class="editorial-ticker sans-en" aria-hidden="true">
+    <div class="ticker-track">
+      JAPAN TRAVEL ARCHIVE ✦ 47 PREFECTURES ✦ CURATED SPOTS &amp; ROUTES ✦ BOARDING PASS EDITION 2026 ✦ JAPAN TRAVEL ARCHIVE ✦ 47 PREFECTURES ✦ CURATED SPOTS &amp; ROUTES ✦ BOARDING PASS EDITION 2026 ✦
+    </div>
+  </div>
+  <div class="chapter-bar" aria-label="旅のタイムテーブル">
+    <a class="chapter-pill" href="#boardingSection"><span class="ch-num">01</span>出発・バックアップ</a>
+    <a class="chapter-pill" href="#presetSection"><span class="ch-num">02</span>主要スポット読込</a>
+    <a class="chapter-pill" href="#rouletteSection"><span class="ch-num">03</span>旅先ルーレット</a>
+    <a class="chapter-pill" href="#addSection"><span class="ch-num">04</span>スポット追加</a>
+    <button type="button" class="chapter-pill" onclick="switchView('explore')"><span class="ch-num">05</span>エリア図鑑 →</button>
+    <button type="button" class="chapter-pill" onclick="switchView('list')"><span class="ch-num">06</span>しおり・予算 →</button>
+  </div>
 
   <main class="container">
-    <section class="section">
-      <div class="add-panel">
-        <div class="field"><label for="originInput">出発地（経路の検索・提案に使います）</label><input id="originInput" type="text" placeholder="例：東京駅、大阪駅、札幌駅"></div>
-        <div class="actions">
-          <button type="button" class="btn-action primary" id="exportBtn">バックアップを保存（JSON）</button>
-          <label class="btn-action">バックアップを読み込む<input type="file" id="importFile" accept=".json" hidden></label>
+    <section class="section" id="boardingSection">
+      <div class="ticket-hero">
+        <div class="ticket-main">
+          <div class="ticket-kicker sans-en"><span>01 / BOARDING PASS</span><span>·</span><span>出発設定 & データ保管</span></div>
+          <h2 class="ticket-title serif">旅のはじまりをセットする</h2>
+          <div class="field">
+            <label for="originInput">出発地（経路の検索・提案に使います）</label>
+            <input id="originInput" type="text" placeholder="例：東京駅、大阪駅、札幌駅">
+          </div>
+          <div class="actions">
+            <button type="button" class="btn-action primary" id="exportBtn">バックアップを保存（JSON）</button>
+            <label class="btn-action">バックアップを読み込む<input type="file" id="importFile" accept=".json" hidden></label>
+          </div>
+          <p class="add-hint">※選んだ場所・追加した場所・しおり・行った記録をまとめてJSONファイルで保存でき、別の端末へ移せます。</p>
         </div>
-        <p class="add-hint">※選んだ場所・追加した場所・しおり・行った記録をまとめてJSONファイルで保存でき、別の端末へ移せます。</p>
+        <div class="ticket-stub">
+          <div>
+            <div class="stub-code">JPN</div>
+            <div class="stub-route">47 PREFECTURES</div>
+          </div>
+          <div class="stub-stamp">
+            <span>TRAVEL</span>
+            <strong>ARCHIVE</strong>
+            <span>2026</span>
+          </div>
+          <div class="stub-barcode" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="presetSection">
+      <div class="preset-box">
+        <div class="preset-head">
+          <div>
+            <div class="sec-en sans-en" style="margin-bottom:4px">02 / CURATED ARCHIVE</div><h2 class="preset-title serif">全国の主要スポット（製作者作）を追加</h2>
+            <p class="preset-sub">普段は0件のままにしておき、必要なときだけ一括または地方別に主要スポットを読み込めます。</p>
+          </div>
+          <span class="preset-status" id="presetCountInfo"></span>
+        </div>
+        <div class="preset-main-actions">
+          <button type="button" class="btn-action primary" id="addAllPresetBtn">＋ 全国一括追加</button>
+          <button type="button" class="btn-action danger" id="removeAllPresetBtn">追加した製作者作スポットだけ削除</button>
+        </div>
+        <div class="preset-regions" id="presetRegionBtns"></div>
+        <p class="preset-status">※すでに入っているスポットや、自分で手入力したスポットは消えません。重複せずに未登録の分だけ追加されます。</p>
+      </div>
+    </section>
+
+
+    <section class="section" id="rouletteSection">
+      <div class="section-head">
+        <div>
+          <span class="sec-en sans-en">03 / Random Roulette</span>
+          <h2 class="sec-title serif">🎲 ランダムで決める</h2>
+          <p class="sec-sub">次にどこへ行くか迷ったときに。条件を選んでルーレットを回すと、1スポットをランダムで選びます。</p>
+        </div>
+      </div>
+      <div class="roulette-panel">
+        <div class="roulette-controls">
+          <div class="field">
+            <label for="rouletteRegion">地方</label>
+            <select id="rouletteRegion"></select>
+          </div>
+          <div class="field">
+            <label for="rouletteGenre">ジャンル</label>
+            <select id="rouletteGenre">
+              <option value="">すべて</option>
+              <option value="絶景">絶景</option>
+              <option value="神社仏閣">神社仏閣</option>
+              <option value="城">城</option>
+              <option value="海">海</option>
+              <option value="温泉">温泉</option>
+              <option value="歴史・街並み">歴史・街並み</option>
+              <option value="その他">その他</option>
+            </select>
+          </div>
+          <button type="button" class="btn-add" id="spinRouletteBtn">🎰 ルーレットを回す！</button>
+        </div>
+        <div class="roulette-stage" id="rouletteStage">
+          <div class="roulette-pref" id="roulettePref">全国からランダム抽選</div>
+          <div class="roulette-spot serif" id="rouletteSpot">ボタンを押してスタート</div>
+          <div class="roulette-actions" id="rouletteActions" style="display:none">
+            <button type="button" class="btn-action primary" id="rouletteAddBtn">♡ 行きたい場所に追加</button>
+            <a class="btn-action" id="rouletteMapLink" href="#" target="_blank" rel="noopener">📍 地図で見る</a>
+            <button type="button" class="btn-action" id="rouletteJumpBtn">一覧へ飛ぶ</button>
+          </div>
+        </div>
       </div>
     </section>
 
     <section class="section" id="addSection">
       <div class="section-head">
         <div>
-          <span class="sec-en sans-en">Add New Spot</span>
+          <span class="sec-en sans-en">04 / Add New Spot</span>
           <h2 class="sec-title serif">新しいスポットを追加</h2>
           <p class="sec-sub">地方と都道府県を選んでスポット名を入れるだけで、図鑑にすぐ追加・保存されます。</p>
         </div>
@@ -653,7 +1462,9 @@ footer{
           </div>
           <div class="field field-spot">
             <label for="addName">スポット名</label>
-            <input id="addName" type="text" placeholder="例：兼六園の茶屋、○○展望台 など" required>
+            <input id="addName" type="text" placeholder="例：兼六園、清水寺 など（地名や施設名を入力）" autocomplete="off" required>
+            <div id="addSuggestList" class="suggest-list" role="listbox"></div>
+            <div id="addPrefWarning" class="pref-warning" role="alert"></div>
           </div>
           <button type="submit" class="btn-add">＋ 追加する</button>
         </form>
@@ -712,6 +1523,7 @@ footer{
           <label class="toggle-pill"><input id="selectedOnly" type="checkbox">選択済みだけ表示</label>
           <input id="customOnly" type="checkbox" hidden>
         </div>
+        <p class="genre-hint">※ジャンルは <strong>1回クリック＝選択（緑・複数可）</strong> ／ <strong>2回＝除外（赤・取り消し線）</strong> ／ <strong>3回＝解除</strong></p>
         <div class="genre-chips" id="genreChips" role="group" aria-label="ジャンルで絞り込む">
           <button type="button" class="chip-btn active" data-genre="">すべて</button>
           <button type="button" class="chip-btn" data-genre="絶景">絶景</button>
@@ -755,18 +1567,49 @@ footer{
     <section class="section" id="budgetSection">
       <div class="section-head"><div>
         <h2 class="sec-title serif">予算比較</h2>
-        <p class="sec-sub">1人分の合計が安い順に並びます。行きたい場所を選ぶと、その県だけを比べます。</p>
+        <p class="sec-sub">行き先ごとの1人分の総額目安（往復交通＋宿＋食費＋現地費）と移動時間を比べて、一番お得な旅先を決められます。</p>
       </div></div>
       <div class="list-panel">
+        <div class="bc-styles">
+          <button type="button" data-style="3000,2000,1000">節約スタイル</button>
+          <button type="button" class="on" data-style="6000,3500,2000">ふつう</button>
+          <button type="button" data-style="15000,7000,4000">ぜいたく</button>
+        </div>
         <div class="b-form">
+          <label>出発する都道府県<select id="bFrom"></select></label>
           <label>泊数<input id="bNights" type="number" min="0" value="1"></label>
-          <label>宿代（1泊・円）<input id="bHotel" type="number" min="0" step="500" value="4000"></label>
-          <label>食費など（1日・円）<input id="bFood" type="number" min="0" step="500" value="3000"></label>
+          <label>宿代（1泊・円）<input id="bHotel" type="number" min="0" step="500" value="6000"></label>
+          <label>食費（1日・円）<input id="bFood" type="number" min="0" step="500" value="3500"></label>
+          <label>現地費・観光（1日・円）<input id="bLocal" type="number" min="0" step="500" value="2000"></label>
           <label>予算の上限（円）<input id="bLimit" type="number" min="0" step="1000" value="30000"></label>
         </div>
-        <label class="add-check"><input type="checkbox" id="bAll">全国を表示する</label>
+        <div class="bc-controls">
+          <div class="bc-checks">
+            <label class="add-check"><input type="checkbox" id="bAll">全国を表示する</label>
+            <label class="add-check"><input type="checkbox" id="bOnly">予算内だけ表示</label>
+          </div>
+          <div class="bc-sort-wrap">
+            <label>交通手段一括：
+              <select id="bGlobalMode">
+                <option value="cheap">最安を自動選択</option>
+                <option value="夜行・高速バス">バス優先</option>
+                <option value="新幹線・電車">新幹線・電車優先</option>
+                <option value="飛行機">飛行機優先</option>
+              </select>
+            </label>
+            <label>並び替え：
+              <select id="bSort">
+                <option value="total">総額が安い順</option>
+                <option value="move">交通費が安い順</option>
+                <option value="time">移動が早い順</option>
+                <option value="dist">距離が近い順</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div id="bSummary" class="bc-summary"></div>
         <div id="bRows"></div>
-        <p class="footnote">出発地からの往復交通費を、予約サイトなどで調べて入力してください。現地の移動費と入場料は含みません。離島は別に大きくかかります。</p>
+        <p class="footnote">※交通費・移動時間は県庁所在地どうしの直線距離からの概算です。実際の運賃・所要時間は時期や予約の早さで変動します。「実際の往復料金」を入れると、概算との差額も含めて再計算され、端末に保存されます。</p>
       </div>
     </section>
 
@@ -806,6 +1649,12 @@ footer{
       </div></div>
       <div class="list-panel">
         <div class="field"><label for="planTitle">旅のタイトル</label><input id="planTitle" type="text" placeholder="例：京都2泊3日"></div>
+        <div class="travel-mode-bar" id="travelModeBar">
+          <span class="travel-mode-label">移動手段：</span>
+          <button type="button" class="mode-chip" data-tmode="transit">🚃 電車・公共交通</button>
+          <button type="button" class="mode-chip" data-tmode="driving">🚗 車</button>
+          <button type="button" class="mode-chip" data-tmode="walking">🚶 徒歩</button>
+        </div>
         <div id="planBox"></div>
         <div class="actions">
           <button type="button" class="btn-action primary" id="planPdfBtn">📄 PDF保存 / 印刷</button>
@@ -853,59 +1702,56 @@ footer{
 
 <script>
 const baseData = [
-  ["北海道","北海道",["さっぽろ時計台","北海道神宮","函館山","五稜郭公園","小樽運河","富良野・ファーム富田","美瑛・青い池","知床五湖","阿寒湖"]],
-  ["東北","青森県",["弘前城","奥入瀬渓流","十和田湖","三内丸山遺跡","大間崎"]],
-  ["東北","岩手県",["中尊寺金色堂","小岩井農場","浄土ヶ浜","龍泉洞"]],
-  ["東北","宮城県",["松島","瑞巌寺","仙台城跡","蔵王のお釜","秋保温泉"]],
-  ["東北","秋田県",["角館武家屋敷","田沢湖","男鹿半島","乳頭温泉郷"]],
-  ["東北","山形県",["銀山温泉","山寺（立石寺）","蔵王樹氷","羽黒山五重塔"]],
-  ["東北","福島県",["鶴ヶ城","大内宿","五色沼","猪苗代湖"]],
-  ["関東","茨城県",["国営ひたち海浜公園","袋田の滝","偕楽園","大洗磯前神社"]],
-  ["関東","栃木県",["日光東照宮","華厳の滝","中禅寺湖","鬼怒川温泉","あしかがフラワーパーク"]],
-  ["関東","群馬県",["草津温泉","伊香保温泉","富岡製糸場","尾瀬ヶ原"]],
-  ["関東","埼玉県",["川越・蔵造りの町並み","長瀞渓谷","三峯神社"]],
-  ["関東","千葉県",["成田山新勝寺","犬吠埼","鴨川シーワールド","濃溝の滝"]],
-  ["関東","東京都",["浅草寺","明治神宮","東京タワー","渋谷スカイ","高尾山","上野恩賜公園"]],
-  ["関東","神奈川県",["箱根神社","鎌倉大仏","鶴岡八幡宮","江の島","横浜中華街"]],
-  ["中部","新潟県",["清津峡渓谷","佐渡金山","弥彦神社","星峠の棚田"]],
-  ["中部","富山県",["黒部ダム","立山黒部アルペンルート","雨晴海岸","五箇山合掌造り集落"]],
-  ["中部","石川県",["兼六園","金沢城公園","ひがし茶屋街","千里浜なぎさドライブウェイ","近江町市場"]],
-  ["中部","福井県",["東尋坊","永平寺","丸岡城","恐竜博物館"]],
-  ["中部","山梨県",["河口湖","忍野八海","新倉山浅間公園","昇仙峡"]],
-  ["中部","長野県",["松本城","善光寺","上高地","白川郷ではなく妻籠宿","地獄谷野猿公苑","軽井沢"]],
-  ["中部","岐阜県",["白川郷","飛騨高山・古い町並み","下呂温泉","岐阜城"]],
-  ["中部","静岡県",["三保松原","白糸の滝","熱海温泉","大室山","駿府城公園"]],
-  ["中部","愛知県",["名古屋城","犬山城","熱田神宮","ジブリパーク"]],
-  ["近畿","三重県",["伊勢神宮","おかげ横丁","夫婦岩","鬼ヶ城","長島スパーランド"]],
-  ["近畿","滋賀県",["彦根城","琵琶湖","白鬚神社","比叡山延暦寺"]],
-  ["近畿","京都府",["清水寺","伏見稲荷大社","金閣寺","嵐山・竹林の小径","天橋立","平等院鳳凰堂"]],
-  ["近畿","大阪府",["大阪城","道頓堀","通天閣","住吉大社","万博記念公園"]],
-  ["近畿","兵庫県",["姫路城","城崎温泉","有馬温泉","竹田城跡","明石海峡大橋"]],
-  ["近畿","奈良県",["東大寺","奈良公園","春日大社","法隆寺","吉野山"]],
-  ["近畿","和歌山県",["高野山","那智の滝","熊野本宮大社","白良浜","アドベンチャーワールド"]],
-  ["中国","鳥取県",["鳥取砂丘","白兎神社","水木しげるロード","三徳山投入堂"]],
-  ["中国","島根県",["出雲大社","松江城","石見銀山","宍道湖"]],
-  ["中国","岡山県",["倉敷美観地区","岡山後楽園","岡山城","吉備津神社"]],
-  ["中国","広島県",["厳島神社","原爆ドーム","平和記念公園","尾道","しまなみ海道"]],
-  ["中国","山口県",["角島大橋","元乃隅神社","秋吉台","錦帯橋","松下村塾"]],
-  ["四国","徳島県",["鳴門の渦潮","祖谷のかずら橋","大塚国際美術館","眉山"]],
-  ["四国","香川県",["金刀比羅宮","栗林公園","直島","父母ヶ浜","丸亀城"]],
-  ["四国","愛媛県",["道後温泉","松山城","下灘駅","今治城"]],
-  ["四国","高知県",["桂浜","四万十川","高知城","仁淀川","室戸岬"]],
-  ["九州・沖縄","福岡県",["太宰府天満宮","門司港レトロ","糸島・桜井二見ヶ浦","宮地嶽神社","福岡タワー"]],
-  ["九州・沖縄","佐賀県",["吉野ヶ里遺跡","祐徳稲荷神社","唐津城","嬉野温泉"]],
-  ["九州・沖縄","長崎県",["グラバー園","大浦天主堂","軍艦島","稲佐山","ハウステンボス"]],
-  ["九州・沖縄","熊本県",["熊本城","阿蘇山","黒川温泉","上色見熊野座神社"]],
-  ["九州・沖縄","大分県",["別府温泉","由布院温泉","九重“夢”大吊橋","宇佐神宮"]],
-  ["九州・沖縄","宮崎県",["高千穂峡","青島神社","鵜戸神宮","サンメッセ日南"]],
-  ["九州・沖縄","鹿児島県",["桜島","屋久島","仙巌園","指宿温泉","霧島神宮"]],
-  ["九州・沖縄","沖縄県",["美ら海水族館","首里城","古宇利島","万座毛","国際通り","竹富島"]]
+  ["北海道","北海道",[]],
+  ["東北","青森県",[]],
+  ["東北","岩手県",[]],
+  ["東北","宮城県",[]],
+  ["東北","秋田県",[]],
+  ["東北","山形県",[]],
+  ["東北","福島県",[]],
+  ["関東","茨城県",[]],
+  ["関東","栃木県",[]],
+  ["関東","群馬県",[]],
+  ["関東","埼玉県",[]],
+  ["関東","千葉県",[]],
+  ["関東","東京都",[]],
+  ["関東","神奈川県",[]],
+  ["中部","新潟県",[]],
+  ["中部","富山県",[]],
+  ["中部","石川県",[]],
+  ["中部","福井県",[]],
+  ["中部","山梨県",[]],
+  ["中部","長野県",[]],
+  ["中部","岐阜県",[]],
+  ["中部","静岡県",[]],
+  ["中部","愛知県",[]],
+  ["近畿","三重県",[]],
+  ["近畿","滋賀県",[]],
+  ["近畿","京都府",[]],
+  ["近畿","大阪府",[]],
+  ["近畿","兵庫県",[]],
+  ["近畿","奈良県",[]],
+  ["近畿","和歌山県",[]],
+  ["中国","鳥取県",[]],
+  ["中国","島根県",[]],
+  ["中国","岡山県",[]],
+  ["中国","広島県",[]],
+  ["中国","山口県",[]],
+  ["四国","徳島県",[]],
+  ["四国","香川県",[]],
+  ["四国","愛媛県",[]],
+  ["四国","高知県",[]],
+  ["九州・沖縄","福岡県",[]],
+  ["九州・沖縄","佐賀県",[]],
+  ["九州・沖縄","長崎県",[]],
+  ["九州・沖縄","熊本県",[]],
+  ["九州・沖縄","大分県",[]],
+  ["九州・沖縄","宮崎県",[]],
+  ["九州・沖縄","鹿児島県",[]],
+  ["九州・沖縄","沖縄県",[]]
 ];
 
-// 長野県の typo 補正
-baseData.forEach(row => {
-  row[2] = row[2].map(s => s === "白川郷ではなく妻籠宿" ? "妻籠宿" : s);
-});
+
 
 // 47都道府県の代表座標（Wikipediaから座標が取れない場合のフォールバック）
 const prefCoords = {
@@ -947,8 +1793,26 @@ let daySuggestions = {}; // day番号 -> 提案結果キャッシュ
 const keyOf = (p, s) => p + "|" + s;
 const has = (p, s) => chosen.has(keyOf(p, s));
 const splitKey = k => { const i = k.indexOf("|"); return [k.slice(0, i), k.slice(i + 1)]; };
-const routeUrl = (dest, pts) => "https://www.google.com/maps/dir/?api=1" + (origin ? "&origin=" + encodeURIComponent(origin) : "") +
-  "&destination=" + encodeURIComponent(dest) + (pts && pts.length ? "&waypoints=" + encodeURIComponent(pts.join("|")) : "");
+let travelMode = safeLoadJSON("travelMode", "transit"); // transit / driving / walking
+const routeUrl = (dest, pts, customOrigin, modeOverride) => {
+  const o = customOrigin !== undefined ? customOrigin : origin;
+  const m = modeOverride || travelMode || "transit";
+  return "https://www.google.com/maps/dir/?api=1" + (o ? "&origin=" + encodeURIComponent(o) : "") +
+    "&destination=" + encodeURIComponent(dest) +
+    (pts && pts.length ? "&waypoints=" + encodeURIComponent(pts.join("|")) : "") +
+    "&travelmode=" + encodeURIComponent(m);
+};
+const yahooTransitUrl = (from, to, timeStr) => {
+  const params = new URLSearchParams({ from: from || "", to: to || "" });
+  if (timeStr && /^\d{2}:\d{2}$/.test(timeStr)) {
+    const [hh, mm] = timeStr.split(":");
+    params.set("hh", hh);
+    params.set("m1", mm[0]);
+    params.set("m2", mm[1]);
+    params.set("type", "1"); // 出発時刻指定
+  }
+  return "https://transit.yahoo.co.jp/search/result?" + params.toString();
+};
 
 const regionMeta = {
   "北海道": { en:"Hokkaido", photo:"photo-1506744038136-46273834b3fb" },
@@ -1014,12 +1878,19 @@ const spotPhotoCategories = {
 };
 
 function genreOf(n) {
-  if (/神社|寺|大社|神宮|不動尊|鳥居|観音|稲荷|満宮|金色堂|天主堂|大仏|延暦寺|金刀比羅宮/.test(n)) return "神社仏閣";
-  if (/城(?!ヶ)|五稜郭/.test(n)) return "城";
-  if (/温泉|地獄谷|乳頭温泉/.test(n)) return "温泉";
-  if (/海|岬|島|浜|崎|浦|桟橋|渦潮|運河|松島|天橋立|砂丘|水族館|白良浜|万座毛/.test(n)) return "海";
-  if (/山|岳|峰|高原|湖|池|滝|渓|峡|洞|林|川|原|丘|棚田|樹氷|公園|展望|庭園|兼六園|後楽園|偕楽園|栗林公園|上高地|尾瀬/.test(n)) return "絶景";
-  if (/時計台|遺跡|古墳|製糸場|学校|塾|屋敷|金山|石見銀山|茶屋街|美観地区|炭鉱|白川郷|大内宿|妻籠宿|レトロ|町並み|横丁|グラバー園|原爆ドーム/.test(n)) return "歴史・街並み";
+  // 1. 温泉（温泉・湯・地獄めぐり等）
+  if (/温泉|地獄谷|乳頭温泉|湯畑|砂むし|地獄めぐり|湯の坪街道|湯けむり|積善館|スパリゾート/.test(n)) return "温泉";
+  // 2. 城・城跡・五稜郭（城下町・城ヶ島などは除外）
+  if (/城(?!ヶ|下)|城跡|五稜郭|陣屋|天守/.test(n)) return "城";
+  // 3. 神社仏閣（教会・天主堂・大仏・御嶽・霊場・明神・弁財天なども含む）
+  if (/神社|寺|大社|神宮|八幡宮|不動尊|鳥居|観音|稲荷|満宮|金色堂|天主堂|大仏|延暦寺|金刀比羅宮|教会|御嶽|毘沙門堂|如来|大師|本堂|霊場|仏|院|堂|社|阿弥陀|薬王院|高野山|恐山|奥之院|善光寺|永平寺|東照宮|三十三間堂|銀閣|金閣|二月堂|浄土|神田明神|銭洗弁財天/.test(n)) return "神社仏閣";
+  // 4. 海・島・海岸・岬・水族館・運河・ビーチ・船
+  if (/海(?!道)|岬|島|浜|崎|浦|桟橋|渦潮|運河|松島|天橋立|砂丘|水族館|白良浜|万座毛|海岸|湾|ビーチ|港|潮|ブルー|マリン|シーワールド|アクア|海響館|イルカ|うみたまご|船|フェリー|犬吠埼|八郎潟|たらい舟/.test(n)) return "海";
+  // 5. 歴史・街並み（遺跡・古墳・武家屋敷・赤レンガ・宿場町・博物館・美術館・庭園・市場・通り・レトロ）
+  if (/時計台|遺跡|古墳|製糸場|学校|塾|屋敷|金山|石見銀山|茶屋街|美観地区|炭鉱|白川郷|大内宿|妻籠宿|奈良井宿|馬籠宿|関宿|熊川宿|レトロ|町並み|街並み|横丁|グラバー園|原爆ドーム|平和記念|特攻平和|赤レンガ|倉庫|街道|通り|市場|朝市|美術館|博物館|記念館|資料館|館|城下町|合掌|異人館|中華街|出島|眼鏡橋|関所|旧|陣屋|庭園|好古園|兼六園|後楽園|偕楽園|栗林公園|三渓園|仙巌園|水前寺|御船山|養浩館|縮景園|徳川園|六義園|浜離宮|小石川後楽園|八幡堀|倉吉|内子|大洲|津和野|萩|竹原|佐原|小布施|飛騨高山|川越|谷中|浅草|銀座|祇園|先斗町|ならまち|難波|新世界|道頓堀|アメリカ村|国際通り|やちむん|黒壁|元町|堺町|北一硝子|八幡坂|小町通り|ペリーロード|おはなはん|猫の細道|水木しげる|コリアタウン|ブロードウェイ|ハモニカ|歌舞伎町|竹下通り|表参道|秋葉原|築地|豊洲|ひめゆり|製塩|蒸溜所|シャトー|ワイナリー|ファクトリー|鉄鉱山|鉱山|監獄|アーチ橋|関ケ原|古戦場|平和公園|御所|迎賓館|離宮|開拓の村|明治村|江戸村|リトルワールド|ふるさと村|琉球村|昭和の町|大正村|映画村|瑞鳳殿|観瀾亭|蔵の町|時の鐘|皇居|渋谷スクランブル|みなとみらい|万代シテイ|ミュージアム|ギャラリー|ワ・ラッセ|秋田犬の里|センター|スクエア/.test(n)) return "歴史・街並み";
+  // 6. 絶景（山・岳・高原・湖・沼・池・滝・渓・峡・洞・花・桜・紅葉・橋・タワー・公園・展望・夜景・鉄道）
+  if (/山|岳|峰|高原|湖|沼|池|滝|渓|峡|洞|林|川|原|丘|棚田|樹氷|公園|展望|夜景|桜|花|芝桜|ネモフィラ|紅葉|シダレモミジ|橋|大橋|吊橋|タワー|テレビ塔|スカイ|テラス|パノラマ|ロープウェイ|ロープウェー|リフト|ケーブル|ドライブウェイ|スカイライン|ライン|エコーライン|ブルーライン|ロード|峠|台|お釜|御釜|五色沼|上高地|尾瀬|地獄|大涌谷|カルスト|湿原|砂|岩|石|富士|阿蘇|桜島|知床|白神|屋久島|厳島|秋吉台|鳥海|磐梯|那須|軽井沢|ニセコ|富良野|美瑛|ファーム|花園|園|植物|森|樹|木|杉|松|自然|景|絶景|星空|雲海|天窓|風穴|氷穴|氷柱|湧水|水源|名水|ダム|ジオパーク|オンネトー|トドワラ|八幡平|塔のへつり|いろは坂|巾着田|新宿御苑|レインボーブリッジ|フラワーパーク|ミューズパーク|鉄道|電鉄/.test(n)) return "絶景";
+  // 7. その他（テーマパーク・体験施設・動物園・商業施設など）
   return "その他";
 }
 
@@ -1109,7 +1980,7 @@ function initAddForm() {
   syncPrefs();
 }
 
-$("addSpotForm").addEventListener("submit", e => {
+$("addSpotForm").addEventListener("submit", async e => {
   e.preventDefault();
   const r = $("addRegion").value;
   const p = $("addPref").value;
@@ -1121,11 +1992,33 @@ $("addSpotForm").addEventListener("submit", e => {
     return showToast("そのスポットは既に登録されています");
   }
 
+  // 都道府県の実在・場所チェック（Wikipedia要約＋別県登録チェック）
+  const otherPrefHit = getCombinedData().find(x => x[1] !== p && x[2].includes(name));
+  if (otherPrefHit) {
+    if (!confirm(`「${name}」はすでに「${otherPrefHit[1]}」に登録されています。本当に「${p}」にも追加しますか？`)) {
+      return;
+    }
+  } else {
+    const d = await fetchWikiSummary(name);
+    if (d && d.extract) {
+      const allPrefs = baseData.map(x => x[1]);
+      const pShort = p.replace(/[都道府県]$/, "");
+      const hasCurrentPref = d.extract.includes(p) || d.extract.includes(pShort);
+      const mentionedOthers = allPrefs.filter(op => op !== p && d.extract.includes(op));
+      if (!hasCurrentPref && mentionedOthers.length > 0) {
+        if (!confirm(`⚠️ 地域の確認：「${name}」はWikipediaの情報によると「${mentionedOthers[0]}」にある可能性があります。\nそれでも「${p}」に追加しますか？`)) {
+          return;
+        }
+      }
+    }
+  }
+
   customSpots.push({ region: r, pref: p, name });
   if ($("addAndSelect").checked) chosen.add(keyOf(p, name));
   persist();
 
   $("addName").value = "";
+  clearPrefWarning();
   mode = "normal";
   region = r;
   pref = p;
@@ -1218,53 +2111,81 @@ function getTargetSpots() {
   return entry ? entry[2].map(s => ({ r: entry[0], p: entry[1], s })) : [];
 }
 
+const genreInclude = new Set();
+const genreExclude = new Set();
+
+function syncGenreChipUI() {
+  $("genreChips").querySelectorAll("[data-genre]").forEach(b => {
+    const g = b.dataset.genre;
+    if (!g) {
+      b.classList.toggle("active", genreInclude.size === 0 && genreExclude.size === 0);
+      b.classList.remove("exclude");
+    } else {
+      b.classList.toggle("active", genreInclude.has(g));
+      b.classList.toggle("exclude", genreExclude.has(g));
+    }
+  });
+}
+
 function getVisibleSpots() {
   const q = $("search").value.trim().toLowerCase();
   const only = $("selectedOnly").checked;
   const customOnly = $("customOnly").checked;
-  const gVal = $("genre").value;
   return getTargetSpots().filter(({ p, s }) => {
     if (q && !s.toLowerCase().includes(q) && !p.toLowerCase().includes(q)) return false;
     if (only && !has(p, s)) return false;
     if (customOnly && !isCustomSpot(p, s)) return false;
-    if (gVal && genreOf(s) !== gVal) return false;
+    const g = genreOf(s);
+    if (genreExclude.has(g)) return false;
+    if (genreInclude.size > 0 && !genreInclude.has(g)) return false;
     return true;
   });
 }
 
 // Wikipedia API 連携（要約・写真・座標）
 const wikiCache = {};
-async function fetchWikiSummary(name) {
-  if (wikiCache[name] !== undefined) return wikiCache[name];
+async function fetchWikiSummary(name, prefName = "") {
+  const cacheKey = prefName ? prefName + "|" + name : name;
+  if (wikiCache[cacheKey] !== undefined) return wikiCache[cacheKey];
+
+  // 記事名がスポット名と合うときだけ使う（市町村の説明などは出さない）
+  const clean = name.replace(/[（(].*?[)）]/g, "").trim();
+  const norm = t => t.replace(/[（(].*?[)）]/g, "").replace(/[\s　・･]/g, "").replace(/鐵/g, "鉄").replace(/[ヶヵ]/g, "ケ");
+  const area = /(市|町|村|区|郡|県|府|北海道)$/;
+  const sameName = title => {
+    const t = norm(title), n = norm(clean);
+    if (t === n) return true;
+    if (area.test(t) || t.length < 3 || n.length < 3) return false;
+    return t.includes(n) || n.startsWith(t);
+  };
+  const otherPrefOnly = text => prefName && !text.includes(prefName.replace(/[都府県]$/, "")) &&
+    baseData.some(x => x[1] !== prefName && text.includes(x[1]));
+  const summary = async title => {
+    const res = await fetch("https://ja.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(title));
+    if (!res.ok) return null;
+    const d = await res.json();
+    if (d.type !== "standard" || /テレビ|放送|送信所|電波塔|中継局|アルバム|シングル|ドラマ/.test(d.title) && !sameName(d.title)) return null;
+    return otherPrefOnly(d.extract || "") ? null : d;
+  };
+
+  let found = null;
   try {
-    const clean = name.split("・")[0].replace(/[（(].*?[)）]/g, "").trim();
-    const res = await fetch("https://ja.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(clean));
-    if (res.ok) {
-      const d = await res.json();
-      if (d && d.type === "standard") {
-        wikiCache[name] = d;
-        return d;
+    // 1. スポット名そのままの記事（別名からの転送も含む。地域の記事への転送は除く）
+    const d = await summary(clean);
+    if (d && (sameName(d.title) || !area.test(norm(d.title)))) found = d;
+    // 2. 検索結果のうち、記事名が合うものだけ
+    if (!found) {
+      const res = await fetch("https://ja.wikipedia.org/w/api.php?action=query&list=search&srsearch=" + encodeURIComponent(prefName + " " + clean) + "&srlimit=5&format=json&origin=*");
+      const hits = res.ok ? (await res.json())?.query?.search || [] : [];
+      for (const h of hits.filter(h => sameName(h.title))) {
+        found = await summary(h.title);
+        if (found) break;
       }
     }
-    // 完全一致しない場合は検索APIにフォールバック
-    const sRes = await fetch("https://ja.wikipedia.org/w/api.php?action=query&list=search&srsearch=" + encodeURIComponent(clean) + "&srlimit=1&format=json&origin=*");
-    if (sRes.ok) {
-      const sData = await sRes.json();
-      const hit = sData?.query?.search?.[0]?.title;
-      if (hit) {
-        const res2 = await fetch("https://ja.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(hit));
-        if (res2.ok) {
-          const d2 = await res2.json();
-          if (d2 && d2.type === "standard") {
-            wikiCache[name] = d2;
-            return d2;
-          }
-        }
-      }
-    }
-  } catch(e){}
-  wikiCache[name] = null;
-  return null;
+  } catch (e) {}
+
+  wikiCache[cacheKey] = found;
+  return found;
 }
 
 const seen = new IntersectionObserver(entries => entries.forEach(async e => {
@@ -1273,7 +2194,9 @@ const seen = new IntersectionObserver(entries => entries.forEach(async e => {
   const card = e.target;
   const titleEl = card.querySelector(".spot-title");
   if (!titleEl) return;
-  const d = await fetchWikiSummary(titleEl.textContent.trim());
+  const prefBadge = card.querySelector(".spot-pref-badge");
+  const prefName = prefBadge ? prefBadge.textContent.trim() : "";
+  const d = await fetchWikiSummary(titleEl.textContent.trim(), prefName);
   if (!d) return;
   if (d.thumbnail?.source) {
     const img = card.querySelector(".spot-media img");
@@ -1284,14 +2207,16 @@ const seen = new IntersectionObserver(entries => entries.forEach(async e => {
   }
   const row = card.querySelector(".spot-title-row");
   if (row && !row.querySelector(".wiki") && d.extract) {
+    const fb = row.querySelector(".spot-desc-fallback");
+    if (fb) fb.remove();
     const pEl = document.createElement("p");
     pEl.className = "wiki";
-    pEl.textContent = d.extract.slice(0, 70) + "… ";
+    pEl.textContent = d.extract.slice(0, 78) + "… ";
     const a = document.createElement("a");
     a.href = d.content_urls?.desktop?.page || ("https://ja.wikipedia.org/wiki/" + encodeURIComponent(d.title));
     a.target = "_blank";
     a.rel = "noopener";
-    a.textContent = "Wikipedia";
+    a.textContent = "詳細を見る";
     pEl.append(a);
     row.append(pEl);
   }
@@ -1327,7 +2252,8 @@ function renderSpots() {
       </div>
       <div class="spot-body">
         <div class="spot-title-row">
-          <div class="spot-title" data-toggle-spot="${encoded}">${esc(s)}</div>
+          <div class="spot-title" data-toggle-spot="${encoded}">${esc(s)}${isPresetSpot(p, s) ? `<span class="preset-badge">製作者作</span>` : ""}</div>
+          <p class="spot-desc-fallback">${esc(p)}の${esc(g)}スポット</p>
         </div>
         <div class="spot-bottom">
           <button type="button" class="visit-btn ${isVisited ? "on" : ""}" data-visit="${encoded}">${isVisited ? "✓ 行った" : "行った？"}</button>
@@ -1374,12 +2300,23 @@ $("spots").addEventListener("click", e => {
   renderRecord();
 });
 
-// ジャンルチップ連動
+// ジャンルチップ連動（複数選択＆除外の3段階）
 $("genreChips").addEventListener("click", e => {
   const btn = e.target.closest("[data-genre]");
   if (!btn) return;
-  $("genreChips").querySelectorAll("[data-genre]").forEach(b => b.classList.toggle("active", b === btn));
-  $("genre").value = btn.dataset.genre;
+  const g = btn.dataset.genre;
+  if (!g) {
+    genreInclude.clear();
+    genreExclude.clear();
+  } else if (genreInclude.has(g)) {
+    genreInclude.delete(g);
+    genreExclude.add(g);
+  } else if (genreExclude.has(g)) {
+    genreExclude.delete(g);
+  } else {
+    genreInclude.add(g);
+  }
+  syncGenreChipUI();
   renderSpots();
 });
 
@@ -1433,28 +2370,144 @@ function renderSelected() {
   });
 }
 
+// 直線距離からの往復交通費と片道所要時間の概算（1人分）
+function formatMins(mins) {
+  const h = Math.floor(mins / 60), m = Math.round(mins % 60 / 5) * 5;
+  if (!h) return `約${Math.max(15, m)}分`;
+  return m ? `約${h}時間${m}分` : `約${h}時間`;
+}
+function estimateFares(from, to) {
+  if (from === to) return { "電車": { price: 1000, mins: 30 } };
+  const d = haversineKm(prefCoords[from], prefCoords[to]);
+  const round = n => Math.round(n * 2 / 500) * 500;
+  const okinawa = [from, to].includes("沖縄県"), hokkaido = [from, to].includes("北海道");
+  const out = {};
+  if (!okinawa && !hokkaido && d < 900) {
+    out["夜行・高速バス"] = { price: round(d * 11 + 1000), mins: Math.round(d * 1.25 / 65 * 60 + 20) };
+  }
+  if (!okinawa) {
+    const trainPrice = round(d < 100 ? d * 22 + 200 : Math.min(d, 500) * 34 + 900 + Math.max(0, d - 500) * 16);
+    const trainMins = d < 100 ? Math.round(d * 1.3 / 45 * 60 + 15) : Math.round(d * 1.15 / 190 * 60 + 35);
+    out["新幹線・電車"] = { price: trainPrice, mins: trainMins };
+  }
+  if (okinawa || d >= 450) {
+    out["飛行機"] = { price: round(6000 + d * 7), mins: Math.round(d / 680 * 60 + 95) };
+  }
+  return out;
+}
+const tripMode = {};
 function renderBudget() {
+  const sec = $("budgetSection");
+  if (!sec.dataset.ready) {
+    sec.dataset.ready = "1";
+    const names = baseData.map(x => x[1]);
+    $("bFrom").innerHTML = '<option value="">選んでください</option>' + names.map(p => `<option>${p}</option>`).join("");
+    $("bFrom").value = safeLoadJSON("travelOriginPref", "") || names.find(p => origin && origin.includes(p.replace(/[都府県]$/, ""))) || "";
+    sec.addEventListener("change", e => {
+      if (e.target.id === "bFrom") { try { localStorage.setItem("travelOriginPref", JSON.stringify(e.target.value)); } catch(err){} }
+      const p = e.target.dataset.fare;
+      if (p) {
+        if (e.target.value === "") delete fares[p]; else fares[p] = Math.max(0, Number(e.target.value));
+        try { localStorage.setItem("travelFares", JSON.stringify(fares)); } catch(err){}
+      }
+      renderBudget();
+    });
+    sec.addEventListener("click", e => {
+      const style = e.target.closest("[data-style]"), mode = e.target.closest("[data-mode]");
+      if (style) {
+        const [h, f, l] = style.dataset.style.split(",");
+        $("bHotel").value = h; $("bFood").value = f; $("bLocal").value = l;
+        sec.querySelectorAll("[data-style]").forEach(x => x.classList.toggle("on", x === style));
+      }
+      if (mode) {
+        tripMode[mode.dataset.pref] = mode.dataset.mode;
+        delete fares[mode.dataset.pref];
+        try { localStorage.setItem("travelFares", JSON.stringify(fares)); } catch(err){}
+      }
+      if (style || mode) renderBudget();
+    });
+  }
   const num = id => Math.max(0, Number($(id).value) || 0);
-  const nights = num("bNights"), stay = nights * num("bHotel"), food = (nights + 1) * num("bFood"), limit = num("bLimit");
+  const from = $("bFrom").value;
+  const nights = num("bNights");
+  const stay = nights * num("bHotel");
+  const food = (nights + 1) * num("bFood");
+  const local = (nights + 1) * num("bLocal");
+  const limit = num("bLimit");
+  const gMode = $("bGlobalMode").value;
+  const sortBy = $("bSort").value;
   const picked = new Set([...chosen].map(k => splitKey(k)[0]));
-  const all = $("bAll").checked;
-  const rows = baseData.map(x => x[1]).filter(p => all || picked.has(p))
-    .map(p => ({ p, total: fares[p] === undefined ? null : fares[p] + stay + food }))
-    .sort((a, b) => (a.total ?? 1e12) - (b.total ?? 1e12));
-  const max = Math.max(1, ...rows.map(r => r.total || 0));
+  const all = $("bAll").checked || !picked.size;
   const yen = n => n.toLocaleString("ja-JP") + "円";
-  $("bRows").innerHTML = rows.map(({ p, total }) => `<div class="b-row">
-    <strong>${p}</strong>
-    <label>往復 <input type="number" min="0" step="500" value="${fares[p] ?? ""}" data-fare="${p}">円</label>
-    <div class="b-bar"><i style="width:${(total || 0) / max * 100}%" class="${limit && total > limit ? "over" : ""}"></i></div>
-    <span>${total === null ? "交通費を入力" : yen(total) + (limit && total > limit ? "（予算超え）" : "")}</span>
-    <a href="${routeUrl(p)}" target="_blank" rel="noopener">経路</a>
-  </div>`).join("") || '<div class="empty">行きたい場所を選ぶと、その県がここに並びます。</div>';
-  document.querySelectorAll("[data-fare]").forEach(i => i.onchange = () => {
-    if (i.value === "") delete fares[i.dataset.fare]; else fares[i.dataset.fare] = Math.max(0, Number(i.value));
-    try { localStorage.setItem("travelFares", JSON.stringify(fares)); } catch(e){}
-    renderBudget();
+  if (!from) {
+    $("bSummary").innerHTML = "";
+    $("bRows").innerHTML = '<div class="empty">出発する都道府県を選ぶと、行き先ごとの総額目安と比較サマリーが出ます。</div>';
+    return;
+  }
+  let rows = baseData.map(x => x[1]).filter(p => all || picked.has(p)).map(p => {
+    const dist = from === p ? 0 : Math.round(haversineKm(prefCoords[from], prefCoords[p]));
+    const est = estimateFares(from, p);
+    const cheap = Object.keys(est).sort((x, y) => est[x].price - est[y].price)[0];
+    const mode = est[tripMode[p]] !== undefined ? tripMode[p] : (gMode !== "cheap" && est[gMode] !== undefined ? gMode : cheap);
+    const estPrice = est[mode].price;
+    const estMins = est[mode].mins;
+    const isInput = fares[p] !== undefined;
+    const move = isInput ? fares[p] : estPrice;
+    const total = move + stay + food + local;
+    return { p, dist, est, cheap, mode, estPrice, estMins, isInput, move, total };
   });
+  const sorters = {
+    total: (a, b) => a.total - b.total,
+    move: (a, b) => a.move - b.move,
+    time: (a, b) => a.estMins - b.estMins,
+    dist: (a, b) => a.dist - b.dist
+  };
+  rows.sort(sorters[sortBy] || sorters.total);
+  const inBudgetCount = limit ? rows.filter(r => r.total <= limit).length : rows.length;
+  const avgTotal = rows.length ? Math.round(rows.reduce((s, r) => s + r.total, 0) / rows.length) : 0;
+  const cheapest = rows.length ? [...rows].sort((a, b) => a.total - b.total)[0] : null;
+  $("bSummary").innerHTML = rows.length ? `
+    <div class="bc-stat"><span>いちばん安い行き先</span><strong>${cheapest.p}</strong><small>${yen(cheapest.total)}（${cheapest.mode}）</small></div>
+    <div class="bc-stat"><span>予算内で行ける県</span><strong>${inBudgetCount} / ${rows.length}件</strong><small>${limit ? `上限 ${yen(limit)}` : "上限未設定"}</small></div>
+    <div class="bc-stat"><span>表示中の平均総額</span><strong>${yen(avgTotal)}</strong><small>${nights}泊${nights + 1}日・1人分</small></div>
+  ` : "";
+
+  if ($("bOnly").checked && limit) rows = rows.filter(r => r.total <= limit);
+  const max = Math.max(1, ...rows.map(r => r.total));
+  const part = (v, c) => `<i class="${c}" style="width:${v / max * 100}%"></i>`;
+  $("bRows").innerHTML = rows.map((r, idx) => {
+    const diff = r.isInput ? r.move - r.estPrice : 0;
+    const diffHtml = r.isInput && diff !== 0
+      ? `<span class="bc-diff ${diff > 0 ? "up" : ""}">概算より${diff > 0 ? "+" : ""}${yen(diff)}</span>`
+      : "";
+    return `<article class="bc ${idx === 0 && sortBy === "total" ? "best" : ""}">
+      <div class="bc-head">
+        <div class="bc-title"><strong>${r.p}</strong>${idx === 0 ? `<span class="bc-rank">${sortBy === "time" ? "最速" : sortBy === "dist" ? "最寄" : "最安"}</span>` : ""}</div>
+        <b>${yen(r.total)}</b>
+      </div>
+      <div class="bc-meta-row">
+        ${limit ? `<span class="bc-tag ${r.total > limit ? "over" : ""}">${r.total > limit ? yen(r.total - limit) + "オーバー" : "予算内（残り" + yen(limit - r.total) + "）"}</span>` : ""}
+        ${r.isInput ? `<span class="bc-tag input">✓ 料金入力済み</span>` : ""}
+        <span>片道 ${formatMins(r.estMins)} / 約${r.dist}km</span>
+      </div>
+      <div class="bc-bar-wrap">
+        <div class="bc-bar">${part(r.move, "c1")}${part(stay, "c2")}${part(food, "c3")}${part(local, "c4")}</div>
+        <div class="bc-legend">
+          <span class="c1">交通 ${yen(r.move)}</span>
+          <span class="c2">宿 ${yen(stay)}</span>
+          <span class="c3">食費 ${yen(food)}</span>
+          <span class="c4">現地 ${yen(local)}</span>
+        </div>
+      </div>
+      <div class="bc-modes">${Object.entries(r.est).map(([m, info]) => `<button type="button" data-mode="${m}" data-pref="${r.p}" class="${!r.isInput && m === r.mode ? "on" : ""}">${m}${m === r.cheap ? "<em>最安</em>" : ""}<br>約${yen(info.price)}<small>片道${formatMins(info.mins)}</small></button>`).join("")}</div>
+      <div class="bc-foot">
+        <label>実際の往復料金 <input type="number" min="0" step="500" data-fare="${r.p}" value="${r.isInput ? r.move : ""}"></label>
+        ${diffHtml}
+        <a href="https://www.google.com/search?q=${encodeURIComponent(from + "から" + r.p + " " + r.mode + " 料金")}" target="_blank" rel="noopener">料金を調べる</a>
+        <a href="${routeUrl(r.p)}" target="_blank" rel="noopener">経路</a>
+      </div>
+    </article>`;
+  }).join("") || '<div class="empty">この予算で行ける県はありません。泊数やスタイルを変えてみてください。</div>';
 }
 
 // Haversine 距離計算 (km)
@@ -1589,12 +2642,24 @@ function renderPlan() {
       <div class="plan-day-actions">${suggestBtn}${link}</div>
     </div>
     ${sugHtml}
-    ` + g.items.map(i => `<div class="plan-row" data-key="${encodeURIComponent(i.k)}">
+    ` + g.items.map((i, idx) => {
+      const fromName = idx === 0 ? origin : (g.items[idx - 1].p + " " + g.items[idx - 1].s);
+      const fromLabel = idx === 0 ? origin : g.items[idx - 1].s;
+      const toName = i.p + " " + i.s;
+      const legLinks = (fromName && g.d)
+        ? `<div class="plan-leg-links">
+            <span>${esc(fromLabel)} → ${esc(i.s)}</span>
+            <a class="yahoo" href="${yahooTransitUrl(fromLabel, i.s, i.time)}" target="_blank" rel="noopener">🚃 Yahoo!乗換案内${i.time ? `（${esc(i.time)}）` : ""}</a>
+            <a href="${routeUrl(toName, null, fromName, travelMode)}" target="_blank" rel="noopener">🗺 Googleマップで経路</a>
+          </div>`
+        : "";
+      return legLinks + `<div class="plan-row" data-key="${encodeURIComponent(i.k)}">
       <strong>${esc(i.s)}（${esc(i.p)}）</strong>
       <select data-f="day" aria-label="何日目">${[0,1,2,3,4,5,6,7].map(d => `<option value="${d}" ${d === i.day ? "selected" : ""}>${d ? d + "日目" : "日付未定"}</option>`).join("")}</select>
       <input data-f="time" type="time" aria-label="時間" value="${esc(i.time)}">
       <input data-f="memo" class="memo" type="text" aria-label="メモ" placeholder="メモ（予約、持ち物など）" value="${esc(i.memo)}">
-    </div>`).join("");
+    </div>`;
+    }).join("");
   }).join("") || '<div class="empty">行きたい場所を選ぶと、ここで日ごとに分けられます。</div>';
 }
 
@@ -1649,6 +2714,20 @@ $("planBox").addEventListener("click", e => {
 
 $("planTitle").value = safeLoadJSON("travelPlanTitle", "");
 $("planTitle").onchange = () => { try { localStorage.setItem("travelPlanTitle", JSON.stringify($("planTitle").value)); } catch(e){} };
+function syncTravelModeUI() {
+  document.querySelectorAll("#travelModeBar [data-tmode]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.tmode === travelMode);
+  });
+}
+$("travelModeBar").addEventListener("click", e => {
+  const btn = e.target.closest("[data-tmode]");
+  if (!btn) return;
+  travelMode = btn.dataset.tmode;
+  try { localStorage.setItem("travelMode", JSON.stringify(travelMode)); } catch(err){}
+  syncTravelModeUI();
+  renderPlan();
+});
+syncTravelModeUI();
 $("planSortBtn").onclick = renderPlan;
 $("planCopyBtn").onclick = () => {
   if (!chosen.size) return showToast("しおりに入れる場所がありません");
@@ -1697,12 +2776,68 @@ $("nearBox").addEventListener("click", e => {
   showToast("行きたい場所に追加しました");
 });
 
+// 47都道府県タイルマップ配置（col, row）
+const jpTileLayout = [
+  ["北海道",11,1],["青森県",11,2],["岩手県",11,3],["秋田県",10,3],
+  ["宮城県",11,4],["山形県",10,4],["福島県",10,5],["茨城県",11,5],
+  ["栃木県",10,6],["群馬県",9,6],["新潟県",9,5],["埼玉県",10,7],
+  ["千葉県",11,7],["東京都",10,8],["神奈川県",10,9],["山梨県",9,8],
+  ["長野県",8,7],["富山県",7,5],["石川県",6,5],["福井県",6,6],
+  ["岐阜県",7,6],["静岡県",8,8],["愛知県",7,7],["三重県",6,8],
+  ["滋賀県",6,7],["京都府",5,6],["大阪府",5,7],["兵庫県",4,6],
+  ["奈良県",5,8],["和歌山県",5,9],["鳥取県",3,6],["島根県",2,6],
+  ["岡山県",3,7],["広島県",2,7],["山口県",1,7],["徳島県",4,9],
+  ["香川県",4,8],["愛媛県",3,8],["高知県",3,9],["福岡県",1,8],
+  ["佐賀県",0,8],["長崎県",0,9],["熊本県",1,9],["大分県",2,8],
+  ["宮崎県",2,9],["鹿児島県",1,10],["沖縄県",0,11]
+];
+
 function renderRecord() {
-  const prefs = [...new Set([...visited].map(k => splitKey(k)[0]))].filter(p => baseData.some(x => x[1] === p));
+  const visitedPrefSet = new Set([...visited].map(k => splitKey(k)[0]).filter(p => baseData.some(x => x[1] === p)));
+  const prefs = [...visitedPrefSet];
   const rate = ((prefs.length / baseData.length) * 100).toFixed(1);
+
+  const visitedCountByPref = {};
+  visited.forEach(k => {
+    const p = splitKey(k)[0];
+    visitedCountByPref[p] = (visitedCountByPref[p] || 0) + 1;
+  });
+
+  const tilesHtml = jpTileLayout.map(([p, c, r]) => {
+    const isVisited = visitedPrefSet.has(p);
+    const shortName = p.replace(/[都道府県]$/, "");
+    const vCnt = visitedCountByPref[p] || 0;
+    const title = isVisited ? `${p}：行った（${vCnt}件）` : `${p}：まだ行っていない`;
+    return `<button type="button" class="jp-tile ${isVisited ? "visited" : ""}" style="grid-column:${c + 1};grid-row:${r}" data-map-pref="${esc(p)}" title="${esc(title)}">${esc(shortName)}</button>`;
+  }).join("");
+
   $("record").innerHTML = `<p style="font-size:16px;margin:0 0 6px"><strong>${prefs.length} / ${baseData.length}</strong> 都道府県を制覇（<strong>${rate}%</strong> ／ ${visited.size}スポット）</p>
     <div class="meter"><i style="width:${rate}%"></i></div>
+    <div class="jp-map-wrap">
+      <div class="jp-map-legend">
+        <span class="jp-legend-item"><span class="jp-legend-swatch visited"></span>行った県</span>
+        <span class="jp-legend-item"><span class="jp-legend-swatch"></span>未訪問</span>
+        <span style="font-size:11.5px">（マスをクリックするとその県のスポット一覧へ移動）</span>
+      </div>
+      <div class="jp-tile-map">${tilesHtml}</div>
+    </div>
     <p class="footnote">${prefs.length ? "制覇した都道府県：" + prefs.map(esc).join("、") : "まだ記録はありません。スポットカードの「行った？」ボタンを押すと記録されます。"}</p>`;
+
+  $("record").querySelectorAll("[data-map-pref]").forEach(btn => {
+    btn.onclick = () => {
+      const targetPref = btn.dataset.mapPref;
+      const targetRegion = findRegionByPref(targetPref);
+      if (!targetRegion) return;
+      mode = "normal";
+      region = targetRegion;
+      pref = targetPref;
+      switchView("explore");
+      setTimeout(() => {
+        const el = $("step3");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 150);
+    };
+  });
 }
 
 function renderSplit() {
@@ -1806,7 +2941,7 @@ $("fabJump").onclick = () => switchView("list");
 $("search").addEventListener("input", renderSpots);
 $("selectedOnly").addEventListener("change", renderSpots);
 $("customOnly").addEventListener("change", renderSpots);
-["bNights","bHotel","bFood","bLimit","bAll"].forEach(id => $(id).addEventListener("change", renderBudget));
+["bNights","bHotel","bFood","bLocal","bLimit","bAll","bOnly","bGlobalMode","bSort"].forEach(id => $(id).addEventListener("change", renderBudget));
 $("splitForm").addEventListener("input", renderSplit);
 
 $("originInput").value = origin;
@@ -1885,6 +3020,376 @@ $("csvBtn").onclick = () => {
   showToast("CSVファイルを保存しました");
 };
 
+
+// スポット名入力時の候補表示（Wikipediaサジェスト）
+let suggestTimer = null;
+const suggestBox = $("addSuggestList");
+const addNameInput = $("addName");
+
+function closeSuggest() {
+  suggestBox.classList.remove("open");
+  suggestBox.innerHTML = "";
+}
+
+addNameInput.addEventListener("input", () => {
+  const q = addNameInput.value.trim();
+  clearTimeout(suggestTimer);
+  if (q.length < 2) {
+    closeSuggest();
+    return;
+  }
+  suggestTimer = setTimeout(async () => {
+    const p = $("addPref").value;
+    try {
+      const url = "https://ja.wikipedia.org/w/api.php?action=query&list=search&srsearch=" +
+        encodeURIComponent(p + " " + q) + "&srlimit=6&format=json&origin=*";
+      const res = await fetch(url);
+      if (!res.ok) return;
+      const data = await res.json();
+      const hits = data?.query?.search || [];
+      if (!hits.length) {
+        suggestBox.innerHTML = '<div class="suggest-empty">候補が見つかりませんでした（そのまま追加できます）</div>';
+        suggestBox.classList.add("open");
+        return;
+      }
+      suggestBox.innerHTML = hits.map(h => {
+        const title = h.title;
+        const snippet = (h.snippet || "").replace(/<[^>]+>/g, "").slice(0, 48);
+        return `<button type="button" class="suggest-item" data-pick="${esc(title)}">
+          <span class="suggest-title">${esc(title)}</span>
+          ${snippet ? `<span class="suggest-desc">${esc(snippet)}…</span>` : ""}
+        </button>`;
+      }).join("");
+      suggestBox.classList.add("open");
+    } catch (e) {
+      closeSuggest();
+    }
+  }, 300);
+});
+
+suggestBox.addEventListener("click", e => {
+  const btn = e.target.closest("[data-pick]");
+  if (!btn) return;
+  addNameInput.value = btn.dataset.pick;
+  closeSuggest();
+  checkPrefMismatchNow();
+  addNameInput.focus();
+});
+
+document.addEventListener("click", e => {
+  if (!e.target.closest(".field-spot")) closeSuggest();
+});
+
+
+// スポット名入力時のリアルタイム都道府県チェック（入力欄の下に警告表示）
+let warnTimer = null;
+const warnBox = $("addPrefWarning");
+
+function clearPrefWarning() {
+  warnBox.classList.remove("show");
+  warnBox.innerHTML = "";
+}
+
+function showPrefWarning(spotName, currentPref, detectedPref, reason) {
+  warnBox.innerHTML = `<span>⚠️ 違います：「${esc(spotName)}」は${reason}「${esc(detectedPref)}」にある可能性があります（現在の選択：${esc(currentPref)}）</span>
+    <button type="button" class="pref-warning-btn" data-switch-pref="${esc(detectedPref)}">${esc(detectedPref)}に変更</button>`;
+  warnBox.classList.add("show");
+}
+
+async function checkPrefMismatchNow() {
+  const name = addNameInput.value.trim();
+  const p = $("addPref").value;
+  if (name.length < 2) {
+    clearPrefWarning();
+    return;
+  }
+  // 1. 既存データで別県に同名が登録されていないか確認
+  const otherPrefHit = getCombinedData().find(x => x[1] !== p && x[2].includes(name));
+  if (otherPrefHit) {
+    showPrefWarning(name, p, otherPrefHit[1], "すでに登録されている");
+    return;
+  }
+  // 2. Wikipedia要約から所在地を確認
+  const d = await fetchWikiSummary(name);
+  if (addNameInput.value.trim() !== name || $("addPref").value !== p) return;
+  if (d && d.extract) {
+    const allPrefs = baseData.map(x => x[1]);
+    const pShort = p.replace(/[都道府県]$/, "");
+    const hasCurrentPref = d.extract.includes(p) || d.extract.includes(pShort);
+    const mentionedOthers = allPrefs.filter(op => op !== p && d.extract.includes(op));
+    if (!hasCurrentPref && mentionedOthers.length > 0) {
+      showPrefWarning(name, p, mentionedOthers[0], "Wikipediaの情報によると");
+      return;
+    }
+  }
+  clearPrefWarning();
+}
+
+function schedulePrefCheck() {
+  clearTimeout(warnTimer);
+  const name = addNameInput.value.trim();
+  if (name.length < 2) {
+    clearPrefWarning();
+    return;
+  }
+  warnTimer = setTimeout(checkPrefMismatchNow, 450);
+}
+
+addNameInput.addEventListener("input", schedulePrefCheck);
+$("addPref").addEventListener("change", checkPrefMismatchNow);
+$("addRegion").addEventListener("change", () => setTimeout(checkPrefMismatchNow, 0));
+
+warnBox.addEventListener("click", e => {
+  const btn = e.target.closest("[data-switch-pref]");
+  if (!btn) return;
+  const targetPref = btn.dataset.switchPref;
+  const targetRegion = findRegionByPref(targetPref);
+  if (!targetRegion) return;
+  $("addRegion").value = targetRegion;
+  $("addRegion").dispatchEvent(new Event("change"));
+  $("addPref").value = targetPref;
+  clearPrefWarning();
+  showToast(`地方と都道府県を「${targetPref}」に変更しました`);
+});
+
+
+// 製作者作：全国の主要スポットセット（47都道府県）
+const creatorPresetSpots = [
+  ["北海道","北海道",["さっぽろ時計台","北海道神宮","函館山","五稜郭公園","小樽運河","富良野・ファーム富田","美瑛・青い池","知床五湖","阿寒湖","登別温泉","旭山動物園","大通公園","札幌テレビ塔","洞爺湖","摩周湖","大沼国定公園","稚内公園","宗谷岬","礼文島","利尻島","積丹半島","ニセコ","支笏湖","定山渓温泉","藻岩山夜景","天狗山（小樽）夜景","地球岬","神威岬","網走監獄","層雲峡","釧路湿原","納沙布岬","サロマ湖","オンネトー","オシンコシンの滝","元町教会群（函館）","金森赤レンガ倉庫","八幡坂","美瑛・四季彩の丘","旭岳","洞爺湖有珠山ジオパーク","襟裳岬","白金不動の滝","旧国鉄士幌線コンクリートアーチ橋梁群","白ひげの滝","澄海岬","大黒島","ノシャップ岬","トドワラ","野付半島","屈斜路湖・美幌峠","神の子池","サクシュコトニ川","大倉山ジャンプ競技場","白い恋人パーク","モエレ沼公園","北海道開拓の村","小樽・北一硝子","小樽・堺町通り","余市蒸溜所","函館・立待岬","大沼公園"]],
+  ["東北","青森県",["弘前城","奥入瀬渓流","十和田湖","三内丸山遺跡","大間崎","白神山地","ねぶたの家 ワ・ラッセ","八甲田山","恐山","蔦沼","種差海岸","立佞武多の館","高山稲荷神社","岩木山","城ヶ倉大橋","仏ヶ浦","十三湖","弘前公園","酸ヶ湯温泉","十二湖・青池","釜臥山展望台（夜景）","八食センター","蕪島神社","八甲田ロープウェー","青森県立美術館","青森県観光物産館アスパム","浅虫温泉","鶴の舞橋","猿賀神社","櫛引八幡宮","尻屋崎","下北半島・薬研渓流"]],
+  ["東北","岩手県",["中尊寺金色堂","小岩井農場","浄土ヶ浜","龍泉洞","毛越寺","厳美渓","猊鼻渓","八幡平","盛岡城跡公園","釜石大観音","達谷窟毘沙門堂","花巻温泉郷","北山崎","橋野鉄鉱山","遠野ふるさと村","岩洞湖","盛岡八幡宮","えさし藤原の郷","岩手山","御所湖","碁石海岸","奇跡の一本松","盛岡・材木町","石割桜","小岩井農場一本桜","岩手銀行赤レンガ館","宮沢賢治記念館","久慈・小袖海岸","三陸鉄道・リアス線"]],
+  ["東北","宮城県",["松島","瑞巌寺","仙台城跡","蔵王のお釜","秋保温泉","作並温泉","大崎八幡宮","瑞鳳殿","定義如来","塩竈神社","鳴子峡","気仙沼・大島","御釜（蔵王）","秋保大滝","円通院","五大堂","SS30展望フロア（夜景）","AER展望テラス（夜景）","多賀城跡","白石川堤一目千本桜","金華山黄金山神社","長面浦","松島湾遊覧船","福浦橋","観瀾亭","仙台うみの杜水族館","ニッカウヰスキー宮城峡蒸溜所","白石城","キツネ村（宮城蔵王キツネ村）","青葉山公園","石巻・石ノ森萬画館"]],
+  ["東北","秋田県",["角館武家屋敷","田沢湖","男鹿半島","乳頭温泉郷","秋田犬の里","なまはげ館","抱返り渓谷","横手城","小坂鉱山事務所","白神山地・岳岱自然観察教育林","御座石神社","浮木神社","寒風山回転展望台","ゴジラ岩","法体の滝","赤神神社五社堂","千秋公園","川原毛地獄","小安峡","大館・能代・白神","秋田県立美術館","秋田市ポートタワー・セリオン","鳥海ブルーライン","元滝伏流水","八郎潟","大曲・大川西根","田沢湖・たつこ像"]],
+  ["東北","山形県",["銀山温泉","山寺（立石寺）","蔵王樹氷","羽黒山五重塔","最上川舟下り","加茂水族館","上杉神社","蔵王温泉","月山","天童温泉","舞鶴山展望台（夜景）","霞城公園","丸池様","玉簾の滝","鳥海山","法体の滝","湯殿山神社","出羽三山神社","山居倉庫","旧県庁舎・文翔館","蔵王エコーライン","立石寺・五大堂","米沢城跡（松が岬公園）","赤倉温泉","肘折温泉","酒田・本間家旧本邸","致道博物館"]],
+  ["東北","福島県",["鶴ヶ城","大内宿","五色沼","猪苗代湖","アクアマリンふくしま","あぶくま洞","塔のへつり","三春滝桜","磐梯吾妻スカイライン","東山温泉","さざえ堂","飯盛山","浄土平","花見山公園","只見川第一橋梁ビューポイント","松川浦","塩屋埼灯台","霊山","白河小峰城","高屋敷稲荷神社","磐梯山","裏磐梯・檜原湖","喜多方・蔵の町","野口英世記念館","白水阿弥陀堂","スパリゾートハワイアンズ","いわき・ら・ら・ミュウ","中釜戸のシダレモミジ"]],
+  ["関東","茨城県",["国営ひたち海浜公園","袋田の滝","偕楽園","大洗磯前神社","筑波山","牛久大仏","鹿島神宮","アクアワールド茨城県大洗水族館","竜神大吊橋","笠間稲荷神社","筑波山ケーブルカー・山頂夜景","弘道館","花貫渓谷","五浦海岸・六角堂","常陸国出雲大社","酒列磯前神社","霞ヶ浦","水戸芸術館","牛久シャトー","御岩神社","水戸・偕楽園好文亭","那珂湊おさかな市場","鹿島アントラーズ・カシマサッカースタジアム","つくばエキスポセンター","筑波宇宙センター","常陸太田・西山荘","国営ひたち海浜公園・みはらしの丘"]],
+  ["関東","栃木県",["日光東照宮","華厳の滝","中禅寺湖","鬼怒川温泉","あしかがフラワーパーク","那須高原","いろは坂","大谷資料館","輪王寺","二荒山神社","宇都宮・餃子通り","竜頭の滝","湯滝","戦場ヶ原","霧降の滝","那須ロープウェイ","殺生石","織姫神社（足利・夜景）","鑁阿寺","足利学校","佐野厄除け大師","日光・神橋","鬼怒川ライン下り","東武ワールドスクウェア","江戸ワンダーランド日光江戸村","那須動物王国","那須サファリパーク","益子・陶器市通り"]],
+  ["関東","群馬県",["草津温泉","伊香保温泉","富岡製糸場","尾瀬ヶ原","四万温泉","吹割の滝","榛名神社","赤城山","ロックハート城","水上温泉","谷川岳","奥四万湖","碓氷第三橋梁（めがね橋）","赤城神社","妙義山","少林山達磨寺","伊香保石段街","観音山・高崎白衣大観音","チャツボミゴケ公園","ぐんまフラワーパーク","草津・湯畑","草津・西の河原公園","碓氷峠・アプトの道","伊香保・河鹿橋","四万の病・積善館","尾瀬・至仏山","赤城・覚満淵"]],
+  ["関東","埼玉県",["川越・蔵造りの町並み","長瀞渓谷","三峯神社","氷川神社","ムーミンバレーパーク","巾着田","時の鐘","秩父神社","宝登山神社","美の山公園（夜景）","川越氷川神社","喜多院","権現堂桜堤","羊山公園・芝桜の丘","三十槌の氷柱","秩父ミューズパーク","さきたま古墳公園","黒山三滝","小鹿野・両神山","東武動物公園","西武園ゆうえんち","角川武蔵野ミュージアム","川越・菓子屋横丁","秩父・羊山公園","大宮公園"]],
+  ["関東","千葉県",["成田山新勝寺","犬吠埼","鴨川シーワールド","濃溝の滝","東京ドイツ村","マザー牧場","鋸山","香取神宮","九十九里浜","養老渓谷","日本寺大仏（鋸山）","海ほたるPA（夜景）","千葉ポートタワー（夜景）","佐原の町並み","伊能忠敬旧宅","野島埼灯台","屏風ヶ浦","笠森観音","玉前神社","鹿野山九十九谷展望公園","東京ディズニーランド","東京ディズニーシー","鴨川・大山千枚田","館山城","千葉市動物公園","ふなばしアンデルセン公園","木更津・中の島大橋","銚子電鉄"]],
+  ["関東","東京都",["浅草寺","明治神宮","東京タワー","渋谷スカイ","高尾山","上野恩賜公園","東京スカイツリー","お台場","皇居外苑","新宿御苑","代々木公園","築地場外市場","豊洲市場","六本木ヒルズ展望台","銀座","秋葉原","谷中銀座","井の頭恩賜公園","深大寺","奥多摩湖","東京都庁展望室（夜景）","恵比寿ガーデンプレイス（夜景）","レインボーブリッジ","日枝神社","神田明神","増上寺","根津神社","湯島天満宮","浜離宮恩賜庭園","小石川後楽園","六義園","等々力渓谷","御岳山","秋川渓谷","日原鍾乳洞","迎賓館赤坂離宮","渋谷スクランブル交差点","原宿・竹下通り","表参道","国立新美術館","森美術館","東京国立博物館","国立科学博物館","上野動物園","すみだ水族館","チームラボボーダレス","チームラボプラネッツ","豊洲・千客万来","サンシャイン水族館","中野ブロードウェイ","吉祥寺・ハモニカ横丁","三鷹の森ジブリ美術館","高尾山薬王院","新宿・歌舞伎町"]],
+  ["関東","神奈川県",["箱根神社","鎌倉大仏","鶴岡八幡宮","江の島","横浜中華街","横浜赤レンガ倉庫","みなとみらい21","大涌谷","芦ノ湖","長谷寺","報国寺","江の島水族館","城ヶ島","三渓園","川崎大師","大さん橋（夜景）","横浜ランドマークタワー展望フロア（夜景）","江の島シーキャンドル（夜景）","湘南平（夜景）","円覚寺","建長寺","明月院","銭洗弁財天","箱根湯本温泉","仙石原すすき草原","九頭龍神社","大山阿夫利神社","小田原城","猿島","横浜・コスモワールド","横浜・カップヌードルミュージアム","八景島シーパラダイス","鎌倉・小町通り","鎌倉・由比ヶ浜","箱根・大涌谷ロープウェイ","箱根・彫刻の森美術館","箱根・ポーラ美術館","箱根・ガラスの森美術館","湯河原温泉","三浦半島・三崎港"]],
+  ["中部","新潟県",["清津峡渓谷","佐渡金山","弥彦神社","星峠の棚田","苗場山","越後湯沢温泉","ぽんしゅ館","美人林","万代シテイ","高田城址公園","彌彦山（夜景）","朱鷺メッセ展望室（夜景）","新潟市歴史博物館","北方文化博物館","笹川流れ","苗名滝","白山神社（新潟）","春日山城跡","フォッサマグナミュージアム","宿根木","たらい舟（佐渡）","寺泊・魚の市場通り","マリンピア日本海","月岡温泉","岩室温泉","燕三条・地場産業振興センター","長岡・悠久山公園","妙高高原","湯沢高原パノラマパーク"]],
+  ["中部","富山県",["黒部ダム","立山黒部アルペンルート","雨晴海岸","五箇山合掌造り集落","宇奈月温泉","富岩運河環水公園","高岡大仏","瑞龍寺","氷見漁港場外市場","称名滝","室堂平","みくりが池","黒部峡谷トロッコ電車","富山市役所展望塔（夜景）","富山城","相倉合掌造り集落","菅沼合掌造り集落","気多神社","富山県美術館屋上庭園","八尾・おわら風の盆の街並み","立山・雪の大谷","黒部・宇奈月温泉トロッコ電車","高岡・雨晴海岸","新湊きっときと市場","高岡・藤子・F・不二雄ふるさとギャラリー"]],
+  ["中部","石川県",["兼六園","金沢城公園","ひがし茶屋街","千里浜なぎさドライブウェイ","近江町市場","金沢21世紀美術館","妙立寺（忍者寺）","白米千枚田","和倉温泉","山代温泉","那谷寺","尾山神社","長町武家屋敷跡","にし茶屋街","主計町茶屋街","卯辰山公園（夜景）","鶴仙渓","白山比咩神社","氣多大社","能登金剛・巌門","見附島","山中温泉","金沢・鼓門（金沢駅）","金沢・にし茶屋街","金沢・石川県立美術館","金沢・鈴木大拙館","加賀・片山津温泉","輪島朝市","能登半島・珠洲岬"]],
+  ["中部","福井県",["東尋坊","永平寺","丸岡城","恐竜博物館","一乗谷朝倉氏遺跡","三方五湖","氣比神宮","越前海岸","養浩館庭園","足羽川桜並木","レインボーライン山頂公園","瓜割の滝","平泉寺白山神社","御誕生寺","大野城（天空の城）","刈込池","熊川宿","明通寺","水島","足羽山公園","福井・敦賀赤レンガ倉庫","福井・気比の松原","福井・若狭フィッシャーマンズ・ワーフ","福井・東尋坊タワー","福井・越前松島水族館","福井・めがねミュージアム"]],
+  ["中部","山梨県",["河口湖","忍野八海","新倉山浅間公園","昇仙峡","山中湖","富士急ハイランド","武田神社","ほったらかし温泉","西湖いやしの里根場","甲斐善光寺","笛吹川フルーツ公園（夜景）","新倉富士浅間神社","北口本宮冨士浅間神社","富岳風穴","鳴沢氷穴","本栖湖","精進湖","清里高原","吐竜の滝","恵林寺","山中湖パノラマ台","富士山・五合目","河口湖・大石公園","河口湖・音楽と森の美術館","富士すばるランド","八ヶ岳・萌木の村","石和温泉","勝沼・ぶどうの丘","甲府・舞鶴城公園"]],
+  ["中部","長野県",["松本城","善光寺","上高地","妻籠宿","地獄谷野猿公苑","軽井沢","白糸の滝（軽井沢）","奈良井宿","諏訪大社","戸隠神社","白馬村","阿智村（星空）","野沢温泉","ビーナスライン","美ヶ原高原","霧ヶ峰","千畳敷カール","立石公園（諏訪湖・夜景）","姨捨SA（夜景）","小諸城址懐古園","小布施の街並み","乗鞍高原","白駒の池","御射鹿池","渋温泉","分杭峠","軽井沢・ハルニレテラス","軽井沢・旧軽井沢銀座","軽井沢・雲場池","上高地・河童橋","上高地・大正池","松本・なわて通り","松本・中町通り","諏訪・諏訪湖間欠泉センター","野尻湖","戸隠・鏡池"]],
+  ["中部","岐阜県",["白川郷","飛騨高山・古い町並み","下呂温泉","岐阜城","モネの池","郡上八幡","養老の滝","新穂高ロープウェイ","馬籠宿","関ケ原古戦場","金華山（夜景）","高山陣屋","飛騨の里","南宮大社","千代保稲荷神社","恵那峡","付知峡","平湯大滝","乗鞍スカイライン","郡上八幡城","大垣城","美濃・うだつの上がる町並み","下呂・合掌村","高山・宮川朝市","高山・さんまち通り","郡上・宗祇水","養老天命反転地","岐阜・長良川鵜飼","恵那・日本大正村"]],
+  ["中部","静岡県",["三保松原","白糸の滝","熱海温泉","大室山","駿府城公園","城ヶ崎海岸","修善寺温泉","浜名湖","久能山東照宮","夢の吊橋","伊豆シャボテン動物公園","沼津港","日本平夢テラス（夜景）","富士山本宮浅間大社","田貫湖","石廊崎","龍宮窟","堂ヶ島・天窓洞","小室山","寸又峡","柿田川湧水群","伊豆の国パノラマパーク","浜松城","来宮神社","富士サファリパーク","伊豆ぐらんぱる公園","熱海・MOA美術館","熱海・アタミロープウェイ","熱海・サンビーチ","伊東・城ヶ崎吊橋","河津・河津七滝","下田・ペリーロード","静岡・登呂遺跡","浜松・浜名湖パルパル","掛川・つま恋"]],
+  ["中部","愛知県",["名古屋城","犬山城","熱田神宮","ジブリパーク","大須観音","名古屋港水族館","香嵐渓","竹島","明治村","リトルワールド","レゴランド・ジャパン","ミッドランドスクエア展望台（夜景）","名古屋テレビ塔（夜景）","東山スカイタワー（夜景）","岡崎城","徳川園","白川公園","豊川稲荷","真清田神社","茶臼山高原","伊良湖岬","佐久島","日間賀島","有松の街並み","名古屋・東山動植物園","名古屋・トヨタ産業技術記念館","名古屋・ノリタケの森","名古屋・熱田神宮公園","長久手・トヨタ博物館","蒲郡・ラグーナテンボス","常滑・やきもの散歩道","犬山・城下町"]],
+  ["近畿","三重県",["伊勢神宮","おかげ横丁","夫婦岩","鬼ヶ城","長島スパーランド","なばなの里","鳥羽水族館","赤目四十八滝","伊賀上野城","熊野古道・松本峠","横山展望台","英虞湾","二見興玉神社","猿田彦神社","椿大神社","多度大社","四日市港ポートビル（工場夜景）","関宿","丸山千枚田","大杉谷","御在所ロープウェイ","伊勢志摩スカイライン","鳥羽・ミキモト真珠島","志摩スペイン村","伊勢・二見シーパラダイス","熊野・花の窟神社","桑名・六華苑","鈴鹿サーキット","名張・赤目四十八滝"]],
+  ["近畿","滋賀県",["彦根城","琵琶湖","白鬚神社","比叡山延暦寺","黒壁スクエア","メタセコイア並木","ラ コリーナ近江八幡","石山寺","三井寺","びわ湖バレイ","八幡堀","浮御堂（満月寺）","日吉大社","多賀大社","竹生島","びわ湖テラス","長浜城","伊吹山ドライブウェイ","余呉湖","鶏足寺","教林坊","近江神宮","大津・びわ湖大津館","草津・滋賀県立琵琶湖博物館","近江八幡・日牟禮八幡宮","甲賀・信楽陶苑たぬき村","マキノ・ピックランド"]],
+  ["近畿","京都府",["清水寺","伏見稲荷大社","金閣寺","嵐山・竹林の小径","天橋立","平等院鳳凰堂","銀閣寺","二条城","八坂神社","祇園","南禅寺","平安神宮","渡月橋","貴船神社","伊根の舟屋","錦市場","京都タワー","東寺","三十三間堂","下鴨神社","上賀茂神社","鞍馬寺","三千院","瑠璃光院","龍安寺","天龍寺","仁和寺","知恩院","建仁寺","永観堂","将軍塚青龍殿（夜景）","哲学の道","伏見桃山城","宇治上神社","美山かやぶきの里","保津川下り","京都・鴨川デルタ","京都・先斗町","京都・京都御所","京都・京都水族館","京都・宇治・平等院表参道","京都・嵐山モンキーパーク","京都・天橋立ビューランド","京都・舞鶴赤れんがパーク"]],
+  ["近畿","大阪府",["大阪城","道頓堀","通天閣","住吉大社","万博記念公園","海遊館","あべのハルカス","ユニバーサル・スタジオ・ジャパン","黒門市場","新世界","梅田スカイビル","勝尾寺","中之島公園","箕面の滝","生國魂神社","四天王寺","難波八阪神社","法善寺横丁","堺・仁徳天皇陵古墳","空庭温泉","五月山秀望台（夜景）","泉南マーブルビーチ","犬鳴山温泉","水間寺","大阪・グラングリーン大阪","大阪・うめきた公園","大阪・天王寺動物園","大阪・鶴橋コリアタウン","大阪・アメリカ村","大阪・空庭温泉","大阪・カップヌードルミュージアム大阪池田","大阪・枚方パーク"]],
+  ["近畿","兵庫県",["姫路城","城崎温泉","有馬温泉","竹田城跡","明石海峡大橋","神戸ハーバーランド","異人館街（北野）","六甲山","南京町","淡路夢舞台","生田神社","メリケンパーク","摩耶山掬星台（夜景）","六甲ガーデンテラス（夜景）","好古園","書寫山圓教寺","赤穂城跡","出石の城下町","伊弉諾神宮","うずしおクルーズ","砥峰高原","須磨離宮公園","西宮神社","湊川神社","神戸・北野天満神社","神戸・神戸どうぶつ王国","神戸・須磨シーワールド","神戸・アトア（átoa）","神戸・神戸ポートタワー","淡路島・ニジゲンノモリ","淡路島・あわじ花さじき","姫路・姫路セントラルパーク","豊岡・城崎マリンワールド"]],
+  ["近畿","奈良県",["東大寺","奈良公園","春日大社","法隆寺","吉野山","薬師寺","唐招提寺","興福寺","長谷寺","飛鳥寺","若草山","若草山山頂（夜景）","室生寺","談山神社","大神神社","石上神宮","信貴山朝護孫子寺","曾爾高原","谷瀬の吊り橋","面不動鍾乳洞","ならまち","平城宮跡","中宮寺","飛鳥・石舞台古墳","奈良・東大寺二月堂","奈良・浮見堂","奈良・橿原神宮","奈良・明日香村・キトラ古墳","奈良・生駒山上遊園地","奈良・信貴山"]],
+  ["近畿","和歌山県",["高野山","那智の滝","熊野本宮大社","白良浜","アドベンチャーワールド","和歌山城","千畳敷","三段壁","熊野速玉大社","とれとれ市場","友ヶ島","熊野那智大社","青岸渡寺","大門坂","円月島","生石高原","橋杭岩","潮岬","紀三井寺","丹生都比売神社","加太・淡嶋神社","湯の峰温泉","川湯温泉","白浜・とれとれ市場","白浜・エネルギーランド","白浜・崎の湯","串本・海中公園","和歌山・和歌山マリーナシティ","高野山・奥之院"]],
+  ["中国","鳥取県",["鳥取砂丘","白兎神社","水木しげるロード","三徳山投入堂","大山","浦富海岸","鳥取城跡","皆生温泉","倉吉白壁土蔵群","青山剛昌ふるさと館","仁風閣","宇倍神社","大山寺","大神山神社奥宮","鍵掛峠","三朝温泉","はわい温泉","石谷家住宅","雨滝","金持神社","鳥取・砂の美術館","鳥取・鳥取砂丘コナン空港","境港・境水道大橋","米子・夢みなとタワー","大山・とっとり花回廊"]],
+  ["中国","島根県",["出雲大社","松江城","石見銀山","宍道湖","足立美術館","玉造温泉","稲佐の浜","日御碕神社","堀川遊覧船","津和野","太皷谷稲成神社","八重垣神社","須佐神社","美保神社","由志園","隠岐の島・ローソク島","国賀海岸","松江フォーゲルパーク","立久恵峡","物部神社","出雲・日御碕灯台","出雲・古代出雲歴史博物館","松江・松江イングリッシュガーデン","安来・和鋼博物館","浜田・しまね海洋館アクアス"]],
+  ["中国","岡山県",["倉敷美観地区","岡山後楽園","岡山城","吉備津神社","備中松山城","蒜山高原","牛窓オリーブ園","大原美術館","王子が岳","湯原温泉","鷲羽山展望台（夜景）","水島展望台（工場夜景）","最上稲荷","吉備津彦神社","閑谷学校","満奇洞","井倉洞","鬼ノ城","津山城（鶴山公園）","西山ファーム","倉敷・アイビースクエア","岡山・夢二郷土美術館","牛窓・日本のエーゲ海","真庭・湯原温泉砂湯"]],
+  ["中国","広島県",["厳島神社","平和記念公園","尾道","しまなみ海道","千光寺","竹原町並み保存地区","大和ミュージアム","縮景園","福山城","宮島・弥山","灰ヶ峰（夜景）","黄金山（夜景）","千光寺公園展望台","耕三寺・未来心の丘","三段峡","帝釈峡","鞆の浦","仙酔島","福禅寺對潮楼","広島城","大久野島（うさぎ島）","広島・おりづるタワー","広島・マツダスタジアム","広島・広島平和記念資料館","宮島・嚴島神社大鳥居","尾道・猫の細道","呉・てつのくじら館","福山・みろくの里"]],
+  ["中国","山口県",["角島大橋","元乃隅神社","秋吉台","錦帯橋","松下村塾","秋芳洞","萩城下町","瑠璃光寺五重塔","唐戸市場","湯田温泉","火の山公園（夜景）","防府天満宮","岩国城","大寧寺","別府弁天池","笠山","青海島","厳島・赤間神宮","海峡ゆめタワー（夜景）","周防大島","長門峡","下関・海響館","下関・門司港連絡船","岩国・錦帯橋・白蛇の館","長門・長門湯本温泉","美祢・秋吉台サファリランド"]],
+  ["四国","徳島県",["鳴門の渦潮","祖谷のかずら橋","大塚国際美術館","眉山","阿波おどり会館","大歩危・小歩危","うだつの町並み","剣山","脇町","日和佐","眉山公園（夜景）","大鳴門橋架橋記念館エディ","霊山寺","太龍寺","薬王寺","大麻比古神社","奥祖谷二重かずら橋","ひの字渓谷","蒲生田岬","阿波の土柱","鳴門・鳴門公園","鳴門・エスカヒル鳴門","徳島・藍の館","徳島・阿波十郎兵衛屋敷","美馬・うだつの町並み"]],
+  ["四国","香川県",["金刀比羅宮","栗林公園","直島","父母ヶ浜","丸亀城","小豆島・エンジェルロード","小豆島オリーブ公園","高屋神社","豊島美術館","銭形砂絵","屋島・獅子の霊巌（夜景）","寒霞渓","紫雲出山","善通寺","白峯寺","田村神社","高松城（玉藻公園）","男木島","女木島","サンポート高松","高松・瀬戸内国際芸術祭エリア","直島・地中美術館","直島・ベネッセハウス","小豆島・二十四の瞳映画村","小豆島・マルキン醤油記念館","丸亀・レオマワールド"]],
+  ["四国","愛媛県",["道後温泉","松山城","下灘駅","今治城","石鎚山","内子町","大洲城","しまなみ海道・亀老山展望公園","道後温泉本館","松山ロープウェー商店街","道後公園（夜景）","松山総合公園（夜景）","石手寺","伊佐爾波神社","太山寺","大山祇神社","UFOライン","面河渓","四国カルスト","臥龍山荘","宇和島城","道後・坊っちゃんカラクリ時計","松山・坂の上の雲ミュージアム","今治・タオル美術館","大洲・おはなはん通り","新居浜・マイントピア別子"]],
+  ["四国","高知県",["桂浜","四万十川","高知城","仁淀川","室戸岬","ひろめ市場","足摺岬","龍河洞","モネの庭マルモッタン","にこ淵","五台山展望台（夜景）","竹林寺","牧野植物園","安居渓谷","中津渓谷","土佐神社","白山洞門","柏島","沈下橋（佐田・岩間）","室戸スカイライン","高知・日曜市","高知・はりまや橋","高知・坂本龍馬記念館","高知・桂浜水族館","高知・むろと廃校水族館","四万十・海洋堂ホビー館"]],
+  ["九州・沖縄","福岡県",["太宰府天満宮","門司港レトロ","糸島・桜井二見ヶ浦","宮地嶽神社","福岡タワー","中洲屋台街","小倉城","八幡製鉄所（旧本事務所眺望スペース）","いのちのたび博物館","柳川川下り","平尾台","海の中道海浜公園","大濠公園","皿倉山（夜景）","米の山展望台（夜景）","油山片江展望台（夜景）","櫛田神社","宗像大社","高良大社","南蔵院","竈門神社","志賀島","能古島","秋月城跡","浮羽稲荷神社","芥屋の大門","福岡・福岡アジア美術館","福岡・呑山観音寺","北九州・小倉・旦過市場","糸島・ヤシの木ブランコ","糸島・白糸の滝"]],
+  ["九州・沖縄","佐賀県",["吉野ヶ里遺跡","祐徳稲荷神社","唐津城","嬉野温泉","武雄温泉","虹の松原","伊万里・大川内山","有田焼・泉山磁石場","九年庵","鏡山展望台","波戸岬","七ツ釜","大魚神社（海中鳥居）","武雄神社","御船山楽園","環境芸術の森","見帰りの滝","呼子朝市","名護屋城跡","宝当神社","唐津・呼子・ジーラ","佐賀・佐賀バルーンミュージアム","武雄・武雄市図書館","嬉野・豊玉姫神社"]],
+  ["九州・沖縄","長崎県",["グラバー園","大浦天主堂","軍艦島","稲佐山","ハウステンボス","平和公園","原爆資料館","眼鏡橋","新地中華街","出島","雲仙温泉","島原城","九十九島","鍋冠山公園（夜景）","風頭公園（夜景）","弓張岳展望台","諏訪神社","崇福寺","大崎自然公園","仁田峠","平戸城","生月島","福江島・大瀬崎灯台","カトリック教会群","長崎・長崎スタジアムシティ","長崎・軍艦島デジタルミュージアム","長崎・オランダ坂","長崎・中華街","佐世保・九十九島パールシーリゾート","雲仙・雲仙地獄","平戸・ザビエル記念教会"]],
+  ["九州・沖縄","熊本県",["熊本城","阿蘇山","黒川温泉","上色見熊野座神社","草千里ヶ浜","水前寺成趣園","天草・五橋","大観峰","鍋ヶ滝","人吉温泉","阿蘇神社","幣立神宮","通潤橋","菊池渓谷","花岡山公園（夜景）","白川水源","押戸石の丘","天草・崎津集落","御輿来海岸","山鹿灯籠民芸館","人吉城跡","加藤神社","熊本・グリーンランド","熊本・阿蘇カドリー・ドミニオン","熊本・阿蘇ファームランド","天草・イルカウォッチング","黒川・温泉手形めぐり"]],
+  ["九州・沖縄","大分県",["別府温泉","由布院温泉","九重“夢”大吊橋","宇佐神宮","金鱗湖","地獄めぐり","昭和の町","臼杵石仏","高崎山自然動物園","耶馬溪","十文字原展望台（夜景）","湯けむり展望台（夜景）","湯布院・狭霧台","原尻の滝","由布岳","久住高原","稲積水中鍾乳洞","真玉海岸","富貴寺","両子寺","岡城跡","中津城","青の洞門","別府・べっぷ地獄めぐり・海地獄","別府・杉乃井ホテル・棚湯","大分・うみたまご","大分・九州自然動物公園アフリカンサファリ","由布院・湯の坪街道","由布院・フローラルヴィレッジ"]],
+  ["九州・沖縄","宮崎県",["高千穂峡","青島神社","鵜戸神宮","サンメッセ日南","天岩戸神社","都井岬","えびの高原","宮崎神宮","西都原古墳群","クルスの海","馬ヶ背","愛宕山公園（夜景）","高千穂神社","天安河原","国見ヶ丘","関之尾滝","綾の照葉大吊橋","飫肥城下町","霞神社","フローランテ宮崎","宮崎・フェニックス・シーガイア・リゾート","宮崎・フローランテ宮崎","宮崎・宮崎県総合博物館","高千穂・あまてらす鉄道","日南・モアイ像（サンメッセ日南）"]],
+  ["九州・沖縄","鹿児島県",["桜島","屋久島","仙巌園","指宿温泉","霧島神宮","天文館","白谷雲水峡","縄文杉","知覧特攻平和会館","開聞岳","奄美大島","城山公園展望台（夜景）","湯之平展望所","長崎鼻","池田湖","霧島温泉郷","大浪池","雄川の滝","曽木の滝","知覧武家屋敷庭園","照国神社","与論島・百合ヶ浜","佐多岬","鹿児島・いおワールドかごしま水族館","指宿・砂むし会館砂楽","霧島・霧島アートの森","屋久島・千尋の滝","種子島宇宙センター"]],
+  ["九州・沖縄","沖縄県",["美ら海水族館","首里城","古宇利島","万座毛","国際通り","竹富島","アメリカンビレッジ","古宇利大橋","青の洞窟","玉泉洞","川平湾","石垣島","波上宮","瀬長島ウミカジテラス","浦添大公園（夜景）","中城城跡","勝連城跡","座喜味城跡","今帰仁城跡","備瀬のフクギ並木","残波岬","知念岬公園","斎場御嶽","ガンガラーの谷","果報バンタ","伊良部大橋","宮古島・与那覇前浜","砂山ビーチ","池間大橋","沖縄・沖縄県立博物館・美術館（おきみゅー）","沖縄・ナゴパイナップルパーク","沖縄・壺屋やちむん通り","沖縄・ブセナ海中公園","沖縄・道の駅許田","沖縄・琉球村","沖縄・ひめゆりの塔","沖縄・沖縄こどもの国","沖縄・ぬちまーす観光製塩ファクトリー","沖縄・オリオンハッピーパーク","沖縄・八重山観光フェリー・石垣港離島ターミナル","沖縄・ビオスの丘","沖縄・DINO恐竜PARK"]]
+];
+
+// すべての製作者作スポットをセット化（削除・判定用）
+const presetKeySet = new Set();
+creatorPresetSpots.forEach(([r, p, list]) => {
+  list.forEach(name => presetKeySet.add(keyOf(p, name)));
+});
+
+function isPresetSpot(p, name) {
+  return presetKeySet.has(keyOf(p, name));
+}
+
+function addPresetByRegions(targetRegions, label) {
+  let addedCount = 0;
+  creatorPresetSpots.forEach(([r, p, list]) => {
+    if (targetRegions && !targetRegions.includes(r)) return;
+    list.forEach(name => {
+      const existsInCustom = customSpots.some(c => c.pref === p && c.name === name);
+      const existsInBase = baseData.find(x => x[1] === p)?.[2]?.includes(name);
+      if (!existsInCustom && !existsInBase) {
+        customSpots.push({ region: r, pref: p, name, isPreset: true });
+        addedCount++;
+      }
+    });
+  });
+  persist();
+  render();
+  renderPresetStatus();
+  if (addedCount > 0) {
+    showToast(`${label}：${addedCount}件のスポットを追加しました`);
+  } else {
+    showToast(`${label}のスポットはすべて追加済みです`);
+  }
+}
+
+function removeAllPresetSpots() {
+  const before = customSpots.length;
+  const removedKeys = new Set();
+  customSpots = customSpots.filter(c => {
+    const isP = c.isPreset === true || isPresetSpot(c.pref, c.name);
+    if (isP) {
+      removedKeys.add(keyOf(c.pref, c.name));
+      return false;
+    }
+    return true;
+  });
+  const removedCount = before - customSpots.length;
+  if (removedCount === 0) {
+    showToast("削除できる製作者作スポットはありません");
+    return;
+  }
+  removedKeys.forEach(k => chosen.delete(k));
+  persist();
+  render();
+  renderPresetStatus();
+  showToast(`製作者作スポット${removedCount}件を削除しました（手入力したスポットは残っています）`);
+}
+
+function renderPresetStatus() {
+  const totalPreset = presetKeySet.size;
+  const addedPreset = customSpots.filter(c => c.isPreset === true || isPresetSpot(c.pref, c.name)).length;
+  const el = $("presetCountInfo");
+  if (el) {
+    el.textContent = `収録：${totalPreset}件 ／ 現在追加済み：${addedPreset}件`;
+  }
+}
+
+function initPresetControls() {
+  const box = $("presetRegionBtns");
+  if (!box) return;
+  box.innerHTML = regions.map(r => {
+    const cnt = creatorPresetSpots.filter(x => x[0] === r).reduce((s, x) => s + x[2].length, 0);
+    return `<button type="button" class="preset-region-btn" data-preset-region="${r}">＋ ${r}（${cnt}件）</button>`;
+  }).join("");
+
+  box.addEventListener("click", e => {
+    const btn = e.target.closest("[data-preset-region]");
+    if (!btn) return;
+    const r = btn.dataset.presetRegion;
+    addPresetByRegions([r], `${r}の主要スポット`);
+  });
+
+  $("addAllPresetBtn").onclick = () => addPresetByRegions(null, "全国の主要スポット");
+  $("removeAllPresetBtn").onclick = removeAllPresetSpots;
+  renderPresetStatus();
+}
+
+
+// ルーレット機能
+let rouletteResult = null;
+let rouletteSpinTimer = null;
+
+function initRoulette() {
+  const regSel = $("rouletteRegion");
+  if (!regSel) return;
+  regSel.innerHTML = `<option value="">全国</option>` + regions.map(r => `<option value="${r}">${r}</option>`).join("");
+
+  $("spinRouletteBtn").onclick = () => {
+    const rFilter = $("rouletteRegion").value;
+    const gFilter = $("rouletteGenre").value;
+
+    // 現在の登録スポットが空なら、製作者作プリセットを対象にする
+    const sourceData = customSpots.length > 0 ? getCombinedData() : creatorPresetSpots;
+    const pool = [];
+    sourceData.forEach(([r, p, list]) => {
+      if (rFilter && r !== rFilter) return;
+      list.forEach(s => {
+        if (gFilter && genreOf(s) !== gFilter) return;
+        pool.push({ r, p, s });
+      });
+    });
+
+    if (!pool.length) {
+      showToast("条件に合うスポットが見つかりませんでした");
+      return;
+    }
+
+    const stage = $("rouletteStage");
+    stage.classList.add("spinning");
+    $("rouletteActions").style.display = "none";
+    clearInterval(rouletteSpinTimer);
+
+    let ticks = 0;
+    const maxTicks = 16;
+    rouletteSpinTimer = setInterval(() => {
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      $("roulettePref").textContent = `${pick.r}｜${pick.p}`;
+      $("rouletteSpot").textContent = pick.s;
+      ticks++;
+      if (ticks >= maxTicks) {
+        clearInterval(rouletteSpinTimer);
+        stage.classList.remove("spinning");
+        rouletteResult = pick;
+        $("roulettePref").textContent = `${pick.r}｜${pick.p}（${genreOf(pick.s)}）`;
+        $("rouletteSpot").textContent = pick.s;
+        $("rouletteMapLink").href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(pick.p + " " + pick.s)}`;
+        const already = has(pick.p, pick.s);
+        $("rouletteAddBtn").textContent = already ? "♥ 行きたい場所に追加済み" : "♡ 行きたい場所に追加";
+        $("rouletteActions").style.display = "flex";
+      }
+    }, 60);
+  };
+
+  $("rouletteAddBtn").onclick = () => {
+    if (!rouletteResult) return;
+    const { r, p, s } = rouletteResult;
+    const existsInCustom = customSpots.some(c => c.pref === p && c.name === s);
+    const existsInBase = baseData.find(x => x[1] === p)?.[2]?.includes(s);
+    if (!existsInCustom && !existsInBase) {
+      customSpots.push({ region: r, pref: p, name: s, isPreset: isPresetSpot(p, s) });
+    }
+    chosen.add(keyOf(p, s));
+    persist();
+    render();
+    renderPresetStatus();
+    $("rouletteAddBtn").textContent = "♥ 行きたい場所に追加済み";
+    showToast(`「${s}」を行きたい場所に追加しました`);
+  };
+
+  $("rouletteJumpBtn").onclick = () => {
+    if (!rouletteResult) return;
+    const { r, p, s } = rouletteResult;
+    const existsInCustom = customSpots.some(c => c.pref === p && c.name === s);
+    const existsInBase = baseData.find(x => x[1] === p)?.[2]?.includes(s);
+    if (!existsInCustom && !existsInBase) {
+      customSpots.push({ region: r, pref: p, name: s, isPreset: isPresetSpot(p, s) });
+      persist();
+    }
+    mode = "normal";
+    region = r;
+    pref = p;
+    switchView("explore");
+    setTimeout(() => {
+      const el = $("step3");
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 150);
+  };
+}
+
+initRoulette();
+initPresetControls();
+// 原爆ドームは収録から外したので、追加済みのぶんも一度だけ消す
+if (!safeLoadJSON("removedDome", false)) {
+  customSpots = customSpots.filter(c => !(c.pref === "広島県" && c.name === "原爆ドーム"));
+  chosen.delete(keyOf("広島県", "原爆ドーム"));
+  persist();
+  try { localStorage.setItem("removedDome", "true"); } catch(e){}
+}
 initAddForm();
 renderSplit();
 render();
@@ -1908,13 +3413,84 @@ document.addEventListener("click", e => {
   const q = new URL(a.href).searchParams;
   const stops = (q.get("waypoints") || "").split("|").filter(Boolean).concat(q.get("destination"));
   document.getElementById("routeTitle").textContent = q.get("origin") ? q.get("origin") + " から " + q.get("destination") : q.get("destination") + "（出発地を入力すると経路が出ます）";
+  const modeMap = { transit: "r", driving: "d", walking: "w" };
+  const dirflg = modeMap[q.get("travelmode")] || "r";
   document.getElementById("routeFrame").src = "https://maps.google.com/maps?hl=ja&output=embed&" + (q.get("origin")
-    ? "saddr=" + encodeURIComponent(q.get("origin")) + "&daddr=" + stops.map(encodeURIComponent).join("+to:")
+    ? "saddr=" + encodeURIComponent(q.get("origin")) + "&daddr=" + stops.map(encodeURIComponent).join("+to:") + "&dirflg=" + dirflg
     : "q=" + encodeURIComponent(q.get("destination")));
   document.getElementById("routeOut").href = a.href;
   document.getElementById("routeBox").showModal();
 });
 document.getElementById("routeClose").onclick = () => document.getElementById("routeBox").close();
+
+// さりげない遊び心：ヒーロー背景をタップすると紙飛行機/星が飛ぶ
+document.addEventListener("click", e => {
+  const hero = e.target.closest(".hero");
+  if (!hero || e.target.closest("button, a, input, select, label")) return;
+  const el = document.createElement("span");
+  el.className = "spark-plane";
+  el.textContent = Math.random() > 0.4 ? "✈" : "✦";
+  el.style.left = e.clientX + "px";
+  el.style.top = e.clientY + "px";
+  el.style.color = Math.random() > 0.5 ? "#fff" : "#f6c9a8";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1100);
+});
+
+</script>
+<script>
+(() => {
+  const hero = document.querySelector(".hero"), buttons = [...document.querySelectorAll(".time-switch button")];
+  const set = t => { hero.dataset.time = t; buttons.forEach(b => b.setAttribute("aria-pressed", b.dataset.time === t)); };
+  const h = new Date().getHours();
+  set(h >= 4 && h < 9 ? "morning" : h >= 9 && h < 16 ? "day" : h >= 16 && h < 19 ? "evening" : "night");
+  buttons.forEach(b => b.onclick = () => set(b.dataset.time));
+  // ハートを押したら花びらを散らす
+  document.addEventListener("click", e => {
+    const heart = e.target.closest(".spot-heart");
+    if (!heart || heart.classList.contains("active") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    for (let i = 0; i < 16; i++) {
+      const p = document.createElement("span"), a = Math.PI * 2 * i / 16, d = 40 + Math.random() * 60;
+      p.className = "petal"; p.style.left = e.clientX + "px"; p.style.top = e.clientY + "px";
+      document.body.append(p);
+      p.animate([{ transform: "none", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 50}px) rotate(${360 * Math.random()}deg)`, opacity: 0 }], { duration: 900, easing: "ease-out" }).onfinish = () => p.remove();
+    }
+  }, true);
+})();
+</script>
+<script>
+(() => {
+  // 地方カードの写真（上から順に試す）
+  const places = {"北海道":["摩周湖","函館山"],"東北":["弘前城","松島"],"関東":["日光東照宮","東京タワー"],"中部":["富士山","上高地"],
+    "近畿":["清水寺","伏見稲荷大社"],"中国":["厳島神社","鳥取砂丘"],"四国":["瀬戸大橋","栗林公園"],"九州・沖縄":["首里城","高千穂峡"]};
+  const cache = {}, grid = document.getElementById("regions"), credit = document.createElement("p"), used = {};
+  credit.className = "photo-credit";
+  grid.after(credit);
+  async function find(names) {
+    for (const n of names) {
+      try {
+        const res = await fetch("https://ja.wikipedia.org/api/rest_v1/page/summary/" + encodeURIComponent(n));
+        const d = res.ok ? await res.json() : null;
+        if (d && d.type === "standard" && d.thumbnail) return { name: n, small: d.thumbnail.source, page: d.content_urls.desktop.page };
+      } catch (e) {}
+    }
+    return null;
+  }
+  function paint() {
+    grid.querySelectorAll("[data-region]").forEach(async card => {
+      const r = card.dataset.region, d = await (cache[r] ||= find(places[r] || []));
+      if (!d) return;
+      const img = card.querySelector("img");
+      img.onerror = () => { img.onerror = null; img.src = d.small; };
+      img.src = d.small.replace(/\/\d+px-/, "/960px-");
+      img.alt = d.name;
+      used[r] = d;
+      credit.innerHTML = "写真はWikipediaより：" + Object.values(used).map(u => `<a href="${u.page}" target="_blank" rel="noopener">${u.name}</a>`).join("、");
+    });
+  }
+  new MutationObserver(paint).observe(grid, { childList: true });
+  paint();
+})();
 </script>
 </body>
 </html>
