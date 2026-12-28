@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本全国 旅行スポット図鑑 | TRAVEL ARCHIVE JAPAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#1a4738;
+  --accent-deep:#102e24;
+  --accent-soft:#eaf1ee;
+  --sand:#f6f4ef;
+  --surface:#ffffff;
+  --ink:#1c2420;
+  --muted:#63706a;
+  --line:#e3dfd6;
+  --blue:#1c5b85;
+  --blue-soft:#edf4f8;
+  --red:#b23b32;
+  --red-soft:#fbeeed;
+  --gold:#9a6b1b;
+  --gold-soft:#faf3e3;
+  --shadow-sm:0 2px 10px rgba(16,46,36,.05);
+  --shadow-md:0 12px 32px rgba(16,46,36,.10);
+  --shadow-lg:0 20px 48px rgba(16,46,36,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--sand);
+  color:var(--ink);
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans",system-ui,sans-serif;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+.serif{font-family:"Noto Serif JP",Georgia,serif}
+.sans-en{font-family:"Plus Jakarta Sans","Noto Sans JP",sans-serif}
+
+/* Navigation */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:80;
+  padding:14px 24px;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:background .3s ease, box-shadow .3s ease, padding .3s ease;
+}
+.nav.scrolled, .nav.solid{
+  background:rgba(255,255,255,.95);
+  backdrop-filter:blur(12px);
+  box-shadow:0 1px 0 var(--line);
+  padding:11px 24px;
+}
+.nav-brand{
+  display:flex;align-items:center;gap:10px;
+  color:#fff;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.08em;
+  background:none;border:0;cursor:pointer;padding:0;
+  transition:color .3s;
+}
+.nav.scrolled .nav-brand, .nav.solid .nav-brand{color:var(--ink)}
+.nav-dot{width:8px;height:8px;border-radius:50%;background:#68c39b}
+.nav-links{display:flex;align-items:center;gap:12px}
+.nav-link{
+  color:rgba(255,255,255,.92);background:none;border:0;font:inherit;
+  font-size:13px;font-weight:500;cursor:pointer;padding:6px 10px;border-radius:999px;
+  transition:color .2s, background .2s;
+}
+.nav.scrolled .nav-link, .nav.solid .nav-link{color:var(--muted)}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,.14)}
+.nav.scrolled .nav-link:hover, .nav.solid .nav-link:hover{color:var(--accent);background:var(--accent-soft)}
+.nav-pill{
+  background:rgba(255,255,255,.18);
+  backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.32);
+  color:#fff;border-radius:999px;padding:7px 15px;
+  font-size:12.5px;font-weight:600;cursor:pointer;
+  transition:.2s;
+}
+.nav.scrolled .nav-pill, .nav.solid .nav-pill{
+  background:var(--accent);border-color:var(--accent);color:#fff;
+}
+.nav-pill:hover{transform:translateY(-1px)}
+
+/* Views */
+.view{display:none}
+.view.active{display:block}
+
+/* Hero Section */
+.hero{
+  position:relative;
+  min-height:82vh;
+  max-height:760px;
+  display:flex;align-items:flex-end;
+  padding:110px 24px 68px;
+  color:#fff;
+  overflow:hidden;
+  background:#12241d;
+}
+.hero-bg{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform:scale(1.03);
+  animation:slowZoom 18s ease-in-out infinite alternate;
+}
+@keyframes slowZoom{
+  from{transform:scale(1.02)}
+  to{transform:scale(1.08)}
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(12,26,20,.45) 0%, rgba(12,26,20,.25) 45%, rgba(12,26,20,.78) 100%);
+}
+.hero-inner{
+  max-width:1160px;width:100%;margin:auto;position:relative;z-index:2;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap;
+}
+.hero-copy{max-width:680px}
+.hero-kicker{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11.5px;letter-spacing:.2em;font-weight:600;
+  text-transform:uppercase;color:rgba(255,255,255,.88);
+  margin-bottom:14px;
+}
+.hero-kicker::before{content:"";width:28px;height:1px;background:rgba(255,255,255,.7)}
+.hero h1{
+  font-size:clamp(34px,6vw,60px);
+  line-height:1.18;margin:0 0 18px;letter-spacing:.02em;font-weight:700;
+  text-shadow:0 4px 24px rgba(0,0,0,.28);
+}
+.hero-desc{
+  font-size:15px;color:rgba(255,255,255,.9);max-width:540px;margin:0 0 28px;line-height:1.8;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-hero{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:13px 26px;border-radius:999px;font-size:14px;font-weight:600;
+  text-decoration:none;border:0;cursor:pointer;transition:transform .2s, box-shadow .2s, background .2s;
+}
+.btn-hero.primary{background:#fff;color:var(--accent-deep);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.btn-hero.primary:hover{transform:translateY(-2px);background:#f0f6f3}
+.btn-hero.ghost{
+  background:rgba(255,255,255,.14);color:#fff;
+  border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(8px);
+}
+.btn-hero.ghost:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
+
+/* Hero Glass Stats */
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  background:rgba(255,255,255,.12);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.22);
+  border-radius:18px;padding:18px 22px;min-width:290px;
+}
+.h-stat{text-align:center}
+.h-stat strong{display:block;font-size:28px;line-height:1.1;font-weight:700}
+.h-stat span{font-size:11px;letter-spacing:.08em;opacity:.85}
+
+/* Main Container */
+.container{max-width:1160px;margin:0 auto;padding:56px 20px 100px}
+.container.subpage{padding-top:96px}
+.back-bar{margin-bottom:24px}
+.back-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:8px 16px;border-radius:999px;font-size:13px;font-weight:600;
+  cursor:pointer;transition:.2s;
+}
+.back-btn:hover{background:var(--accent-soft);border-color:#c2d4cc}
+
+.section{margin-bottom:60px;scroll-margin-top:86px}
+.section-head{
+  display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;
+  margin-bottom:26px;padding-bottom:14px;border-bottom:1px solid var(--line);
+}
+.sec-en{
+  font-size:11px;letter-spacing:.2em;font-weight:700;color:var(--accent);
+  text-transform:uppercase;display:block;margin-bottom:4px;
+}
+.sec-title{font-size:clamp(22px,3vw,30px);margin:0;letter-spacing:.01em;font-weight:700}
+.sec-sub{font-size:13.5px;color:var(--muted);margin:4px 0 0}
+
+/* Add Spot Card Form */
+.add-panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  padding:28px;box-shadow:var(--shadow-sm);
+}
+.add-form{
+  display:grid;
+  grid-template-columns:160px 160px 1fr auto;
+  gap:12px;
+  align-items:end;
+}
+.field label{
+  display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:.04em;
+}
+.field select, .field input{
+  width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:12px;
+  font:inherit;font-size:14px;background:#faf9f6;color:var(--ink);
+  transition:border-color .2s, box-shadow .2s, background .2s;
+}
+.field select:focus, .field input:focus{
+  outline:none;border-color:var(--accent);background:#fff;
+  box-shadow:0 0 0 4px rgba(26,71,56,.10);
+}
+.btn-add{
+  padding:11px 22px;border-radius:12px;border:0;
+  background:var(--accent);color:#fff;font:inherit;font-size:14px;font-weight:700;
+  cursor:pointer;white-space:nowrap;transition:.2s;
+}
+.btn-add:hover{background:var(--accent-deep);transform:translateY(-1px)}
+.add-check{
+  display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted);
+  margin-top:12px;cursor:pointer;user-select:none;
+}
+.add-check input{accent-color:var(--accent);width:15px;height:15px}
+.add-hint{font-size:12px;color:var(--muted);margin:10px 0 0}
+
+/* Region Editorial Cards */
+.regions{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+.region-card{
+  position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:18px;
+  border:0;padding:0;text-align:left;cursor:pointer;background:#1f3029;
+  box-shadow:var(--shadow-sm);
+  transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s ease;
+}
+.region-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.region-card img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform .6s cubic-bezier(.22,1,.36,1);
+}
+.region-card:hover img{transform:scale(1.08)}
+.region-card::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 35%,rgba(10,24,18,.86) 100%);
+}
+.region-card.active{outline:3px solid var(--accent);outline-offset:3px}
+.region-content{
+  position:absolute;z-index:2;left:18px;right:18px;bottom:18px;color:#fff;
+}
+.region-en{
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.8;display:block;margin-bottom:2px;
+}
+.region-name{font-size:22px;font-weight:700;display:block;line-height:1.2}
+.region-foot{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.22);
+  font-size:11.5px;opacity:.92;
+}
+.badge-sel{
+  background:#5cc095;color:#0d291f;font-weight:700;font-size:10.5px;
+  padding:2px 8px;border-radius:999px;
+}
+
+/* Pref Cards */
+.pref-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(175px,1fr));
+  gap:14px;
+}
+.pref-card{
+  position:relative;height:124px;overflow:hidden;border-radius:14px;
+  border:0;padding:0;text-align:left;cursor:pointer;background:#22352d;
+  box-shadow:var(--shadow-sm);transition:transform .25s ease, box-shadow .25s ease;
+}
+.pref-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.pref-card img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transition:transform .5s ease;
+}
+.pref-card:hover img{transform:scale(1.07)}
+.pref-card::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 20%,rgba(10,24,18,.84) 100%);
+}
+.pref-card.active{outline:3px solid var(--accent);outline-offset:2px}
+.pref-content{position:absolute;z-index:2;left:13px;right:13px;bottom:11px;color:#fff}
+.pref-name{font-size:16px;font-weight:700;display:block}
+.pref-meta{font-size:11px;opacity:.88}
+
+/* Spot Explorer */
+.explorer-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  padding:28px;box-shadow:var(--shadow-sm);
+}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.search-wrap{position:relative;flex:1;min-width:230px}
+.search-wrap input{
+  width:100%;padding:12px 16px 12px 42px;
+  border:1px solid var(--line);border-radius:999px;font:inherit;font-size:14px;
+  background:#faf9f6;transition:border-color .2s, box-shadow .2s, background .2s;
+}
+.search-wrap input:focus{
+  outline:none;border-color:var(--accent);background:#fff;
+  box-shadow:0 0 0 4px rgba(26,71,56,.10);
+}
+.search-icon{
+  position:absolute;left:15px;top:50%;transform:translateY(-50%);
+  font-size:14px;color:var(--muted);pointer-events:none;
+}
+.chip-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;
+  cursor:pointer;transition:.2s;
+}
+.chip-btn:hover{background:var(--accent-soft);border-color:#c2d4cc}
+.chip-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.toggle-pill{
+  display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;
+  color:var(--muted);padding:8px 15px;border-radius:999px;
+  border:1px solid var(--line);background:#faf9f6;cursor:pointer;user-select:none;
+}
+.toggle-pill input{accent-color:var(--accent);width:15px;height:15px}
+
+/* Summary Banner */
+.spot-banner{
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--sand);border:1px solid var(--line);border-radius:14px;
+  padding:12px 16px;margin-bottom:20px;font-size:13px;color:var(--muted);
+}
+.spot-banner strong{color:var(--ink)}
+.bulk-actions{display:flex;gap:8px;flex-wrap:wrap}
+.bulk-btn{
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;
+  cursor:pointer;transition:.15s;
+}
+.bulk-btn:hover{background:var(--accent-soft);border-color:#c2d4cc}
+
+/* Visual Photo Spot Cards */
+.spots{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(275px,1fr));
+  gap:18px;
+}
+.spot-card{
+  display:flex;flex-direction:column;overflow:hidden;
+  border:1px solid var(--line);border-radius:18px;
+  background:#fff;box-shadow:var(--shadow-sm);
+  transition:transform .25s ease, border-color .2s, box-shadow .25s ease;
+}
+.spot-card:hover{
+  transform:translateY(-4px);border-color:#b8ccc3;box-shadow:var(--shadow-md);
+}
+.spot-card.checked{
+  border-color:var(--accent);box-shadow:0 0 0 2px rgba(26,71,56,.15);
+}
+.spot-media{
+  position:relative;aspect-ratio:16/10;overflow:hidden;background:#1f3029;cursor:pointer;
+}
+.spot-media img{
+  width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.22,1,.36,1);
+}
+.spot-card:hover .spot-media img{transform:scale(1.07)}
+.spot-media::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg, rgba(0,0,0,.22) 0%, transparent 45%);
+  pointer-events:none;
+}
+.spot-pref-badge{
+  position:absolute;top:10px;left:10px;z-index:2;
+  background:rgba(255,255,255,.92);color:var(--accent-deep);
+  font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px;
+  backdrop-filter:blur(6px);
+}
+.spot-heart{
+  position:absolute;top:10px;right:10px;z-index:2;
+  width:34px;height:34px;border-radius:50%;border:0;
+  background:rgba(255,255,255,.92);color:#7a847f;
+  font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);transition:.2s;
+}
+.spot-heart:hover{transform:scale(1.08)}
+.spot-heart.active{background:var(--accent);color:#fff}
+
+.spot-body{
+  padding:15px 16px 14px;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:12px;
+}
+.spot-title-row{display:flex;flex-direction:column;gap:6px}
+.spot-title{
+  font-size:15.5px;font-weight:700;line-height:1.45;color:var(--ink);cursor:pointer;
+}
+.spot-custom{
+  display:inline-block;align-self:flex-start;font-size:10.5px;font-weight:700;
+  color:var(--gold);background:var(--gold-soft);padding:2px 8px;border-radius:999px;
+}
+.spot-bottom{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding-top:10px;border-top:1px solid #efede7;
+}
+.del-custom-btn{
+  font-size:11.5px;font-weight:600;color:var(--red);background:transparent;
+  border:0;padding:4px 8px;border-radius:999px;cursor:pointer;transition:.15s;
+}
+.del-custom-btn:hover{background:var(--red-soft)}
+.map-btn{
+  font-size:11.5px;font-weight:600;color:var(--blue);text-decoration:none;
+  background:var(--blue-soft);padding:5px 11px;border-radius:999px;
+  transition:.15s;display:inline-flex;align-items:center;gap:4px;margin-left:auto;
+}
+.map-btn:hover{background:#dceaf3}
+
+.spot-bottom{flex-wrap:wrap;justify-content:flex-end}
+.map-btn.route{margin-left:0}
+.route-all{display:block;padding:10px 15px;font-size:12.5px;font-weight:700;color:var(--blue);border-top:1px solid var(--line)}
+
+.b-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;font-size:12px;font-weight:700;color:var(--muted)}
+.b-form input,.b-row input{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;width:100%}
+.b-row{display:grid;grid-template-columns:5.5em 11em 1fr 11em 3em;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.b-row input{width:6.5em;padding:5px}
+.b-bar i{display:block;height:8px;border-radius:4px;background:var(--accent)}
+.b-bar i.over{background:var(--red)}
+@media(max-width:700px){.b-row{grid-template-columns:1fr 1fr}.b-bar{grid-column:1/-1}}
+
+/* My Travel List */
+.list-panel{
+  background:var(--surface);border:1px solid var(--line);border-radius:22px;
+  padding:30px;box-shadow:var(--shadow-sm);
+}
+.selected-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px}
+.group-card{
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;
+}
+.group-head{
+  background:#f5f3ee;padding:10px 15px;font-size:13px;font-weight:700;
+  color:var(--accent-deep);display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--line);
+}
+.group-items{display:grid;gap:0}
+.sel-item{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:11px 15px;border-bottom:1px solid #f2f0ea;font-size:13.5px;
+}
+.sel-item:last-child{border-bottom:0}
+.remove-btn{
+  border:0;background:transparent;color:#8a948f;font-size:18px;line-height:1;
+  width:28px;height:28px;border-radius:50%;cursor:pointer;transition:.15s;
+}
+.remove-btn:hover{background:var(--red-soft);color:var(--red)}
+.empty{color:var(--muted);font-size:13.5px;padding:30px 0;text-align:center;grid-column:1/-1}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn-action{
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+  padding:11px 18px;border-radius:999px;font-size:13px;font-weight:600;
+  cursor:pointer;transition:.2s;
+}
+.btn-action:hover{background:var(--accent-soft);border-color:#c2d4cc}
+.btn-action.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-action.primary:hover{background:var(--accent-deep)}
+.btn-action.danger{color:var(--red);border-color:#e9c7c4}
+.btn-action.danger:hover{background:var(--red-soft)}
+.footnote{font-size:12px;color:var(--muted);margin:14px 0 0;line-height:1.7}
+
+.step-hidden{display:none}
+
+/* Floating Bar */
+.fab{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:var(--accent-deep);color:#fff;border-radius:999px;
+  padding:10px 10px 10px 20px;display:flex;align-items:center;gap:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.25);z-index:60;font-size:13px;font-weight:600;
+  transition:opacity .25s, transform .25s;
+}
+.fab.hidden{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(20px)}
+.fab button{
+  border:0;background:#68c39b;color:#0b261c;font-weight:700;font-size:12.5px;
+  padding:8px 16px;border-radius:999px;cursor:pointer;
+}
+
+/* Toast */
+.toast{
+  position:fixed;top:76px;right:20px;background:var(--accent-deep);color:#fff;
+  padding:11px 18px;border-radius:12px;font-size:13px;font-weight:600;
+  box-shadow:var(--shadow-lg);z-index:100;opacity:0;transform:translateY(-8px);
+  pointer-events:none;transition:.25s;
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* Footer */
+footer{
+  background:#12241d;color:rgba(255,255,255,.72);
+  padding:42px 24px;text-align:center;font-size:12.5px;
+}
+.footer-brand{color:#fff;font-size:16px;font-weight:700;letter-spacing:.12em;margin-bottom:8px}
+
+@media(max-width:900px){
+  .regions{grid-template-columns:repeat(2,1fr)}
+  .add-form{grid-template-columns:1fr 1fr}
+  .add-form .field-spot{grid-column:1/-1}
+  .add-form .btn-add{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .nav{padding:12px 16px}
+  .nav-link{display:none}
+  .hero{min-height:74vh;padding:96px 18px 48px}
+  .hero-stats{width:100%;min-width:0}
+  .container{padding:36px 14px 88px}
+  .container.subpage{padding-top:80px}
+  .regions{gap:10px}
+  .region-card{aspect-ratio:4/4.6}
+  .region-name{font-size:18px}
+  .add-panel,.explorer-box,.list-panel{padding:18px}
+  .add-form{grid-template-columns:1fr}
+  .spots,.selected-groups{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .nav{flex-wrap:wrap;row-gap:6px}
+  .nav-links{width:100%;justify-content:space-between;gap:2px}
+  .nav-link{display:inline-block;font-size:12px;padding:6px}
+  .nav-pill{font-size:12px;padding:6px 10px}
+  .hero{padding-top:124px}
+  .container.subpage{padding-top:112px}
+  .section{scroll-margin-top:108px}
+  input,select{font-size:16px!important}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="navbar">
+  <button type="button" class="nav-brand sans-en" id="brandHomeBtn"><span class="nav-dot"></span>JAPAN TRAVEL ARCHIVE</button>
+  <div class="nav-links">
+    <button type="button" class="nav-link" id="navExploreBtn">エリアから探す</button>
+    <button type="button" class="nav-link" id="navListBtn">行きたいリスト</button>
+    <button type="button" class="nav-link" id="navBudgetBtn">予算比較</button>
+    <button type="button" class="nav-pill" id="navSearchBtn">全国検索</button>
+  </div>
+</nav>
+
+<!-- HOME VIEW -->
+<div class="view active" id="viewHome">
+  <header class="hero">
+    <img class="hero-bg" src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1800&q=85" alt="日本の風景">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="hero-kicker sans-en">TOKYO DEPARTURE · CURATED SPOTS</div>
+        <h1 class="serif">まだ見ぬ日本へ、<br>自分だけの旅図鑑。</h1>
+        <p class="hero-desc">東京を起点に巡りたい日本全国の絶景・名所・神社仏閣を美しく整理。気になった場所はフォームからどんどん追加して、自分専用の図鑑に育てられます。</p>
+        <div class="hero-actions">
+          <button type="button" class="btn-hero primary" id="heroExploreBtn">エリアから探す</button>
+          <a href="#addSection" class="btn-hero ghost">＋ スポットを追加</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="h-stat"><strong id="prefCount">0</strong><span>都道府県</span></div>
+        <div class="h-stat"><strong id="spotCount">0</strong><span>スポット</span></div>
+        <div class="h-stat"><strong id="selectedCount">0</strong><span>選択中</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section" id="addSection">
+      <div class="section-head">
+        <div>
+          <span class="sec-en sans-en">Add New Spot</span>
+          <h2 class="sec-title serif">新しいスポットを追加</h2>
+          <p class="sec-sub">地方と都道府県を選んでスポット名を入れるだけで、図鑑にすぐ追加・保存されます。</p>
+        </div>
+      </div>
+      <div class="add-panel">
+        <form class="add-form" id="addSpotForm">
+          <div class="field">
+            <label for="addRegion">地方</label>
+            <select id="addRegion" required></select>
+          </div>
+          <div class="field">
+            <label for="addPref">都道府県</label>
+            <select id="addPref" required></select>
+          </div>
+          <div class="field field-spot">
+            <label for="addName">スポット名</label>
+            <input id="addName" type="text" placeholder="例：兼六園の茶屋、○○展望台 など" required>
+          </div>
+          <button type="submit" class="btn-add">＋ 追加する</button>
+        </form>
+        <label class="add-check">
+          <input type="checkbox" id="addAndSelect" checked>
+          追加と同時に「行きたい場所一覧」にもチェックを入れる
+        </label>
+        <p class="add-hint">※追加したスポットには「追加」ラベルが付きます。ブラウザに自動保存され、不要になったらカード左下の「削除」から消せます。</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- EXPLORE / SEARCH VIEW -->
+<div class="view" id="viewExplore">
+  <main class="container subpage">
+    <div class="back-bar">
+      <button type="button" class="back-btn" id="backFromExplore">← トップに戻る</button>
+    </div>
+
+    <section class="section" id="regionsSection">
+      <div class="section-head">
+        <div>
+          <span class="sec-en sans-en">01 · Explore by Region</span>
+          <h2 class="sec-title serif">地方から選ぶ</h2>
+          <p class="sec-sub">気になる地方の写真を選んで、都道府県・スポットへ進みます。</p>
+        </div>
+        <button type="button" class="chip-btn" id="allSearchToggle">全国から横断検索</button>
+      </div>
+      <div class="regions" id="regions"></div>
+    </section>
+
+    <section class="section step-hidden" id="step2">
+      <div class="section-head">
+        <div>
+          <span class="sec-en sans-en">02 · Select Prefecture</span>
+          <h2 class="sec-title serif" id="regionHeading">都道府県を選ぶ</h2>
+        </div>
+      </div>
+      <div class="pref-grid" id="prefs"></div>
+    </section>
+
+    <section class="section step-hidden" id="step3">
+      <div class="section-head">
+        <div>
+          <span class="sec-en sans-en">03 · Discover Spots</span>
+          <h2 class="sec-title serif" id="spotHeading">観光名所一覧</h2>
+        </div>
+      </div>
+      <div class="explorer-box">
+        <div class="toolbar">
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input id="search" type="search" placeholder="スポット名・都道府県名で検索...">
+          </div>
+          <label class="toggle-pill"><input id="selectedOnly" type="checkbox">選択済みだけ表示</label>
+          <label class="toggle-pill"><input id="customOnly" type="checkbox">追加した場所だけ</label>
+        </div>
+        <div class="spot-banner">
+          <span id="spotBannerText"><strong>0</strong>件表示中（選択済み <strong>0</strong>件）</span>
+          <div class="bulk-actions">
+            <button type="button" class="bulk-btn" id="selectAllVisibleBtn">表示中をすべて選択</button>
+            <button type="button" class="bulk-btn" id="deselectAllVisibleBtn">表示中をすべて解除</button>
+          </div>
+        </div>
+        <div class="spots" id="spots"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- LIST VIEW -->
+<div class="view" id="viewList">
+  <main class="container subpage">
+    <div class="back-bar">
+      <button type="button" class="back-btn" id="backFromList">← トップに戻る</button>
+    </div>
+
+    <section class="section" id="budgetSection">
+      <div class="section-head"><div>
+        <h2 class="sec-title serif">東京からの予算比較</h2>
+        <p class="sec-sub">1人分の合計が安い順に並びます。行きたい場所を選ぶと、その県だけを比べます。</p>
+      </div></div>
+      <div class="list-panel">
+        <div class="b-form">
+          <label>泊数<input id="bNights" type="number" min="0" value="1"></label>
+          <label>宿代（1泊・円）<input id="bHotel" type="number" min="0" step="500" value="4000"></label>
+          <label>食費など（1日・円）<input id="bFood" type="number" min="0" step="500" value="3000"></label>
+          <label>予算の上限（円）<input id="bLimit" type="number" min="0" step="1000" value="30000"></label>
+        </div>
+        <label class="add-check"><input type="checkbox" id="bAll">全国を表示する</label>
+        <div id="bRows"></div>
+        <p class="footnote">交通費は調べた料金ではなく仮の値です。予約サイトなどで確認した金額に書き換えてください（空欄にすると仮の値に戻ります）。現地の移動費と入場料は含みません。離島は別に大きくかかります。</p>
+      </div>
+    </section>
+
+    <section class="section" id="listSection">
+      <div class="section-head">
+        <div>
+          <span class="sec-en sans-en">My Travel List</span>
+          <h2 class="sec-title serif">行きたい場所一覧</h2>
+          <p class="sec-sub" id="listSummary">まだ選択されていません</p>
+        </div>
+      </div>
+      <div class="list-panel">
+        <div id="selectedList" class="selected-groups"></div>
+        <div class="actions">
+          <button type="button" class="btn-action primary" id="copyBtn">選択リストをコピー</button>
+          <button type="button" class="btn-action" id="csvBtn">CSVで保存</button>
+          <button type="button" class="btn-action danger" id="clearBtn">すべて解除</button>
+        </div>
+        <p class="footnote">※選択内容および追加したスポットは、このブラウザに自動保存されます。観光地の営業状況・アクセス情報は、旅行前に公式情報をご確認ください。</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="fab hidden" id="fabBar">
+  <span id="fabText">0件選択中</span>
+  <button type="button" id="fabJump">一覧を見る</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<footer>
+  <div class="footer-brand serif">日本全国 旅行スポット図鑑</div>
+  <div>TOKYO START · TRAVEL ARCHIVE JAPAN</div>
+</footer>
+
+<script>
+const baseData = [
+  ["北海道","北海道",["宗谷岬","白い道","日本海オロロンライン","タウシュベツ川橋梁展望台","小樽運河","登別地獄谷","神の子池","星野リゾート トマム 雲海テラス","函館山","五稜郭公園","摩周湖","青い池","知床五湖"]],
+  ["東北","青森県",["青森魚菜センター 本店","津軽鉄道㈱","鶴の舞橋","仏ヶ浦","三内丸山遺跡","世界遺産の径 ブナ林散策道","弘前城","奥入瀬渓流","十和田神社","八戸駅"]],
+  ["東北","岩手県",["猊鼻渓","厳美渓","八幡平市","龍泉洞","浄土ヶ浜海浜","金色堂"]],
+  ["東北","宮城県",["日本三景 松島","松島町","瑞巌寺","みやぎ蔵王三十六景 御釜"]],
+  ["東北","秋田県",["横手市","大曲の花火","寒風山回転展望台","元滝伏流水","田沢湖","角館武家屋敷通り"]],
+  ["東北","山形県",["蔵王の樹氷（山形県）","垂水遺跡 大駐車場","銀山温泉","出羽三山神社・羽黒山"]],
+  ["東北","福島県",["猪苗代湖","第一只見川橋梁ビューポイント","鶴ヶ城","福島県耶麻郡猪苗代町若宮横向山甲","中野不動尊"]],
+  ["関東","茨城県",["偕楽園","筑波山神社","袋田","日立駅","鹿島神宮"]],
+  ["関東","栃木県",["那須高原 恋人の聖地 展望台","殺生石","足利織姫神社","日光東照宮","龍王峡"]],
+  ["関東","群馬県",["富岡製糸場","迦葉山龍華院弥勒寺","吾妻峡","土合駅","榛名神社"]],
+  ["関東","埼玉県",["三十槌の氷柱","秩父御嶽神社祈祷殿","川越氷川神社","長瀞岩畳","三峯神社","花園神社"]],
+  ["関東","千葉県",["原岡桟橋（岡本桟橋）"]],
+  ["関東","東京都",["御岳山","奥多摩湖","根津神社","世田谷区立等々力渓谷公園","神津島","小笠原諸島"]],
+  ["関東","神奈川県",["第一番 杉本寺","明月院","長谷寺","報国寺","江の島","城ヶ島","大山阿夫利神社","平和の鳥居","根府川駅","猿島"]],
+  ["中部","新潟県",["史跡 佐渡金山","美人林","彌彦神社","清津峡渓谷トンネル","星峠の棚田","青海川駅","金峰神社"]],
+  ["中部","富山県",["立山","室堂平","黒部ダム","瑞龍寺"]],
+  ["中部","石川県",["千里浜なぎさドライブウェイ","正久山 妙立寺（忍者寺）","ひがし茶屋街","兼六園","那谷寺"]],
+  ["中部","福井県",["東尋坊","永平寺","三方五湖レインボーライン（日向周辺）"]],
+  ["中部","山梨県",["大菩薩嶺","身延山 久遠寺","忍野八海","新倉山浅間公園","昇仙峡","河口浅間神社"]],
+  ["中部","長野県",["白馬村","立石公園","高ボッチ高原","姨捨駅","上高地","戸隠神社 奥社","千畳敷カール"]],
+  ["中部","岐阜県",["長良川鵜飼","根道神社","新穂高ロープウェイ","白川郷"]],
+  ["中部","静岡県",["大井川鐵道 きかんしゃトーマス号/SL急行","來宮神社","城ヶ崎海岸","白糸の滝","爪木崎","竜ヶ岩洞","柿田川公園","蓬莱橋","三保松原","寸又峡 夢のつり橋"]],
+  ["中部","愛知県",["伊良湖岬","名古屋城","香嵐渓","犬山城","熱田神宮"]],
+  ["近畿","三重県",["皇大神宮（伊勢神宮 内宮）","熊野古道 伊勢路 馬越峠 登り口","鬼ヶ城","伊勢國一之宮 椿大神社","花の窟神社"]],
+  ["近畿","滋賀県",["延暦寺","金勝寺"]],
+  ["近畿","京都府",["龍安寺","鞍馬寺","天橋立","東山慈照寺","伏見稲荷大社","金閣寺","清水寺"]],
+  ["近畿","大阪府",["百舌鳥古市古墳群","大仙公園","通天閣","箕面大滝・箕面公園"]],
+  ["近畿","兵庫県",["明石海峡大橋・舞子公園","淡路島","掬星台","竹田城跡","姫路城"]],
+  ["近畿","奈良県",["法隆寺","東大寺","春日大社","室生寺","吉野山","金峯山寺","谷瀬の吊り橋"]],
+  ["近畿","和歌山県",["荒神峰見晴台","千畳敷","白良浜","熊野古道中辺路","熊野本宮大社","御瀧本祈願所（飛瀧神社）"]],
+  ["中国","鳥取県",["白兎神社","鳥取砂丘"]],
+  ["中国","島根県",["石見銀山","宍道湖","八重垣神社","出雲大社"]],
+  ["中国","岡山県",["旧閑谷学校","吉備津神社","倉敷美観地区"]],
+  ["中国","広島県",["阿伏兎観音","尾道駅","広島城","原爆ドーム","嚴島神社"]],
+  ["中国","山口県",["別府弁天池","防府天満宮","千畳敷","松下村塾","秋吉台カルスト展望台","元乃隅神社","角島大橋","秋芳洞","東光寺","秋芳稲荷宮"]],
+  ["四国","徳島県",["鳴門の渦潮","祖谷のかずら橋"]],
+  ["四国","香川県",["瀬戸大橋","寒霞渓ロープウェイ","小豆島","金刀比羅宮","父母ヶ浜","高屋神社 本宮鳥居"]],
+  ["四国","愛媛県",["淡路ヶ峠展望デッキ","近見山（今治市）"]],
+  ["四国","高知県",["天狗高原 展望台"]],
+  ["九州・沖縄","福岡県",["糸島市","宮地嶽神社","太宰府天満宮","筑後国一の宮 高良大社","高塔山展望台","英彦山","高住神社"]],
+  ["九州・沖縄","佐賀県",["鏡山展望台","吉野ヶ里歴史公園","七ツ釜","御船山楽園","武雄神社","祐徳稲荷神社"]],
+  ["九州・沖縄","長崎県",["大浦天主堂","端島炭鉱総合事務所","岩戸神社"]],
+  ["九州・沖縄","熊本県",["倉岳神社","上色見熊野座神社"]],
+  ["九州・沖縄","鹿児島県",["仙巌園","霧島神宮","湯之平展望所","高千穂峰（鹿児島・宮崎県境）"]],
+  ["九州・沖縄","沖縄県",["今帰仁村","沖縄美ら海水族館","那覇市"]]
+];
+
+function safeLoadJSON(key, fallback) {
+  try {
+    const val = localStorage.getItem(key);
+    return val ? JSON.parse(val) : fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+let customSpots = safeLoadJSON("travelCustomSpots", []);
+let chosen = new Set(safeLoadJSON("travelChosen", []));
+
+const keyOf = (p, s) => p + "|" + s;
+const has = (p, s) => chosen.has(keyOf(p, s));
+const splitKey = k => { const i = k.indexOf("|"); return [k.slice(0, i), k.slice(i + 1)]; };
+const routeUrl = (dest, pts) => "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent("東京駅") +
+  "&destination=" + encodeURIComponent(dest) + (pts && pts.length ? "&waypoints=" + encodeURIComponent(pts.join("|")) : "");
+
+const regionMeta = {
+  "北海道": { en:"Hokkaido", photo:"photo-1506744038136-46273834b3fb" }, // 雄大な山と湖の自然風景
+  "東北":   { en:"Tohoku",   photo:"photo-1470071459604-3b5ec3a7fe05" }, // 霧の山並みと森
+  "関東":   { en:"Kanto",    photo:"photo-1540959733332-eab4deabeeaf" }, // 東京・関東
+  "中部":   { en:"Chubu",    photo:"photo-1490806843957-31f4c9a91c65" }, // 富士山と自然
+  "近畿":   { en:"Kinki",    photo:"photo-1493976040374-85c8e12f0c0e" }, // 京都・寺社
+  "中国":   { en:"Chugoku",  photo:"photo-1501785888041-af3ef285b470" }, // 穏やかな湖と山
+  "四国":   { en:"Shikoku",  photo:"photo-1470252649378-9c29740c9fa8" }, // 自然の朝焼け
+  "九州・沖縄": { en:"Kyushu & Okinawa", photo:"photo-1507525428034-b723cf961d3e" } // 海と砂浜
+};
+
+const prefPhotos = [
+  "photo-1528164344705-47542687000d","photo-1490806843957-31f4c9a91c65",
+  "photo-1545569341-9eb8b30979d9","photo-1478436127897-769e1b3f0f36",
+  "photo-1501785888041-af3ef285b470","photo-1506744038136-46273834b3fb",
+  "photo-1470071459604-3b5ec3a7fe05","photo-1464822759023-fed622ff2c3b",
+  "photo-1500530855697-b586d89ba3ee","photo-1470770841072-f978cf4d019e"
+];
+
+// ジャンル別の写真リスト（京都や渋谷などの写真が自然スポットに出ないように分類）
+const spotPhotoCategories = {
+  nature: [ // 山・森・渓谷・高原・公園・滝など
+    "photo-1506744038136-46273834b3fb",
+    "photo-1470071459604-3b5ec3a7fe05",
+    "photo-1464822759023-fed622ff2c3b",
+    "photo-1470770841072-f978cf4d019e",
+    "photo-1500530855697-b586d89ba3ee",
+    "photo-1501785888041-af3ef285b470"
+  ],
+  sea: [ // 海・岬・島・浜・海岸・運河・橋など
+    "photo-1507525428034-b723cf961d3e",
+    "photo-1518837695005-2083093ee35b",
+    "photo-1501785888041-af3ef285b470"
+  ],
+  shrine: [ // 神社・寺・大社・鳥居など
+    "photo-1478436127897-769e1b3f0f36",
+    "photo-1528164344705-47542687000d",
+    "photo-1545569341-9eb8b30979d9"
+  ],
+  castle: [ // 城・遺跡・歴史的建造物など
+    "photo-1545569341-9eb8b30979d9",
+    "photo-1528164344705-47542687000d"
+  ],
+  city: [ // 駅・街・展望台など都市・施設系
+    "photo-1540959733332-eab4deabeeaf",
+    "photo-1503899036084-c55cdd92da26"
+  ]
+};
+
+const regions = [...new Set(baseData.map(x => x[0]))];
+// 以前の保存形式（名前だけ）を「都道府県|名前」に変換
+chosen = new Set([...chosen].flatMap(k => k.includes("|") ? [k] :
+  getCombinedData().filter(x => x[2].includes(k)).map(x => keyOf(x[1], k))));
+let currentView = "home";
+let region = "", pref = "", mode = "normal";
+const $ = id => document.getElementById(id);
+
+function getSpotPhotoUrl(name) {
+  let cat = "nature";
+  if (/神社|寺|大社|神宮|不動尊|鳥居|観音|祈願所|妙立寺|久遠寺|金色堂|満宮/.test(name)) {
+    cat = "shrine";
+  } else if (/城|遺跡|古墳|製糸場|学校|炭鉱|武家屋敷|松下村塾|金山/.test(name)) {
+    cat = "castle";
+  } else if (/海|岬|島|浜|海岸|桟橋|砂丘|渦潮|浦|運河|松原|橋/.test(name)) {
+    cat = "sea";
+  } else if (/駅|街|センター|通天閣|水族館|鉄道|ロープウェイ|展望|駐車場/.test(name)) {
+    cat = "city";
+  } else {
+    cat = "nature";
+  }
+  const pool = spotPhotoCategories[cat];
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) {
+    hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
+  }
+  return `https://images.unsplash.com/${pool[hash % pool.length]}?auto=format&fit=crop&w=700&q=78`;
+}
+
+function getCombinedData() {
+  return baseData.map(([r, p, spots]) => {
+    const added = customSpots.filter(c => c.pref === p).map(c => c.name);
+    return [r, p, [...spots, ...added]];
+  });
+}
+function isCustomSpot(p, name) {
+  return customSpots.some(c => c.pref === p && c.name === name);
+}
+function findPrefBySpot(s) {
+  return getCombinedData().find(x => x[2].includes(s))?.[1] || "";
+}
+function findRegionByPref(p) {
+  return baseData.find(x => x[1] === p)?.[0] || "";
+}
+function showToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("show"), 2400);
+}
+function saveChosen() {
+  try { localStorage.setItem("travelChosen", JSON.stringify([...chosen])); } catch(e){}
+  render();
+}
+function saveCustom() {
+  try { localStorage.setItem("travelCustomSpots", JSON.stringify(customSpots)); } catch(e){}
+  render();
+}
+
+function switchView(viewName) {
+  currentView = viewName;
+  $("viewHome").classList.toggle("active", viewName === "home");
+  $("viewExplore").classList.toggle("active", viewName === "explore");
+  $("viewList").classList.toggle("active", viewName === "list");
+  $("navbar").classList.toggle("solid", viewName !== "home");
+  $("fabBar").classList.toggle("hidden", chosen.size === 0 || viewName === "list");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  render();
+}
+
+function initAddForm() {
+  $("addRegion").innerHTML = regions.map(r => `<option value="${r}">${r}</option>`).join("");
+  const syncPrefs = () => {
+    const r = $("addRegion").value;
+    const prefs = baseData.filter(x => x[0] === r).map(x => x[1]);
+    $("addPref").innerHTML = prefs.map(p => `<option value="${p}">${p}</option>`).join("");
+  };
+  $("addRegion").addEventListener("change", syncPrefs);
+  syncPrefs();
+}
+
+$("addSpotForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const r = $("addRegion").value;
+  const p = $("addPref").value;
+  const name = $("addName").value.trim();
+  if (!name) return;
+
+  const existing = getCombinedData().find(x => x[1] === p)?.[2] || [];
+  if (existing.includes(name)) {
+    return showToast("そのスポットは既に登録されています");
+  }
+
+  customSpots.push({ region: r, pref: p, name });
+  if ($("addAndSelect").checked) chosen.add(keyOf(p, name));
+  try {
+    localStorage.setItem("travelCustomSpots", JSON.stringify(customSpots));
+    localStorage.setItem("travelChosen", JSON.stringify([...chosen]));
+  } catch(err){}
+
+  $("addName").value = "";
+  mode = "normal";
+  region = r;
+  pref = p;
+  switchView("explore");
+  showToast(`「${name}」を${p}に追加しました`);
+  setTimeout(() => {
+    const el = $("step3");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 150);
+});
+
+function openAllSearch() {
+  mode = "all";
+  region = "";
+  pref = "";
+  $("allSearchToggle").classList.add("active");
+  switchView("explore");
+  setTimeout(() => {
+    const el = $("step3");
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, 150);
+}
+
+function renderRegions() {
+  const data = getCombinedData();
+  $("regions").innerHTML = regions.map(r => {
+    const prefsInR = data.filter(x => x[0] === r);
+    const spotCnt = prefsInR.reduce((n, x) => n + x[2].length, 0);
+    const selCnt = prefsInR.reduce((n, x) => n + x[2].filter(s => has(x[1], s)).length, 0);
+    const active = mode === "normal" && r === region;
+    const meta = regionMeta[r];
+    return `<button type="button" class="region-card ${active ? "active" : ""}" data-region="${r}">
+      <img src="https://images.unsplash.com/${meta.photo}?auto=format&fit=crop&w=800&q=82" alt="${r}" loading="lazy">
+      <div class="region-content">
+        <span class="region-en sans-en">${meta.en}</span>
+        <span class="region-name serif">${r}</span>
+        <div class="region-foot">
+          <span>${prefsInR.length}県・${spotCnt}件</span>
+          ${selCnt ? `<span class="badge-sel">選択 ${selCnt}</span>` : ""}
+        </div>
+      </div>
+    </button>`;
+  }).join("");
+
+  document.querySelectorAll("[data-region]").forEach(b => {
+    b.onclick = () => {
+      mode = "normal";
+      region = b.dataset.region;
+      pref = region === "北海道" ? "北海道" : "";
+      $("allSearchToggle").classList.remove("active");
+      $("addRegion").value = region;
+      $("addRegion").dispatchEvent(new Event("change"));
+      render();
+      const target = region === "北海道" ? $("step3") : $("step2");
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+  });
+}
+
+function renderPrefs() {
+  const data = getCombinedData();
+  $("regionHeading").textContent = `${region}の都道府県`;
+  const list = data.filter(x => x[0] === region);
+  $("prefs").innerHTML = list.map((x, i) => {
+    const selCnt = x[2].filter(s => has(x[1], s)).length;
+    return `<button type="button" class="pref-card ${x[1] === pref ? "active" : ""}" data-pref="${x[1]}">
+      <img src="https://images.unsplash.com/${prefPhotos[i % prefPhotos.length]}?auto=format&fit=crop&w=600&q=78" alt="${x[1]}" loading="lazy">
+      <div class="pref-content">
+        <span class="pref-name serif">${x[1]}</span>
+        <span class="pref-meta">${x[2].length}スポット${selCnt ? ` · 選択${selCnt}` : ""}</span>
+      </div>
+    </button>`;
+  }).join("");
+
+  document.querySelectorAll("[data-pref]").forEach(b => {
+    b.onclick = () => {
+      mode = "normal";
+      pref = b.dataset.pref;
+      $("addPref").value = pref;
+      render();
+      $("step3").scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+  });
+}
+
+function getTargetSpots() {
+  const data = getCombinedData();
+  if (mode === "all") return data.flatMap(([r, p, spots]) => spots.map(s => ({ r, p, s })));
+  const entry = data.find(x => x[1] === pref);
+  return entry ? entry[2].map(s => ({ r: entry[0], p: entry[1], s })) : [];
+}
+
+function getVisibleSpots() {
+  const q = $("search").value.trim().toLowerCase();
+  const only = $("selectedOnly").checked;
+  const customOnly = $("customOnly").checked;
+  return getTargetSpots().filter(({ p, s }) => {
+    if (q && !s.toLowerCase().includes(q) && !p.toLowerCase().includes(q)) return false;
+    if (only && !has(p, s)) return false;
+    if (customOnly && !isCustomSpot(p, s)) return false;
+    return true;
+  });
+}
+
+function renderSpots() {
+  $("spotHeading").textContent = mode === "all" ? "全国スポット検索" : `${pref}の観光名所`;
+  const list = getVisibleSpots();
+  const selectedInList = list.filter(({ p, s }) => has(p, s)).length;
+  $("spotBannerText").innerHTML = `<strong>${list.length}</strong>件表示中（選択済み <strong>${selectedInList}</strong>件）`;
+
+  if (!list.length) {
+    $("spots").innerHTML = '<div class="empty">条件に該当する観光名所はありません。</div>';
+    return;
+  }
+
+  $("spots").innerHTML = list.map(({ p, s }) => {
+    const isChecked = has(p, s);
+    const isCustom = isCustomSpot(p, s);
+    const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p + " " + s)}`;
+    const encoded = encodeURIComponent(keyOf(p, s));
+    const rawName = encodeURIComponent(s);
+    return `<div class="spot-card ${isChecked ? "checked" : ""}">
+      <div class="spot-media" data-toggle-spot="${encoded}">
+        <img src="${getSpotPhotoUrl(s)}" alt="${s}" loading="lazy">
+        <span class="spot-pref-badge">${p}</span>
+        <button type="button" class="spot-heart ${isChecked ? "active" : ""}" aria-label="選択切り替え" data-toggle-spot="${encoded}">${isChecked ? "♥" : "♡"}</button>
+      </div>
+      <div class="spot-body">
+        <div class="spot-title-row">
+          <div class="spot-title" data-toggle-spot="${encoded}">${s}</div>
+          ${isCustom ? '<span class="spot-custom">追加</span>' : ''}
+        </div>
+        <div class="spot-bottom">
+          ${isCustom ? `<button type="button" class="del-custom-btn" data-del-pref="${encodeURIComponent(p)}" data-del-name="${rawName}">削除</button>` : ''}
+          <a class="map-btn" href="${mapUrl}" target="_blank" rel="noopener">📍 地図</a>
+          <a class="map-btn route" href="${routeUrl(p + " " + s)}" target="_blank" rel="noopener">🚃 東京から</a>
+          <a class="map-btn route" href="https://www.google.com/search?q=${encodeURIComponent("東京から " + p + " " + s + " 行き方 料金")}" target="_blank" rel="noopener">🔎 行き方を検索</a>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.querySelectorAll("[data-toggle-spot]").forEach(el => {
+    el.onclick = e => {
+      e.stopPropagation();
+      const s = decodeURIComponent(el.dataset.toggleSpot);
+      if (chosen.has(s)) chosen.delete(s); else chosen.add(s);
+      saveChosen();
+    };
+  });
+
+  document.querySelectorAll("[data-del-name]").forEach(btn => {
+    btn.onclick = () => {
+      const p = decodeURIComponent(btn.dataset.delPref);
+      const name = decodeURIComponent(btn.dataset.delName);
+      customSpots = customSpots.filter(c => !(c.pref === p && c.name === name));
+      chosen.delete(keyOf(p, name));
+      try { localStorage.setItem("travelChosen", JSON.stringify([...chosen])); } catch(err){}
+      saveCustom();
+      showToast(`「${name}」を削除しました`);
+    };
+  });
+}
+
+function renderSelected() {
+  const data = getCombinedData();
+  const totalSpots = data.reduce((n, x) => n + x[2].length, 0);
+  $("spotCount").textContent = totalSpots;
+  $("prefCount").textContent = data.length;
+  $("selectedCount").textContent = chosen.size;
+  $("fabText").textContent = `${chosen.size}件選択中`;
+  $("fabBar").classList.toggle("hidden", chosen.size === 0 || currentView === "list");
+
+  if (!chosen.size) {
+    $("listSummary").textContent = "まだ選択されていません。気になるスポットにチェックを入れましょう。";
+    $("selectedList").innerHTML = '<div class="empty">選択されたスポットはありません。</div>';
+    return;
+  }
+
+  const grouped = {};
+  for (const k of chosen) {
+    const [p, s] = splitKey(k);
+    const r = findRegionByPref(p) || "その他";
+    const key = `${r}｜${p}`;
+    if (!grouped[key]) grouped[key] = [];
+    grouped[key].push(s);
+  }
+
+  const keys = Object.keys(grouped);
+  $("listSummary").textContent = `${keys.length}都道府県・${chosen.size}スポットを選択中`;
+
+  $("selectedList").innerHTML = keys.map(key => {
+    const items = grouped[key];
+    return `<div class="group-card">
+      <div class="group-head"><span>${key}</span><span>${items.length}件</span></div>
+      <div class="group-items">
+        ${items.map(s => `<div class="sel-item">
+          <span>${s}</span>
+          <button type="button" class="remove-btn" aria-label="削除" data-remove="${encodeURIComponent(keyOf(key.split("｜")[1], s))}">×</button>
+        </div>`).join("")}
+      </div>
+      <a class="route-all" href="${routeUrl(key.split("｜")[1] + " " + items[items.length-1], items.slice(0,-1).slice(0,9).map(s => key.split("｜")[1] + " " + s))}" target="_blank" rel="noopener">東京からのルートを地図で見る</a>
+    </div>`;
+  }).join("");
+
+  document.querySelectorAll("[data-remove]").forEach(b => {
+    b.onclick = () => {
+      chosen.delete(decodeURIComponent(b.dataset.remove));
+      saveChosen();
+    };
+  });
+}
+
+function render() {
+  renderRegions();
+  const showStep2 = mode === "normal" && !!region && region !== "北海道";
+  const showStep3 = mode === "all" || (mode === "normal" && !!pref);
+  $("step2").classList.toggle("step-hidden", !showStep2);
+  $("step3").classList.toggle("step-hidden", !showStep3);
+  if (mode === "normal" && region) renderPrefs();
+  if (showStep3) renderSpots();
+  renderSelected();
+  renderBudget();
+}
+
+window.addEventListener("scroll", () => {
+  $("navbar").classList.toggle("scrolled", window.scrollY > 40);
+});
+
+$("brandHomeBtn").onclick = () => switchView("home");
+$("heroExploreBtn").onclick = () => switchView("explore");
+$("navExploreBtn").onclick = () => switchView("explore");
+$("navListBtn").onclick = () => switchView("list");
+$("navSearchBtn").onclick = openAllSearch;
+$("allSearchToggle").onclick = openAllSearch;
+$("backFromExplore").onclick = () => switchView("home");
+$("backFromList").onclick = () => switchView("home");
+$("fabJump").onclick = () => switchView("list");
+
+$("search").addEventListener("input", renderSpots);
+$("selectedOnly").addEventListener("change", renderSpots);
+$("customOnly").addEventListener("change", renderSpots);
+
+$("selectAllVisibleBtn").onclick = () => {
+  getVisibleSpots().forEach(({ p, s }) => chosen.add(keyOf(p, s)));
+  saveChosen();
+  showToast("表示中のスポットを選択しました");
+};
+$("deselectAllVisibleBtn").onclick = () => {
+  getVisibleSpots().forEach(({ p, s }) => chosen.delete(keyOf(p, s)));
+  saveChosen();
+  showToast("表示中のスポットを解除しました");
+};
+
+let clearConfirmPending = false;
+$("clearBtn").onclick = () => {
+  if (!chosen.size) return;
+  if (!clearConfirmPending) {
+    clearConfirmPending = true;
+    $("clearBtn").textContent = "もう一度押して全解除";
+    setTimeout(() => {
+      clearConfirmPending = false;
+      $("clearBtn").textContent = "すべて解除";
+    }, 3000);
+    return;
+  }
+  clearConfirmPending = false;
+  $("clearBtn").textContent = "すべて解除";
+  chosen.clear();
+  saveChosen();
+  showToast("選択をすべて解除しました");
+};
+
+$("copyBtn").onclick = async () => {
+  if (!chosen.size) return showToast("コピーする場所がありません");
+  const text = [...chosen].map(k => splitKey(k).join("：")).join("\n");
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast(`${chosen.size}件のリストをコピーしました`);
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast(`${chosen.size}件のリストをコピーしました`); } catch(err){}
+    document.body.removeChild(ta);
+  }
+};
+
+$("csvBtn").onclick = () => {
+  if (!chosen.size) return showToast("保存する場所がありません");
+  const rows = [
+    ["地方", "都道府県", "観光名所"],
+    ...[...chosen].map(k => {
+      const [p, s] = splitKey(k);
+      return [findRegionByPref(p), p, s];
+    })
+  ];
+  const csv = "\uFEFF" + rows.map(r => r.map(v => '"' + String(v).replaceAll('"', '""') + '"').join(",")).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  a.download = "行きたい旅行スポット.csv";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("CSVファイルを保存しました");
+};
+
+// 往復交通費の初期値（千円・1人）。夜行バス・在来線・LCCなどを想定した大まかな仮の値
+const fareDefault = {北海道:18,青森県:12,岩手県:10,宮城県:7,秋田県:12,山形県:8,福島県:6,茨城県:3,栃木県:3,群馬県:4,埼玉県:2,千葉県:3,東京都:2,神奈川県:2,新潟県:8,富山県:9,石川県:10,福井県:11,山梨県:4,長野県:7,岐阜県:9,静岡県:6,愛知県:8,三重県:10,滋賀県:10,京都府:10,大阪府:9,兵庫県:11,奈良県:11,和歌山県:12,鳥取県:17,島根県:19,岡山県:16,広島県:16,山口県:18,徳島県:14,香川県:15,愛媛県:16,高知県:16,福岡県:18,佐賀県:18,長崎県:20,熊本県:20,鹿児島県:20,沖縄県:22};
+let fares = safeLoadJSON("travelFares", {});
+const fareOf = p => fares[p] ?? fareDefault[p] * 1000;
+function renderBudget() {
+  const num = id => Math.max(0, Number($(id).value) || 0);
+  const nights = num("bNights"), stay = nights * num("bHotel"), food = (nights + 1) * num("bFood"), limit = num("bLimit");
+  const picked = new Set([...chosen].map(k => splitKey(k)[0]));
+  const all = $("bAll").checked || !picked.size;
+  const rows = baseData.map(x => x[1]).filter(p => all || picked.has(p))
+    .map(p => ({ p, total: fareOf(p) + stay + food })).sort((a, b) => a.total - b.total);
+  const max = Math.max(1, ...rows.map(r => r.total));
+  const yen = n => n.toLocaleString("ja-JP") + "円";
+  $("bRows").innerHTML = rows.map(({ p, total }) => `<div class="b-row">
+    <strong>${p}</strong>
+    <label>往復 <input type="number" min="0" step="500" value="${fareOf(p)}" data-fare="${p}">円</label>
+    <div class="b-bar"><i style="width:${total / max * 100}%" class="${limit && total > limit ? "over" : ""}"></i></div>
+    <span>${yen(total)}${limit && total > limit ? "（予算超え）" : ""}</span>
+    <a href="${routeUrl(p)}" target="_blank" rel="noopener">経路</a>
+  </div>`).join("");
+  document.querySelectorAll("[data-fare]").forEach(i => i.onchange = () => {
+    if (i.value === "") delete fares[i.dataset.fare]; else fares[i.dataset.fare] = Math.max(0, Number(i.value));
+    try { localStorage.setItem("travelFares", JSON.stringify(fares)); } catch(e){}
+    renderBudget();
+  });
+}
+["bNights","bHotel","bFood","bLimit","bAll"].forEach(id => $(id).addEventListener("change", renderBudget));
+$("navBudgetBtn").onclick = () => { switchView("list"); setTimeout(() => $("budgetSection").scrollIntoView({ behavior: "smooth" }), 300); };
+
+initAddForm();
+render();
+</script>
+<dialog id="routeBox">
+  <div class="route-head"><strong id="routeTitle"></strong><button type="button" class="chip-btn" id="routeClose">閉じる</button></div>
+  <iframe id="routeFrame" title="東京からの経路" loading="lazy"></iframe>
+  <p class="footnote">地図が表示されないときや、乗り換え・料金を詳しく見たいときは <a id="routeOut" target="_blank" rel="noopener">Googleマップで開く</a></p>
+</dialog>
+<style>
+#routeBox{width:min(900px,94vw);border:0;border-radius:16px;padding:16px}
+#routeBox::backdrop{background:rgba(0,0,0,.5)}
+#routeBox iframe{width:100%;height:65vh;border:0;border-radius:10px}
+.route-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+</style>
+<script>
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href*="/maps/dir/"]');
+  if (!a || a.id === "routeOut") return;
+  e.preventDefault();
+  const q = new URL(a.href).searchParams;
+  const stops = (q.get("waypoints") || "").split("|").filter(Boolean).concat(q.get("destination"));
+  document.getElementById("routeTitle").textContent = "東京駅から " + q.get("destination");
+  document.getElementById("routeFrame").src = "https://maps.google.com/maps?hl=ja&output=embed&saddr=" +
+    encodeURIComponent("東京駅") + "&daddr=" + stops.map(encodeURIComponent).join("+to:");
+  document.getElementById("routeOut").href = a.href;
+  document.getElementById("routeBox").showModal();
+});
+document.getElementById("routeClose").onclick = () => document.getElementById("routeBox").close();
+</script>
+</body>
+</html>
