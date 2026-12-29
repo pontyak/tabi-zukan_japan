@@ -3687,8 +3687,12 @@ document.addEventListener("click", e => {
       const r = card.dataset.region, d = await (cache[r] ||= find(places[r] || []));
       if (!d) return;
       const img = card.querySelector("img");
-      img.onerror = () => { img.onerror = null; img.src = d.small; };
-      img.src = d.small.replace(/\/\d+px-/, "/960px-");
+      const fallbackSrc = img.src; // 元のUnsplash画像を退避
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = fallbackSrc; // Wikipedia画像が読み込めない場合は元の写真に戻す
+      };
+      img.src = d.small; // 無理に960pxへ置換せず、APIが返した確実なURLを使う
       img.alt = d.name;
       used[r] = d;
       credit.innerHTML = "写真はWikipediaより：" + Object.values(used).map(u => `<a href="${u.page}" target="_blank" rel="noopener">${u.name}</a>`).join("、");
