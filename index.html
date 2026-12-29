@@ -2,6 +2,8 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://upload.wikimedia.org https://images.unsplash.com; connect-src https://ja.wikipedia.org; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="日本全国の観光スポットを探して、行きたい場所を自分だけの旅図鑑に。47都道府県の名所検索、旅のしおり、予算比較、割り勘、訪問記録まで無料で使える旅行計画ツールです。">
 <meta name="theme-color" content="#173d31">
@@ -13,7 +15,7 @@
 <meta property="og:description" content="47都道府県の観光スポットを探して、行きたい場所を保存。旅のしおり・予算比較・割り勘まで、無料で使える旅行計画ツール。">
 <meta property="og:url" content="https://pontyak.github.io/tabi-zukan_japan/">
 <meta name="twitter:card" content="summary">
-<title>TRAVEL ARCHIVE JAPAN｜日本全国の旅行スポット図鑑・旅のしおり</title>日本全国 旅行スポット図鑑 v9 | TRAVEL ARCHIVE JAPAN</title>
+<title>TRAVEL ARCHIVE JAPAN｜日本全国の旅行スポット図鑑・旅のしおり</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
@@ -1834,10 +1836,19 @@ const prefCoords = {
   "鹿児島県":[31.5602,130.5581],"沖縄県":[26.2124,127.6809]
 };
 
+function clean(v) {
+  if (typeof v === "string") return v.replace(/[<>"'`]/g, "");
+  if (Array.isArray(v)) return v.map(clean);
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v)
+    .filter(([k]) => !["__proto__", "constructor", "prototype"].includes(k)).map(([k, x]) => [clean(k), clean(x)]));
+  return v;
+}
 function safeLoadJSON(key, fallback) {
   try {
     const val = localStorage.getItem(key);
-    return val ? JSON.parse(val) : fallback;
+    const d = val ? clean(JSON.parse(val)) : fallback;
+    if (Array.isArray(fallback)) return Array.isArray(d) ? d : fallback;
+    return fallback && typeof fallback === "object" && (!d || typeof d !== "object") ? fallback : d;
   } catch (e) {
     return fallback;
   }
@@ -2922,7 +2933,8 @@ async function doImport(e) {
   try {
     const file = e.target.files[0];
     if (!file) return;
-    const d = JSON.parse(await file.text());
+    if (file.size > 10000000) throw new Error("too large");
+    const d = clean(JSON.parse(await file.text()));
     let count = 0;
     for (const c of (d.spots || [])) {
       const name = String(c.name).replace(/[<>"]/g, "").trim();
@@ -3633,7 +3645,7 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
 (() => {
  const dialog=document.getElementById('spotDetailDialog'), mount=document.getElementById('spotDetailMount');
  const notesKey='travelSpotNotesV1';
- const loadNotes=()=>{try{return JSON.parse(localStorage.getItem(notesKey)||'{}')}catch(e){return {}}};
+ const loadNotes=()=>{try{return clean(JSON.parse(localStorage.getItem(notesKey)||'{}'))}catch(e){return {}}};
  const saveNotes=o=>{try{localStorage.setItem(notesKey,JSON.stringify(o))}catch(e){showToast('保存できませんでした。ブラウザ容量をご確認ください')}};
  const enc=s=>encodeURIComponent(s);
  const searchUrl=(q)=>'https://www.google.com/search?q='+enc(q);
