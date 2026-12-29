@@ -3,8 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="行きたい場所を都道府県ごとに記録して、経路や予算、しおり、割り勘を管理できる旅行リストサイトです。">
-<title>日本全国 旅行スポット図鑑 v9 | TRAVEL ARCHIVE JAPAN</title>
+<meta name="description" content="日本全国の観光スポットを探して、行きたい場所を自分だけの旅図鑑に。47都道府県の名所検索、旅のしおり、予算比較、割り勘、訪問記録まで無料で使える旅行計画ツールです。">
+<meta name="theme-color" content="#173d31">
+<link rel="canonical" href="https://pontyak.github.io/tabi-zukan_japan/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="TRAVEL ARCHIVE JAPAN">
+<meta property="og:title" content="TRAVEL ARCHIVE JAPAN｜行きたい日本を、旅の図鑑に。">
+<meta property="og:description" content="47都道府県の観光スポットを探して、行きたい場所を保存。旅のしおり・予算比較・割り勘まで、無料で使える旅行計画ツール。">
+<meta property="og:url" content="https://pontyak.github.io/tabi-zukan_japan/">
+<meta name="twitter:card" content="summary">
+<title>TRAVEL ARCHIVE JAPAN｜日本全国の旅行スポット図鑑・旅のしおり</title>日本全国 旅行スポット図鑑 v9 | TRAVEL ARCHIVE JAPAN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
@@ -1199,6 +1208,31 @@ body{
   letter-spacing:.18em;
 }
 
+
+/* First-visit onboarding and share polish */
+.welcome-panel{display:grid;grid-template-columns:1.05fr 1fr;gap:22px 34px;align-items:center;background:linear-gradient(125deg,#fff 0%,#f4f7f2 100%);border:1px solid #d9e3dc;border-radius:24px;padding:30px 34px;margin:0 0 44px;box-shadow:var(--shadow-sm)}
+.welcome-kicker{display:inline-block;color:#a85b37;font:700 10px "Plus Jakarta Sans",sans-serif;letter-spacing:.18em;margin-bottom:8px}
+.welcome-copy h2,.faq-heading h2{font-size:clamp(22px,3vw,30px);line-height:1.4;margin:0;color:var(--accent-deep)}
+.welcome-copy p{color:var(--muted);font-size:13px;margin:9px 0 0}
+.welcome-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.welcome-step{background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px 12px;display:flex;flex-direction:column;gap:4px}
+.welcome-step span{font:700 11px "Plus Jakarta Sans",sans-serif;color:#b46b46}
+.welcome-step strong{font-size:14px;color:var(--accent-deep)}
+.welcome-step small{font-size:11px;color:var(--muted);line-height:1.5}
+.welcome-actions{grid-column:1/-1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn-welcome{border:0;border-radius:999px;padding:13px 22px;background:var(--accent);color:#fff;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(16,46,36,.15);transition:.2s}
+.btn-welcome:hover{background:var(--accent-deep);transform:translateY(-2px)}
+.btn-welcome span{margin-left:12px;font-size:17px}
+.welcome-actions>span{font-size:11px;color:var(--muted)}
+.faq-section{max-width:900px;margin:10px auto 65px;padding:0 20px}
+.faq-heading{margin-bottom:18px}
+.faq-section details{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px 18px;margin:9px 0}
+.faq-section summary{font-size:13px;font-weight:700;cursor:pointer;color:var(--accent-deep)}
+.faq-section details p{font-size:12px;color:var(--muted);line-height:1.8;margin:10px 0 0}
+.footer-share{margin:14px 0 10px;padding:10px 18px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(255,255,255,.1);color:#fff;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+footer small{display:block;color:rgba(255,255,255,.65);font-size:10px;margin-top:8px}
+@media(max-width:760px){.welcome-panel{grid-template-columns:1fr;padding:22px 18px;gap:18px}.welcome-actions{grid-column:auto}.welcome-steps{gap:7px}.welcome-step{padding:11px 9px}.welcome-step strong{font-size:12px}.welcome-step small{font-size:10px}.share-site-btn{display:none!important}}
+@media(max-width:420px){.welcome-steps{grid-template-columns:1fr}.welcome-step{display:grid;grid-template-columns:30px 1fr;align-items:center}.welcome-step span{grid-row:1/3}.welcome-step small{grid-column:2}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -1301,6 +1335,7 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
     <button type="button" class="nav-link" id="navPlanBtn">しおり</button>
     <button type="button" class="nav-link" id="navSplitBtn">割り勘</button>
     <button type="button" class="nav-pill" id="navSearchBtn">全国検索</button>
+    <button type="button" class="nav-pill share-site-btn" id="shareSiteBtn" aria-label="このサイトをシェア">↗ シェア</button>
   </div>
 </nav>
 
@@ -1352,6 +1387,23 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
   </div>
 
   <main class="container">
+    <section class="welcome-panel" aria-labelledby="welcomeTitle">
+      <div class="welcome-copy">
+        <span class="welcome-kicker">FIRST TIME? START HERE</span>
+        <h2 id="welcomeTitle" class="serif">3ステップで、旅の計画ができあがる。</h2>
+        <p>会員登録なし・無料。まずは気になる場所を見つけて、行きたいリストに集めてみよう。</p>
+      </div>
+      <div class="welcome-steps">
+        <div class="welcome-step"><span>01</span><strong>見つける</strong><small>全国の名所をチェック</small></div>
+        <div class="welcome-step"><span>02</span><strong>集める</strong><small>行きたい場所を保存</small></div>
+        <div class="welcome-step"><span>03</span><strong>旅にする</strong><small>予算・しおりを作成</small></div>
+      </div>
+      <div class="welcome-actions">
+        <button type="button" class="btn-welcome" id="quickStartBtn">人気スポットを入れて始める <span>→</span></button>
+        <span>データはこの端末のブラウザに保存されます</span>
+      </div>
+    </section>
+
     <section class="section" id="boardingSection">
       <div class="ticket-hero">
         <div class="ticket-main">
@@ -1695,9 +1747,18 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
 </div>
 <div class="toast" id="toast"></div>
 
+<section class="faq-section" aria-labelledby="faqTitle">
+  <div class="faq-heading"><span class="welcome-kicker">GOOD TO KNOW</span><h2 id="faqTitle" class="serif">はじめる前によくある質問</h2></div>
+  <details><summary>本当に無料で使えますか？</summary><p>はい。会員登録なしで、スポット探しからリスト作成、予算比較、しおり作成まで利用できます。</p></details>
+  <details><summary>登録した行きたい場所はどこに保存されますか？</summary><p>このブラウザ内に保存されます。同じ端末・ブラウザで再訪すると続きから使えます。JSONバックアップを保存すれば、別の端末へ引き継げます。</p></details>
+  <details><summary>旅行先の営業時間や料金も正確ですか？</summary><p>予算・移動時間は概算を含みます。営業時間、料金、交通情報は変更されることがあるため、出発前に施設や交通機関の公式情報をご確認ください。</p></details>
+</section>
 <footer>
   <div class="footer-brand serif">日本全国 旅行スポット図鑑</div>
   <div>TRAVEL ARCHIVE JAPAN</div>
+  <p>行きたい場所を集めて、自分だけの日本地図をつくろう。</p>
+  <button type="button" class="footer-share" id="footerShareBtn">このサイトを友だちにシェア ↗</button>
+  <small>無料で使える旅行計画ツール · 会員登録不要</small>
 </footer>
 
 <script>
@@ -2244,7 +2305,7 @@ function renderSpots() {
     const encoded = encodeURIComponent(keyOf(p, s));
     const rawName = encodeURIComponent(s);
     return `<div class="spot-card ${isChecked ? "checked" : ""}">
-      <div class="spot-media" data-toggle-spot="${encoded}">
+      <div class="spot-media" data-open-detail="${encoded}" role="button" tabindex="0" aria-label="${esc(s)}の詳細を見る">
         <img src="${getSpotPhotoUrl(s, p)}" alt="${esc(s)}" loading="lazy">
         <span class="spot-pref-badge">${esc(p)}</span>
         <span class="spot-genre-badge">${esc(g)}</span>
@@ -2252,7 +2313,7 @@ function renderSpots() {
       </div>
       <div class="spot-body">
         <div class="spot-title-row">
-          <div class="spot-title" data-toggle-spot="${encoded}">${esc(s)}${isPresetSpot(p, s) ? `<span class="preset-badge">製作者作</span>` : ""}</div>
+          <div class="spot-title" data-open-detail="${encoded}" role="button" tabindex="0">${esc(s)}${isPresetSpot(p, s) ? `<span class="preset-badge">製作者作</span>` : ""}</div>
           <p class="spot-desc-fallback">${esc(p)}の${esc(g)}スポット</p>
         </div>
         <div class="spot-bottom">
@@ -3381,6 +3442,31 @@ function initRoulette() {
   };
 }
 
+// 迷わず始められるクイックスタート
+const quickStartBtn = $("quickStartBtn");
+if (quickStartBtn) quickStartBtn.onclick = () => {
+  addPresetByRegions(null, "全国の人気スポット");
+  openAllSearch();
+  showToast("スポットを追加しました。気になる場所を♡で保存してみよう！");
+};
+
+// 共有：対応ブラウザではシェアシート、非対応ならURLをコピー
+async function shareSite() {
+  const shareData = { title: "TRAVEL ARCHIVE JAPAN", text: "行きたい日本を、自分だけの旅図鑑に。無料で使える旅行計画ツール", url: "https://pontyak.github.io/tabi-zukan_japan/" };
+  try {
+    if (navigator.share) await navigator.share(shareData);
+    else if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(shareData.url);
+      showToast("サイトURLをコピーしました！友だちに送ってみよう");
+    } else {
+      window.prompt("このURLをコピーしてシェアしてください", shareData.url);
+    }
+  } catch (err) {
+    if (err && err.name !== "AbortError") showToast("シェアできませんでした。URLをコピーしてお試しください");
+  }
+}
+["shareSiteBtn", "footerShareBtn"].forEach(id => { const el = $(id); if (el) el.addEventListener("click", shareSite); });
+
 initRoulette();
 initPresetControls();
 // 原爆ドームは収録から外したので、追加済みのぶんも一度だけ消す
@@ -3492,5 +3578,113 @@ document.addEventListener("click", e => {
   paint();
 })();
 </script>
+
+<style>
+/* App-like bottom navigation */
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+.bottom-app-nav{position:fixed;z-index:120;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(620px,calc(100% - 22px));display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:7px;background:rgba(255,255,255,.94);border:1px solid rgba(26,71,56,.12);border-radius:22px;box-shadow:0 10px 35px rgba(16,46,36,.18);backdrop-filter:blur(18px)}
+.bottom-app-nav button{border:0;background:transparent;color:#69756f;border-radius:15px;padding:7px 2px 6px;font:600 10px/1.3 inherit;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;min-width:0}
+.bottom-app-nav button .nav-ico{font-size:20px;line-height:1.15}
+.bottom-app-nav button.active{background:#eaf1ee;color:#173d31}
+.bottom-app-nav button .nav-count{font-size:9px;opacity:.8}
+.spot-detail{width:min(860px,96vw);max-height:90dvh;overflow:auto;border:0;border-radius:24px;padding:0;background:#f8f7f3;color:var(--ink);box-shadow:0 25px 80px rgba(0,0,0,.3)}
+.spot-detail::backdrop{background:rgba(9,24,18,.66);backdrop-filter:blur(4px)}
+.detail-hero{height:clamp(210px,38vw,340px);position:relative;background:#20382e}
+.detail-hero img{width:100%;height:100%;object-fit:cover}
+.detail-hero:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.62))}
+.detail-close{position:absolute;z-index:3;right:14px;top:14px;border:0;border-radius:50%;width:40px;height:40px;background:rgba(255,255,255,.94);font-size:20px;cursor:pointer}
+.detail-hero-copy{position:absolute;z-index:2;left:22px;right:22px;bottom:18px;color:white}
+.detail-hero-copy small{font-size:11px;letter-spacing:.12em}
+.detail-hero-copy h2{font:700 clamp(23px,5vw,34px) 'Noto Serif JP',serif;margin:5px 0 0}
+.detail-content{padding:22px;display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+.detail-main,.detail-side{display:grid;align-content:start;gap:14px;min-width:0}
+.detail-panel{background:white;border:1px solid var(--line);border-radius:17px;padding:16px}
+.detail-panel h3{font-size:14px;margin:0 0 10px;color:var(--accent)}
+.detail-panel p{font-size:13px;line-height:1.85;margin:0;color:#4c5751;white-space:pre-wrap}
+.detail-actions{display:flex;gap:8px;flex-wrap:wrap}
+.detail-btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--line);background:white;color:var(--ink);border-radius:999px;padding:9px 13px;font:600 12px inherit;cursor:pointer}
+.detail-btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+.detail-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.detail-fact{background:#f5f6f3;border-radius:12px;padding:10px}
+.detail-fact b{display:block;font-size:10px;color:var(--muted);margin-bottom:3px}
+.detail-fact span{font-size:12px;font-weight:600}
+.detail-nearby{display:grid;gap:8px}
+.detail-nearby button{text-align:left;border:1px solid var(--line);background:#fafaf8;border-radius:11px;padding:10px;font:600 12px inherit;cursor:pointer}
+.detail-nearby small{display:block;color:var(--muted);font-weight:400;margin-top:2px}
+.detail-review textarea{width:100%;min-height:76px;resize:vertical;border:1px solid var(--line);border-radius:11px;padding:10px;font:13px inherit}
+.detail-review select,.detail-review input{border:1px solid var(--line);border-radius:10px;padding:8px;font:13px inherit;max-width:100%}
+.detail-review-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:9px}
+.detail-photo-preview{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.detail-photo-preview img{width:76px;height:60px;object-fit:cover;border-radius:9px}
+.detail-note{font-size:11px!important;color:#7b837e!important;margin-top:8px!important}
+@media(max-width:680px){.nav-links{display:none}.hero{min-height:72vh}.detail-content{grid-template-columns:1fr;padding:14px}.detail-side{grid-row:1}.detail-hero{height:235px}.detail-panel{padding:14px}.container{padding-bottom:80px}}
+</style>
+<nav class="bottom-app-nav" id="bottomAppNav" aria-label="メインメニュー">
+ <button type="button" data-tab="home" class="active"><span class="nav-ico">⌂</span>ホーム</button>
+ <button type="button" data-tab="explore"><span class="nav-ico">⌕</span>探す</button>
+ <button type="button" data-tab="list"><span class="nav-ico">♡</span><span>行きたい</span><span class="nav-count" id="bottomChosenCount">0件</span></button>
+ <button type="button" data-tab="plan"><span class="nav-ico">▤</span>しおり</button>
+ <button type="button" data-tab="more"><span class="nav-ico">☷</span>機能</button>
+</nav>
+<dialog class="spot-detail" id="spotDetailDialog" aria-labelledby="detailSpotName">
+ <div id="spotDetailMount"></div>
+</dialog>
+<script>
+(() => {
+ const dialog=document.getElementById('spotDetailDialog'), mount=document.getElementById('spotDetailMount');
+ const notesKey='travelSpotNotesV1';
+ const loadNotes=()=>{try{return JSON.parse(localStorage.getItem(notesKey)||'{}')}catch(e){return {}}};
+ const saveNotes=o=>{try{localStorage.setItem(notesKey,JSON.stringify(o))}catch(e){showToast('保存できませんでした。ブラウザ容量をご確認ください')}};
+ const enc=s=>encodeURIComponent(s);
+ const searchUrl=(q)=>'https://www.google.com/search?q='+enc(q);
+ const mapUrl=(p,n)=>'https://www.google.com/maps/search/?api=1&query='+enc(p+' '+n);
+ let activeSpot=null;
+ function openDetail(p,n){
+  activeSpot={p,n};
+  mount.innerHTML='<div class="detail-hero"><img id="detailPhoto" alt=""><button class="detail-close" id="detailClose" type="button" aria-label="閉じる">×</button><div class="detail-hero-copy"><small id="detailPref"></small><h2 id="detailSpotName"></h2></div></div><div class="detail-content"><div class="detail-main"><section class="detail-panel"><h3>このスポットについて</h3><p id="detailDescription">紹介文を読み込み中…</p><p class="detail-note" id="detailSource"></p></section><section class="detail-panel"><h3>旅のヒント</h3><div class="detail-facts" id="detailFacts"></div></section><section class="detail-panel"><h3>公式・最新情報を調べる</h3><div class="detail-actions" id="detailInfoLinks"></div><p class="detail-note">営業時間・料金・休業日などは変更されるため、検索先の公式情報で最新情報をご確認ください。</p></section><section class="detail-panel detail-review"><h3>自分の記録</h3><div class="detail-review-row"><label>評価 <select id="detailRating"><option value="">未評価</option><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></label><label>写真 <input type="file" id="detailPhotoFile" accept="image/*"></label></div><textarea id="detailMemo" placeholder="行ってみたい理由、感想、持ち物メモなど"></textarea><div class="detail-photo-preview" id="detailPhotoPreview"></div><div class="detail-actions" style="margin-top:10px"><button class="detail-btn primary" id="saveDetailMemo" type="button">記録を保存</button><button class="detail-btn" id="detailVisit" type="button">行った！を記録</button></div><p class="detail-note">評価・メモ・写真はこの端末のブラウザ内だけに保存されます。他の利用者には公開されません。</p></section></div><aside class="detail-side"><section class="detail-panel"><h3>スポット情報</h3><div class="detail-facts" id="detailMeta"></div><div class="detail-actions" style="margin-top:12px"><button class="detail-btn primary" id="detailWant" type="button">♡ 行きたいに追加</button><a class="detail-btn" id="detailMap" target="_blank" rel="noopener">地図で見る ↗</a><a class="detail-btn" id="detailRoute" target="_blank" rel="noopener">経路を調べる ↗</a></div></section><section class="detail-panel"><h3>近くのスポット</h3><div class="detail-nearby" id="detailNearby"></div></section></aside></div>';
+  const $d=id=>mount.querySelector('#'+id);
+  $d('detailPref').textContent=p+' · '+genreOf(n);$d('detailSpotName').textContent=n;$d('detailPhoto').src=getSpotPhotoUrl(n,p);$d('detailPhoto').alt=n;
+  $d('detailMeta').innerHTML=`<div class="detail-fact"><b>都道府県</b><span>${esc(p)}</span></div><div class="detail-fact"><b>ジャンル</b><span>${esc(genreOf(n))}</span></div><div class="detail-fact"><b>行きたい</b><span>${has(p,n)?'登録済み':'未登録'}</span></div><div class="detail-fact"><b>訪問記録</b><span>${visited.has(keyOf(p,n))?'訪問済み':'未訪問'}</span></div>`;
+  const g=genreOf(n);let season='春・秋が比較的おすすめ（一般的な目安）',duration='1〜2時間（目安）';
+  if(/温泉/.test(g)){season='季節を問わず楽しめることが多い';duration='半日〜1日（目安）'}
+  if(/城|神社仏閣|歴史/.test(g)){duration='1〜2時間（目安）'}
+  if(/海|絶景/.test(g)){season='天候・季節によって景色が変わります';duration='1〜3時間（目安）'}
+  $d('detailFacts').innerHTML=`<div class="detail-fact"><b>おすすめ時期の目安</b><span>${season}</span></div><div class="detail-fact"><b>所要時間の目安</b><span>${duration}</span></div><div class="detail-fact"><b>料金・営業時間</b><span>施設ごとに要確認</span></div><div class="detail-fact"><b>アクセス・駐車場</b><span>最新情報を確認</span></div>`;
+  $d('detailInfoLinks').innerHTML=[['営業時間・休業日',n+' '+p+' 営業時間 休業日 公式'],['入場料金・予約',n+' '+p+' 料金 入場料 公式'],['アクセス・駐車場',n+' '+p+' アクセス 駐車場 公式'],['季節・見頃',n+' '+p+' 見頃 おすすめの季節']].map(([t,q])=>`<a class="detail-btn" target="_blank" rel="noopener" href="${searchUrl(q)}">${t} ↗</a>`).join('');
+  $d('detailMap').href=mapUrl(p,n);$d('detailRoute').href=routeUrl(p+' '+n);
+  const nearby=getCombinedData().filter(x=>x[1]===p).flatMap(x=>x[2]).filter(x=>x!==n).slice(0,5);
+  $d('detailNearby').innerHTML=nearby.length?nearby.map(x=>`<button type="button" data-nearby="${enc(x)}">${esc(x)}<small>${esc(p)} · 地図で探す</small></button>`).join(''):'<p>同じ県の登録スポットはまだありません。</p>';
+  const notes=loadNotes(),k=keyOf(p,n),saved=notes[k]||{};$d('detailRating').value=saved.rating||'';$d('detailMemo').value=saved.memo||'';
+  let photoData=saved.photo||'';const preview=()=>{$d('detailPhotoPreview').innerHTML=photoData?`<img src="${photoData}" alt="自分の記録写真"><span class="detail-note">保存済みの写真</span>`:''};preview();
+  $d('detailPhotoFile').onchange=()=>{const f=$d('detailPhotoFile').files[0];if(!f)return;if(f.size>1_500_000){showToast('写真は1.5MB以下にしてください');return}const r=new FileReader();r.onload=()=>{photoData=r.result;preview()};r.readAsDataURL(f)};
+  $d('saveDetailMemo').onclick=()=>{const all=loadNotes();all[k]={rating:$d('detailRating').value,memo:$d('detailMemo').value,photo:photoData,updatedAt:new Date().toISOString()};saveNotes(all);showToast('自分の記録を保存しました')};
+  $d('detailWant').onclick=()=>{if(chosen.has(k))chosen.delete(k);else chosen.add(k);saveChosen();$d('detailWant').textContent=chosen.has(k)?'♥ 行きたい登録済み':'♡ 行きたいに追加';$d('detailMeta').querySelectorAll('.detail-fact')[2].querySelector('span').textContent=chosen.has(k)?'登録済み':'未登録'};
+  $d('detailVisit').onclick=()=>{if(!visited.has(k))visited.add(k);saveVisited();renderRecord();$d('detailMeta').querySelectorAll('.detail-fact')[3].querySelector('span').textContent='訪問済み';showToast('訪問記録をつけました')};
+  $d('detailNearby').onclick=e=>{const b=e.target.closest('[data-nearby]');if(!b)return;const nn=decodeURIComponent(b.dataset.nearby);openDetail(p,nn)};
+  $d('detailClose').onclick=()=>dialog.close();dialog.showModal();
+  fetchWikiSummary(n,p).then(d=>{if(!dialog.open||activeSpot?.n!==n||activeSpot?.p!==p)return;if(d){$d('detailDescription').textContent=d.extract||'紹介文は見つかりませんでした。';$d('detailSource').innerHTML=d.content_urls?.desktop?.page?`出典：<a href="${d.content_urls.desktop.page}" target="_blank" rel="noopener">Wikipedia「${esc(d.title)}」</a>`:'説明文の出典情報はありません。';if(d.thumbnail?.source)$d('detailPhoto').src=d.thumbnail.source}else{$d('detailDescription').textContent='紹介文はまだありません。下のリンクから施設の公式情報をご確認ください。';$d('detailSource').textContent=''} });
+ }
+ document.getElementById('spots').addEventListener('click',e=>{const el=e.target.closest('[data-open-detail]');if(!el)return;const [p,n]=decodeURIComponent(el.dataset.openDetail).split('|');openDetail(p,n)});
+ document.getElementById('spots').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-open-detail]')){e.preventDefault();e.target.click()}});
+ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+ // Bottom app navigation
+ const nav=document.getElementById('bottomAppNav');
+ function active(tab){nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab))}
+ nav.addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(!b)return;const tab=b.dataset.tab;
+  if(tab==='home'){switchView('home');active(tab)}
+  else if(tab==='explore'){switchView('explore');active(tab);setTimeout(()=>document.getElementById('search')?.focus(),350)}
+  else if(tab==='list'){switchView('list');active(tab);document.getElementById('listSection')?.scrollIntoView({behavior:'smooth'})}
+  else if(tab==='plan'){switchView('list');active(tab);setTimeout(()=>document.getElementById('planSection')?.scrollIntoView({behavior:'smooth'}),100)}
+  else if(tab==='more'){switchView('list');active(tab);setTimeout(()=>document.getElementById('budgetSection')?.scrollIntoView({behavior:'smooth'}),100)}
+ });
+ const count=document.getElementById('bottomChosenCount');const oldRender=window.render;
+ // Keep the badge synchronized after every normal render.
+ const sync=()=>{count.textContent=chosen.size+'件'};sync();
+ const obs=new MutationObserver(sync);obs.observe(document.getElementById('fabText'),{childList:true,subtree:true,characterData:true});
+ document.addEventListener('click',e=>{if(e.target.closest('#navExploreBtn'))active('explore');if(e.target.closest('#brandHomeBtn'))active('home');if(e.target.closest('#navListBtn'))active('list')});
+ window.addEventListener('pageshow',sync);setInterval(sync,1200);
+})();
+</script>
+
 </body>
 </html>
