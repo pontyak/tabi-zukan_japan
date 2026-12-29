@@ -1235,6 +1235,19 @@ body{
 footer small{display:block;color:rgba(255,255,255,.65);font-size:10px;margin-top:8px}
 @media(max-width:760px){.welcome-panel{grid-template-columns:1fr;padding:22px 18px;gap:18px}.welcome-actions{grid-column:auto}.welcome-steps{gap:7px}.welcome-step{padding:11px 9px}.welcome-step strong{font-size:12px}.welcome-step small{font-size:10px}.share-site-btn{display:none!important}}
 @media(max-width:420px){.welcome-steps{grid-template-columns:1fr}.welcome-step{display:grid;grid-template-columns:30px 1fr;align-items:center}.welcome-step span{grid-row:1/3}.welcome-step small{grid-column:2}}
+
+.klook-offers{border-color:#d8e6df;background:linear-gradient(145deg,#fff 0%,#f4faf7 100%)}
+.klook-offers h3{display:flex;align-items:center;gap:9px}
+.klook-pr{display:inline-flex;align-items:center;border-radius:999px;padding:3px 8px;background:#fff0e6;color:#b65b21;font-size:10px;letter-spacing:.04em}
+.klook-offer-list{display:grid;gap:9px}
+.klook-offer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid #dce8e1;border-radius:12px;background:#fff;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}
+.klook-offer:hover{border-color:#18a98b;transform:translateY(-1px)}
+.klook-offer-copy{display:grid;gap:4px;min-width:0}
+.klook-offer-copy strong{font-size:13px;line-height:1.5}
+.klook-offer-copy small{font-size:10px;color:#718078}
+.klook-offer-cta{flex:none;border-radius:999px;background:#08a88a;color:#fff;padding:8px 11px;font-size:11px;font-weight:700}
+@media(max-width:520px){.klook-offer{align-items:flex-start;flex-direction:column}.klook-offer-cta{align-self:flex-start}}
+
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -1793,13 +1806,13 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
       <span class="travel-help-copy"><strong>楽天トラベルで宿を探す</strong><span>ホテル・旅館・温泉宿をチェック</span></span>
       <span class="travel-help-tag pr">PR</span>
     </a>
-    <a class="travel-help-card flight" href="https://www.skyscanner.jp/" target="_blank" rel="noopener">
+    <a class="travel-help-card flight" href="https://hb.afl.rakuten.co.jp/hgc/5ba31b65.9cf9b7bd.5ba31b66.f3ba94e8/?pc=https%3A%2F%2Ftravel.rakuten.co.jp%2F&amp;link_type=hybrid_url&amp;ut=eyJwYWdlIjoidXJsIiwidHlwZSI6Imh5YnJpZF91cmwiLCJjb2wiOjF9" target="_blank" rel="sponsored noopener">
       <span class="travel-help-icon" aria-hidden="true">✈️</span>
-      <span class="travel-help-copy"><strong>Skyscannerで航空券を比較</strong><span>複数の航空会社・予約サイトの料金を検索</span></span>
-      <span class="travel-help-tag">外部サービス</span>
+      <span class="travel-help-copy"><strong>楽天トラベルで航空券・宿を探す</strong><span>航空券＋宿の国内旅行プランもチェック</span></span>
+      <span class="travel-help-tag pr">PR</span>
     </a>
   </div>
-  <p class="travel-help-note">※楽天トラベルはアフィリエイト広告です。Skyscannerは現在、通常の外部リンクです。このリンクからの予約による当サイトの紹介報酬は発生しません。</p>
+  <p class="travel-help-note">※掲載している楽天トラベルへのリンクはアフィリエイト広告です。リンク経由で予約が成立すると、当サイトに紹介料が支払われる場合があります。</p>
 </section>
 
 <section class="faq-section" aria-labelledby="faqTitle">
@@ -3706,10 +3719,19 @@ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
  const enc=s=>encodeURIComponent(s);
  const searchUrl=(q)=>'https://www.google.com/search?q='+enc(q);
  const mapUrl=(p,n)=>'https://www.google.com/maps/search/?api=1&query='+enc(p+' '+n);
+  const klookSpotOffers=[{"needles": ["美ら海水族館"], "product": {"name": "沖縄美ら海水族館 チケット", "city": "沖縄市", "price": 12.99, "currency": "USD", "rate": 0.05, "url": "https://affiliate.klook.com/redirect?aid=151013&_currency=USD&k_site=https%3A%2F%2Fwww.klook.com%2Fja%2Factivity%2F1421-churaumi-aquarium-okinawa&aff_label1="}}, {"needles": ["空庭温泉"], "product": {"name": "空庭温泉 入館チケット（大阪）", "city": "大阪", "price": 13.99, "currency": "USD", "rate": 0.05, "url": "https://affiliate.klook.com/redirect?aid=151013&_currency=USD&k_site=https%3A%2F%2Fwww.klook.com%2Fja%2Factivity%2F21381-solaniwa-onsen-admission-ticket-osaka&aff_label1="}}, {"needles": ["厳島神社", "宮島・弥山", "宮島"], "product": {"name": "広島＆宮島 フェリー付き（オプションで新幹線利用可）", "city": "広島市", "price": 104.8, "currency": "USD", "rate": 0.05, "url": "https://affiliate.klook.com/redirect?aid=151013&_currency=USD&k_site=https%3A%2F%2Fwww.klook.com%2Fja%2Factivity%2F140942-day-trip-to-hiroshima-and-miyajima-with-ferry-ride&aff_label1="}}, {"needles": ["梅田スカイビル"], "product": {"name": "大阪の梅田スカイビル＆空中庭園展望台入場チケット", "city": "大阪", "price": 7.39, "currency": "USD", "rate": 0.05, "url": "https://affiliate.klook.com/redirect?aid=151013&_currency=USD&k_site=https%3A%2F%2Fwww.klook.com%2Fja%2Factivity%2F35861-umeda-sky-building-kuchu-teien-observatory-ticket&aff_label1="}}, {"needles": ["浅草", "雷門"], "product": {"name": "浅草相撲部屋 相撲ショーチケット・鶏ちゃんこ鍋付（東京）", "city": "東京都", "price": 98.3, "currency": "USD", "rate": 0.05, "url": "https://affiliate.klook.com/redirect?aid=151013&_currency=USD&k_site=https%3A%2F%2Fwww.klook.com%2Fja%2Factivity%2F109994-asakusa-sumo-club-sumo-show-admission-chankonabe-tokyo&aff_label1="}}, {"needles": ["レゴランド・ジャパン"], "product": {"name": "レゴランド®・ジャパン チケット", "city": "名古屋", "price": 30.15, "currency": "USD", "rate": 0.05, "url": "https://affiliate.klook.com/redirect?aid=151013&_currency=USD&k_site=https%3A%2F%2Fwww.klook.com%2Fja%2Factivity%2F44688-legoland-japan-nagoya&aff_label1="}}, {"needles": ["サンリオピューロランド"], "product": {"name": "サンリオピューロランド", "city": "東京都", "price": 22.25, "currency": "USD", "rate": 0.05, "url": "https://affiliate.klook.com/redirect?aid=151013&_currency=USD&k_site=https%3A%2F%2Fwww.klook.com%2Fja%2Factivity%2F2276-sanrio-puroland-tokyo&aff_label1="}}, {"needles": ["あべのハルカス", "ハルカス300"], "product": {"name": "ハルカス300（展望台）チケット", "city": "大阪", "price": 10.45, "currency": "USD", "rate": 0.05, "url": "https://affiliate.klook.com/redirect?aid=151013&_currency=USD&k_site=https%3A%2F%2Fwww.klook.com%2Fja%2Factivity%2F2424-harukas-300-observatory-ticket-osaka&aff_label1="}}, {"needles": ["祇園", "八坂神社", "祇園四条"], "product": {"name": "着物・浴衣レンタル・写真撮影（京都 ・祇園四条・八坂神社）着物レンタル美咲", "city": "京都", "price": 16.95, "currency": "USD", "rate": 0.05, "url": "https://affiliate.klook.com/redirect?aid=151013&_currency=USD&k_site=https%3A%2F%2Fwww.klook.com%2Fja%2Factivity%2F127739-kimono-rental-gion-kyoto-gion-shijo-yasaka-shrine-misaki-store&aff_label1="}}, {"needles": ["名古屋港水族館"], "product": {"name": "名古屋港水族館 チケット", "city": "名古屋", "price": 12.49, "currency": "USD", "rate": 0.05, "url": "https://affiliate.klook.com/redirect?aid=151013&_currency=USD&k_site=https%3A%2F%2Fwww.klook.com%2Fja%2Factivity%2F1759-port-of-nagoya-public-aquarium-nagoya&aff_label1="}}];
+  function renderKlookOffers(pref, spotName) {
+    const matched=klookSpotOffers.filter(item=>item.needles.some(term=>spotName.includes(term)));
+    if(!matched.length) return '';
+    return `<section class="detail-panel klook-offers"><h3>チケット・体験を予約 <span class="klook-pr">PR</span></h3><div class="klook-offer-list">${matched.map(item=>`<a class="klook-offer" href="${item.product.url}" target="_blank" rel="sponsored nofollow noopener"><span class="klook-offer-copy"><strong>${item.product.name}</strong><small>Klook · ${item.product.rate*100}%報酬対象商品</small></span><span class="klook-offer-cta">チケットを見る ↗</span></a>`).join('')}</div><p class="detail-note">※Klookアフィリエイト広告です。リンク経由の予約により運営者に報酬が発生する場合があります。</p></section>`;
+  }
  let activeSpot=null;
  function openDetail(p,n){
   activeSpot={p,n};
   mount.innerHTML='<div class="detail-hero"><img id="detailPhoto" alt=""><button class="detail-close" id="detailClose" type="button" aria-label="閉じる">×</button><div class="detail-hero-copy"><small id="detailPref"></small><h2 id="detailSpotName"></h2></div></div><div class="detail-content"><div class="detail-main"><section class="detail-panel"><h3>このスポットについて</h3><p id="detailDescription">紹介文を読み込み中…</p><p class="detail-note" id="detailSource"></p></section><section class="detail-panel"><h3>旅のヒント</h3><div class="detail-facts" id="detailFacts"></div></section><section class="detail-panel"><h3>公式・最新情報を調べる</h3><div class="detail-actions" id="detailInfoLinks"></div><p class="detail-note">営業時間・料金・休業日などは変更されるため、検索先の公式情報で最新情報をご確認ください。</p></section><section class="detail-panel detail-review"><h3>自分の記録</h3><div class="detail-review-row"><label>評価 <select id="detailRating"><option value="">未評価</option><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select></label><label>写真 <input type="file" id="detailPhotoFile" accept="image/*"></label></div><textarea id="detailMemo" placeholder="行ってみたい理由、感想、持ち物メモなど"></textarea><div class="detail-photo-preview" id="detailPhotoPreview"></div><div class="detail-actions" style="margin-top:10px"><button class="detail-btn primary" id="saveDetailMemo" type="button">記録を保存</button><button class="detail-btn" id="detailVisit" type="button">行った！を記録</button></div><p class="detail-note">評価・メモ・写真はこの端末のブラウザ内だけに保存されます。他の利用者には公開されません。</p></section></div><aside class="detail-side"><section class="detail-panel"><h3>スポット情報</h3><div class="detail-facts" id="detailMeta"></div><div class="detail-actions" style="margin-top:12px"><button class="detail-btn primary" id="detailWant" type="button">♡ 行きたいに追加</button><a class="detail-btn" id="detailMap" target="_blank" rel="noopener">地図で見る ↗</a><a class="detail-btn" id="detailRoute" target="_blank" rel="noopener">経路を調べる ↗</a></div></section><section class="detail-panel"><h3>近くのスポット</h3><div class="detail-nearby" id="detailNearby"></div></section></aside></div>';
+  const infoPanel=mount.querySelector('#detailInfoLinks')?.closest('.detail-panel');
+  const klookHtml=renderKlookOffers(p,n);
+  if(infoPanel && klookHtml) infoPanel.insertAdjacentHTML('afterend',klookHtml);
   const $d=id=>mount.querySelector('#'+id);
   $d('detailPref').textContent=p+' · '+genreOf(n);$d('detailSpotName').textContent=n;$d('detailPhoto').src=getSpotPhotoUrl(n,p);$d('detailPhoto').alt=n;
   $d('detailMeta').innerHTML=`<div class="detail-fact"><b>都道府県</b><span>${esc(p)}</span></div><div class="detail-fact"><b>ジャンル</b><span>${esc(genreOf(n))}</span></div><div class="detail-fact"><b>行きたい</b><span>${has(p,n)?'登録済み':'未登録'}</span></div><div class="detail-fact"><b>訪問記録</b><span>${visited.has(keyOf(p,n))?'訪問済み':'未訪問'}</span></div>`;
