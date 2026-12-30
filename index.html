@@ -1282,6 +1282,7 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
 .add-panel,.list-panel,.explorer-box{border:0;border-radius:28px;box-shadow:0 20px 50px -24px rgba(39,52,139,.38)}
 .btn-add,.btn-action.primary,.fab button{background:linear-gradient(135deg,#ff6a3d,#ff3d71);border:0;color:#fff;border-radius:999px}
 .roulette-stage{background:linear-gradient(135deg,#fff0ec,#eef0fc);border:2px dashed #ff9a86}
+.roulette-stage .roulette-spot{color:#173d31;text-shadow:none;background:rgba(255,255,255,.82);border:1px solid rgba(23,61,49,.14);border-radius:16px;padding:5px 18px}
 .region-card{border-radius:24px}.region-card:nth-child(1){--c:#1e7fd0}.region-card:nth-child(2){--c:#0f9d7a}.region-card:nth-child(3){--c:#5b4bd6}.region-card:nth-child(4){--c:#e2603b}.region-card:nth-child(5){--c:#c3326b}.region-card:nth-child(6){--c:#d18a08}.region-card:nth-child(7){--c:#2f9e44}.region-card:nth-child(8){--c:#d93a3a}
 .region-card::after{background:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,0) 45%,color-mix(in srgb,var(--c) 90%,transparent))}
 .region-name,.region-foot{text-shadow:0 2px 10px rgba(0,0,0,.75)}
@@ -1472,6 +1473,16 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
       </div>
     </section>
 
+    <section class="section" id="guideSection">
+      <div class="section-head"><div>
+        <span class="sec-en sans-en">START WITH A SAMPLE TRIP</span>
+        <h2 class="sec-title serif">地域別のモデルコースから始める</h2>
+        <p class="sec-sub">日帰り・1泊2日の見本を選ぶと、スポット入りのしおりができます。行き先や順番はあとから自由に変更できます。</p>
+      </div></div>
+      <div class="region-guide-grid" id="regionGuideGrid"></div>
+      <p class="footnote">モデルコースは計画のたたき台です。移動時間・営業日・予約情報は、出発前に公式情報をご確認ください。</p>
+    </section>
+
     <section class="section" id="boardingSection">
       <div class="ticket-hero">
         <div class="ticket-main">
@@ -1488,7 +1499,7 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
           <div class="backup-guide">
             <strong>✓ このブラウザには自動保存されます</strong>
             <p>端末を変えるときや、念のため控えを残すときはバックアップをダウンロードしてください。新しい端末でこのサイトを開き、保存したJSONを読み込めば引き継げます。</p>
-            <small>しおり・旅メモ・行った場所・行きたい場所・追加スポット・出発地・登録した運賃をまとめて保存します。</small>
+            <small>しおり・旅メモ・実際の費用・行った場所・行きたい場所・追加スポット・出発地・登録した運賃をまとめて保存します。</small>
           </div>
         </div>
         <div class="ticket-stub">
@@ -1603,6 +1614,13 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
 </div>
 
 <!-- EXPLORE / SEARCH VIEW -->
+<div class="view" id="viewGuide">
+  <main class="container subpage">
+    <div class="back-bar"><button type="button" class="back-btn" id="backFromGuide">← モデルコース一覧</button></div>
+    <article class="region-guide-detail" id="regionGuideDetail"></article>
+  </main>
+</div>
+
 <div class="view" id="viewExplore">
   <main class="container subpage">
     <div class="back-bar">
@@ -1700,7 +1718,7 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
     <section class="section" id="budgetSection">
       <div class="section-head"><div>
         <h2 class="sec-title serif">予算比較</h2>
-        <p class="sec-sub">行き先ごとの1人分の総額目安（往復交通＋宿＋食費＋現地費）と移動時間を比べて、一番お得な旅先を決められます。</p>
+        <p class="sec-sub">行き先ごとの1人分の総額目安（往復交通＋宿＋食費＋現地費）を比べられます。旅行後は実際の費用も記録して、予定額との差を見られます。</p>
       </div></div>
       <div class="list-panel">
         <div class="bc-styles">
@@ -1901,6 +1919,7 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
   <div class="faq-heading"><span class="welcome-kicker">GOOD TO KNOW</span><h2 id="faqTitle" class="serif">はじめる前によくある質問</h2></div>
   <details><summary>本当に無料で使えますか？</summary><p>はい。会員登録なしで、スポット探しからリスト作成、予算比較、しおり作成まで利用できます。</p></details>
   <details><summary>登録した行きたい場所はどこに保存されますか？</summary><p>このブラウザ内に保存されます。同じ端末・ブラウザで再訪すると続きから使えます。JSONバックアップを保存すれば、別の端末へ引き継げます。</p></details>
+  <details><summary>旅の実際の費用も記録できますか？</summary><p>しおりの「このしおりの予算を比べる」から、旅行後に1人分の実際の費用を入力できます。概算との差も表示されます。</p></details>
   <details><summary>旅行の予定と過去の記録を両方残せますか？</summary><p>はい。しおりを複数作成でき、出発日を過ぎた旅は「これまでの旅」にまとまります。行った場所に印を付け、旅のメモも残せます。</p></details>
   <details><summary>旅行先の営業時間や料金も正確ですか？</summary><p>予算・移動時間は概算を含みます。営業時間、料金、交通情報は変更されることがあるため、出発前に施設や交通機関の公式情報をご確認ください。</p></details>
 </section>
@@ -2053,6 +2072,17 @@ const prefCoords = {
   "熊本県":[32.7898,130.7417],"大分県":[33.2382,131.6126],"宮崎県":[31.9111,131.4239],
   "鹿児島県":[31.5602,130.5581],"沖縄県":[26.2124,127.6809]
 };
+
+const regionalGuides = [
+  { id:"hokkaido", region:"北海道", title:"札幌・小樽 1泊2日", days:2, summary:"札幌の街歩きと、小樽の港町を楽しむ見本コース。", itinerary:[{day:1,stops:[["北海道","札幌市時計台","10:00"],["北海道","大通公園","13:00"]]},{day:2,stops:[["北海道","小樽運河","10:00"],["北海道","堺町通り","13:00"]]}] },
+  { id:"tohoku", region:"東北", title:"仙台・松島 1泊2日", days:2, summary:"仙台の歴史スポットから松島の景色へ向かう見本コース。", itinerary:[{day:1,stops:[["宮城県","仙台城跡","10:00"],["宮城県","瑞鳳殿","13:00"]]},{day:2,stops:[["宮城県","松島海岸","10:00"],["宮城県","瑞巌寺","13:00"]]}] },
+  { id:"kanto", region:"関東", title:"鎌倉 日帰り", days:1, summary:"寺社と街歩きを組み合わせた鎌倉の見本コース。", itinerary:[{day:1,stops:[["神奈川県","高徳院（鎌倉大仏）","10:00"],["神奈川県","鶴岡八幡宮","13:00"],["神奈川県","小町通り","15:00"]]}] },
+  { id:"chubu", region:"中部", title:"金沢 日帰り", days:1, summary:"庭園、城跡、茶屋街をめぐる金沢の見本コース。", itinerary:[{day:1,stops:[["石川県","兼六園","10:00"],["石川県","金沢城公園","13:00"],["石川県","ひがし茶屋街","15:00"]]}] },
+  { id:"kansai", region:"近畿", title:"京都 1泊2日", days:2, summary:"東山の寺社と、京都市内の街歩きを楽しむ見本コース。", itinerary:[{day:1,stops:[["京都府","清水寺","10:00"],["京都府","錦市場","13:00"]]},{day:2,stops:[["京都府","伏見稲荷大社","09:00"],["京都府","嵐山","13:00"]]}] },
+  { id:"chugoku", region:"中国", title:"広島・宮島 1泊2日", days:2, summary:"広島市内の平和学習と、宮島の景色を組み合わせた見本コース。", itinerary:[{day:1,stops:[["広島県","平和記念公園","10:00"],["広島県","原爆ドーム","13:00"]]},{day:2,stops:[["広島県","厳島神社","10:00"]]}] },
+  { id:"shikoku", region:"四国", title:"高松・琴平 日帰り", days:1, summary:"高松の庭園と琴平の参道をめぐる見本コース。", itinerary:[{day:1,stops:[["香川県","栗林公園","09:30"],["香川県","金刀比羅宮","13:00"]]}] },
+  { id:"kyushu", region:"九州・沖縄", title:"福岡・太宰府 日帰り", days:1, summary:"福岡市内と太宰府を組み合わせた見本コース。", itinerary:[{day:1,stops:[["福岡県","大濠公園","09:30"],["福岡県","太宰府天満宮","13:00"],["福岡県","櫛田神社","16:00"]]}] }
+];
 
 function clean(v) {
   if (typeof v === "string") return v.replace(/[<>"'`]/g, "");
@@ -2251,11 +2281,12 @@ chosen = new Set([...chosen].flatMap(k => k.includes("|") ? [k] :
 function switchView(viewName) {
   currentView = viewName;
   $("viewHome").classList.toggle("active", viewName === "home");
+  $("viewGuide").classList.toggle("active", viewName === "guide");
   $("viewExplore").classList.toggle("active", viewName === "explore");
   $("viewList").classList.toggle("active", viewName === "list");
   $("viewMoney").classList.toggle("active", viewName === "money");
   $("navbar").classList.toggle("solid", viewName !== "home");
-  $("fabBar").classList.toggle("hidden", chosen.size === 0 || viewName === "list" || viewName === "money");
+  $("fabBar").classList.toggle("hidden", chosen.size === 0 || viewName === "list" || viewName === "money" || viewName === "guide");
   window.scrollTo({ top: 0, behavior: "smooth" });
   render();
 }
@@ -4062,6 +4093,23 @@ let painted = new Set(safeLoadJSON("travelMap", []));
 })();
 </script>
 <style>
+.region-guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.region-guide-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:190px;padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow-sm)}
+.region-guide-card .guide-region{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+.region-guide-card h3{font-family:"Noto Serif JP",serif;font-size:17px;line-height:1.4;margin:0;color:var(--ink)}
+.region-guide-card p{font-size:12px;line-height:1.65;color:var(--muted);margin:0;flex:1}
+.guide-card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.guide-card-actions button,.guide-card-actions a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:inherit;font-size:12px;font-weight:700;min-height:40px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--accent);cursor:pointer}
+.guide-card-actions button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.region-guide-detail{max-width:850px;margin:26px auto;padding:clamp(22px,5vw,48px);border-radius:24px;background:#fff;box-shadow:var(--shadow-md)}
+.region-guide-detail .guide-kicker{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
+.region-guide-detail h1{font-family:"Noto Serif JP",serif;font-size:clamp(28px,5vw,42px);line-height:1.3;margin:8px 0 10px}
+.region-guide-detail .guide-summary{font-size:15px;color:var(--muted);line-height:1.8}
+.guide-day{margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fbfaf7}
+.guide-day h2{font-family:"Noto Serif JP",serif;font-size:19px;margin:0 0 10px}
+.guide-day ol{margin:0;padding-left:23px}.guide-day li{padding:5px 0;font-size:14px}
+.guide-detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.guide-detail-actions button{min-height:46px}
 .trip-group{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px}
 .trip-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .trip-chips button{font:inherit;font-size:13px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
@@ -4073,6 +4121,7 @@ let painted = new Set(safeLoadJSON("travelMap", []));
 .trip-remove{border:0;background:none;color:#b23b32;font:inherit;font-size:12px;cursor:pointer;justify-self:start}
 .trip-visited{border:0;background:var(--accent-soft);color:var(--accent);font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:5px 9px;border-radius:999px;justify-self:start}.trip-visited.on{background:#dceee5}
 .trip-sum{border:2px solid var(--accent);border-radius:16px;padding:14px;margin-top:14px;display:grid;gap:6px;font-size:13px}.trip-sum b{font-size:19px}
+.trip-actual-label{display:grid;gap:5px;margin-top:8px;font-size:12px;font-weight:700}.trip-actual-label input{max-width:260px;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:inherit;font-weight:500}.trip-cost-diff{margin:0;font-size:12px;font-weight:700;color:var(--accent)}
 @media(max-width:600px){.trip-journey{gap:6px;font-size:11px}.trip-journey b{font-size:10px}}
 </style>
 <script>
@@ -4186,25 +4235,161 @@ let painted = new Set(safeLoadJSON("travelMap", []));
     const box = $("bTrip"), t = window.budgetTrip;
     if (!t) { box.innerHTML = ""; return; }
     const from = $("bFrom").value, num = id => Math.max(0, Number($(id).value) || 0), yen = n => n.toLocaleString("ja-JP") + "円";
-    const nights = num("bNights"), stay = nights * num("bHotel"), food = (nights + 1) * num("bFood");
-    let body = "<span>出発する都道府県を選ぶと、目安が出ます。</span>";
+    const nights = num("bNights"), stay = nights * num("bHotel"), food = (nights + 1) * num("bFood"), local = (nights + 1) * num("bLocal");
+    let body = "<span>出発する都道府県を選ぶと、概算を表示します。</span>", estimate = null;
     if (from) {
-      const move = Math.max(0, ...t.spots.map(k => splitKey(k)[0]).map(p => fares[p] ?? Math.min(...Object.values(estimateFares(from, p)))));
-      body = `<b>1人 約${yen(move + stay + food)}（${nights}泊）</b><span>交通 ${yen(move)}（一番高い行き先への往復）・宿 ${yen(stay)}・食費 ${yen(food)}</span><span>行き先どうしの移動費は含まない概算です。</span>`;
+      const moves = [...new Set(t.spots.map(k => splitKey(k)[0]))].map(p => {
+        if (fares[p] !== undefined) return fares[p];
+        const options = Object.values(estimateFares(from, p));
+        return options.length ? Math.min(...options.map(x => x.price)) : 0;
+      });
+      const move = Math.max(0, ...moves);
+      estimate = move + stay + food + local;
+      t.estimatedCost = estimate;
+      body = `<b>予定額の目安：1人 約${yen(estimate)}（${nights}泊）</b><span>交通 ${yen(move)}・宿 ${yen(stay)}・食費 ${yen(food)}・現地費 ${yen(local)}</span><span>交通費は一番遠い行き先までの往復概算です。行き先どうしの移動費は含みません。</span>`;
     }
-    box.innerHTML = `<div class="trip-sum"><strong>「${esc(t.title || "無題のしおり")}」の予算</strong>${body}<button type="button" class="bulk-btn" id="tripClear">全部の行き先の比較に戻る</button></div>`;
+    const actual = t.actualCost == null ? "" : String(Math.max(0, Number(t.actualCost) || 0));
+    box.innerHTML = `<div class="trip-sum"><strong>「${esc(t.title || "無題のしおり")}」の予算</strong>${body}<label class="trip-actual-label" for="tripActualCost">実際に使った金額（1人分・円）<input id="tripActualCost" type="number" min="0" step="100" inputmode="numeric" value="${actual}" placeholder="旅行後に入力"></label><p class="trip-cost-diff" id="tripCostDiff" aria-live="polite"></p><button type="button" class="bulk-btn" id="tripClear">全部の行き先の比較に戻る</button></div>`;
+    const updateDiff = () => {
+      const out = $("tripCostDiff");
+      if (t.actualCost == null || t.actualCost === "") out.textContent = "実際の費用を入力すると、予定額との差を表示します。";
+      else if (estimate == null) out.textContent = "出発県を選ぶと、予定額との差を表示します。";
+      else {
+        const diff = Number(t.actualCost) - estimate;
+        out.textContent = diff === 0 ? "実際の費用は予定額の目安と同じです。" : `予定額の目安より${yen(Math.abs(diff))}${diff > 0 ? "多くかかりました" : "少なく済みました"}。`;
+      }
+    };
+    $("tripActualCost").oninput = e => {
+      t.actualCost = e.target.value === "" ? null : Math.max(0, Number(e.target.value) || 0);
+      save(); updateDiff();
+    };
+    updateDiff();
     $("tripClear").onclick = () => { window.budgetTrip = null; renderBudget(); };
   };
   window.importTrips = d => {
     if (Array.isArray(d.trips)) d.trips.forEach(t => {
       if (!t || !Array.isArray(t.spots)) return;
-      const clean = { id: String(t.id || newId()), title: String(t.title || ""), date: String(t.date || ""), type: String(t.type || "旅行"), memo: String(t.memo || ""), status: t.status === "record" ? "record" : "plan", spots: t.spots.map(String).filter(k => k.includes("|")), plan: t.plan && typeof t.plan === "object" ? t.plan : {} };
+      const clean = { id: String(t.id || newId()), title: String(t.title || ""), date: String(t.date || ""), type: String(t.type || "旅行"), memo: String(t.memo || ""), actualCost: t.actualCost == null || t.actualCost === "" ? null : Math.max(0, Number(t.actualCost) || 0), status: t.status === "record" ? "record" : "plan", spots: t.spots.map(String).filter(k => k.includes("|")), plan: t.plan && typeof t.plan === "object" ? t.plan : {} };
       trips = trips.filter(x => x.id !== clean.id).concat(clean);
     });
     use(trip()); save(); setTimeout(renderPlan);
   };
+  window.createGuideTrip = id => {
+    const guide = regionalGuides.find(g => g.id === id);
+    if (!guide) return;
+    const t = { id: newId(), title: guide.title, date: "", type: guide.days === 1 ? "日帰り" : "旅行", memo: "モデルコースから作成しました。日程や順番を旅に合わせて調整してください。", status: "plan", spots: [], plan: {} };
+    for (const day of guide.itinerary) for (const [pref, name, time] of day.stops) {
+      const region = findRegionByPref(pref);
+      if (!region) continue;
+      const exists = getCombinedData().some(x => x[1] === pref && x[2].includes(name));
+      if (!exists && !customSpots.some(x => x.pref === pref && x.name === name)) customSpots.push({ region, pref, name });
+      const k = keyOf(pref, name);
+      chosen.add(k); t.spots.push(k); t.plan[k] = { day: String(day.day), time, memo: "モデルコース" };
+    }
+    trips.push(t); use(t); window.budgetTrip = null; save();
+    try { localStorage.setItem("travelCustomSpots", JSON.stringify(customSpots)); localStorage.setItem("travelChosen", JSON.stringify([...chosen])); } catch (e) {}
+    window.resetRegionalGuide?.(false);
+    switchView("list"); renderPlan(); renderBudget();
+    setTimeout(() => $("planSection").scrollIntoView({ behavior: "smooth", block: "start" }), 250);
+    showToast("モデルコースからしおりを作りました");
+  };
   use(trip()); save(); renderPlan(); syncNights();
 })();
+
+const siteMetaBase = {
+  title: document.title,
+  description: document.querySelector('meta[name="description"]')?.content || "",
+  canonical: document.querySelector('link[rel="canonical"]')?.href || location.href,
+  ogTitle: document.querySelector('meta[property="og:title"]')?.content || document.title,
+  ogDescription: document.querySelector('meta[property="og:description"]')?.content || "",
+  ogUrl: document.querySelector('meta[property="og:url"]')?.content || location.href
+};
+function renderRegionalGuideCards() {
+  $("regionGuideGrid").innerHTML = regionalGuides.map(g => `<article class="region-guide-card"><span class="guide-region">${esc(g.region)} · ${g.days === 1 ? "日帰り" : "1泊2日"}</span><h3>${esc(g.title)}</h3><p>${esc(g.summary)}</p><div class="guide-card-actions"><a href="?guide=${encodeURIComponent(g.id)}" data-guide-open="${esc(g.id)}">コースを見る</a><button type="button" class="primary" data-guide-start="${esc(g.id)}">この見本で始める</button></div></article>`).join("");
+}
+function openRegionalGuide(id, push = true) {
+  const guide = regionalGuides.find(g => g.id === id);
+  if (!guide) return false;
+  const days = guide.itinerary.map(day => `<section class="guide-day"><h2>${day.day}日目</h2><ol>${day.stops.map(([pref, name, time]) => `<li>${time ? `<strong>${esc(time)}</strong> ` : ""}${esc(name)}（${esc(pref)}）</li>`).join("")}</ol></section>`).join("");
+  $("regionGuideDetail").innerHTML = `<span class="guide-kicker">${esc(guide.region)} · ${guide.days === 1 ? "日帰りモデルコース" : "1泊2日モデルコース"}</span><h1>${esc(guide.title)}</h1><p class="guide-summary">${esc(guide.summary)} スポットの順番や日程は、作成後にしおりで変更できます。</p>${days}<p class="footnote">移動時間や営業状況は季節・交通手段で変わります。訪問前に各施設の公式情報をご確認ください。</p><div class="guide-detail-actions"><button type="button" class="btn-action primary" data-guide-start="${esc(guide.id)}">このモデルコースでしおりを作る</button><button type="button" class="btn-action" id="guideShareBtn">このコースのURLをコピー</button></div>`;
+  const url = new URL(location.href); url.searchParams.set("guide", guide.id);
+  document.title = `${guide.title}｜${guide.region}の旅モデルコース｜TRAVEL ARCHIVE JAPAN`;
+  const desc = `${guide.summary} ${guide.days === 1 ? "日帰り" : "1泊2日"}の見本から旅のしおりを作れます。`;
+  document.querySelector('meta[name="description"]')?.setAttribute("content", desc);
+  document.querySelector('meta[property="og:title"]')?.setAttribute("content", document.title);
+  document.querySelector('meta[property="og:description"]')?.setAttribute("content", desc);
+  document.querySelector('meta[property="og:url"]')?.setAttribute("content", url.href);
+  document.querySelector('link[rel="canonical"]')?.setAttribute("href", url.href);
+  if (push) history.pushState({ guide: guide.id }, "", url.href);
+  switchView("guide");
+  return true;
+}
+window.resetRegionalGuide = (goHome = true) => {
+  const url = new URL(location.href); url.searchParams.delete("guide");
+  history.replaceState({}, "", url.href);
+  document.title = siteMetaBase.title;
+  document.querySelector('meta[name="description"]')?.setAttribute("content", siteMetaBase.description);
+  document.querySelector('meta[property="og:title"]')?.setAttribute("content", siteMetaBase.ogTitle);
+  document.querySelector('meta[property="og:description"]')?.setAttribute("content", siteMetaBase.ogDescription);
+  document.querySelector('meta[property="og:url"]')?.setAttribute("content", siteMetaBase.ogUrl);
+  document.querySelector('link[rel="canonical"]')?.setAttribute("href", siteMetaBase.canonical);
+  if (goHome) switchView("home");
+};
+renderRegionalGuideCards();
+$("regionGuideGrid").addEventListener("click", e => {
+  const open = e.target.closest("[data-guide-open]"), start = e.target.closest("[data-guide-start]");
+  if (open) { e.preventDefault(); openRegionalGuide(open.dataset.guideOpen); }
+  if (start) window.createGuideTrip(start.dataset.guideStart);
+});
+$("regionGuideDetail").addEventListener("click", async e => {
+  const start = e.target.closest("[data-guide-start]");
+  if (start) return window.createGuideTrip(start.dataset.guideStart);
+  if (e.target.closest("#guideShareBtn")) {
+    const url = location.href;
+    try { await navigator.clipboard.writeText(url); showToast("モデルコースのURLをコピーしました"); }
+    catch (err) { window.prompt("このURLをコピーして共有してください", url); }
+  }
+});
+$("backFromGuide").onclick = () => window.resetRegionalGuide(true);
+window.addEventListener("popstate", () => {
+  const id = new URLSearchParams(location.search).get("guide");
+  if (id) openRegionalGuide(id, false);
+  else if (currentView === "guide") window.resetRegionalGuide(true);
+});
+const initialGuideId = new URLSearchParams(location.search).get("guide");
+if (initialGuideId) openRegionalGuide(initialGuideId, false);
 </script>
+<style id="mobile-readability">
+@media(max-width:760px){
+  .container{padding-left:16px;padding-right:16px}
+  .region-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .region-guide-card{padding:13px;min-height:175px}
+  .region-guide-card h3{font-size:15px}
+  .roulette-panel{padding:18px 14px;border-radius:18px}
+  .roulette-controls{align-items:stretch;gap:10px}
+  .roulette-controls .field{min-width:0;flex:1 1 calc(50% - 6px)}
+  .roulette-controls #spinRouletteBtn{flex:1 1 100%;min-height:46px}
+  .b-form{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .b-form label{min-width:0}
+  .b-form input,.b-form select{width:100%;min-width:0}
+  .plan-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .plan-row strong,.plan-row .memo{grid-column:1/-1}
+  .trip-row{align-items:stretch}
+  .trip-row input,.trip-row select{min-height:42px}
+  .guide-detail-actions button{flex:1 1 100%}
+}
+@media(max-width:520px){
+  .region-guide-grid{grid-template-columns:1fr}
+  .region-guide-card{min-height:0}
+  .b-form{grid-template-columns:1fr}
+  .roulette-controls .field{flex-basis:100%}
+  .trip-row label,#tripAdd{flex:1 1 100%;width:100%}
+  .trip-journey{justify-content:center;text-align:center}
+  .welcome-actions .btn-welcome{width:100%;justify-content:center}
+  .actions .btn-action{flex:1 1 100%;justify-content:center;min-height:44px}
+  .region-guide-detail{padding:22px 16px;margin-top:12px}
+  .region-guide-detail .guide-summary{font-size:14px}
+}
+</style>
 </body>
 </html>
