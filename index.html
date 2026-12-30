@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://upload.wikimedia.org https://images.unsplash.com https://www29.a8.net https://www17.a8.net https://www10.a8.net https://www21.a8.net https://www12.a8.net; connect-src https://ja.wikipedia.org https://raw.githubusercontent.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://upload.wikimedia.org https://images.unsplash.com; connect-src https://ja.wikipedia.org https://raw.githubusercontent.com; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="日本全国の観光スポットを探して、行きたい場所を自分だけの旅図鑑に。47都道府県の名所検索、旅のしおり、予算比較、割り勘、訪問記録まで無料で使える旅行計画ツールです。">
@@ -713,14 +713,14 @@ footer{
 }
 .roulette-controls .field{min-width:150px;flex:0 1 180px}
 .roulette-stage{
-  background:linear-gradient(135deg,var(--accent-soft),#f8f6f1);
-  border:1px solid #c6dad0;border-radius:18px;padding:24px 20px;
+  background:linear-gradient(135deg,#fff0ec,#eef0fc);
+  border:2px dashed #ff9a86;border-radius:18px;padding:24px 20px;
   text-align:center;min-height:124px;display:flex;flex-direction:column;
   justify-content:center;align-items:center;gap:8px;
 }
 .roulette-pref{
-  font-size:12.5px;font-weight:700;color:var(--accent);
-  background:#fff;border:1px solid #c6dad0;border-radius:999px;padding:3px 12px;
+  font-size:12.5px;font-weight:700;color:#fff;
+  background:var(--terracotta);border:0;border-radius:999px;padding:3px 12px;
 }
 .roulette-spot{
   font-size:clamp(22px,4vw,30px);font-weight:700;color:var(--accent-deep);
@@ -1082,31 +1082,6 @@ body{
   font-size:12.2px;
 }
 
-/* Roulette Stage glow & ticket vibe */
-.roulette-stage{
-  background:linear-gradient(135deg,#173d31,#0e2820);
-  color:#fff;
-  border:2px solid var(--gold-line);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);
-}
-.roulette-pref{
-  background:var(--terracotta);
-  color:#fff;
-  border:0;
-}
-.roulette-spot{
-  color:#f8e2b5;
-}
-.roulette-stage .btn-action{
-  background:rgba(255,255,255,.14);
-  color:#fff;
-  border-color:rgba(255,255,255,.35);
-}
-.roulette-stage .btn-action.primary{
-  background:#f5d59c;
-  color:#0c241c;
-  border-color:#f5d59c;
-}
 
 
 /* === v9 Luxury Travel Magazine Polish === */
@@ -1281,8 +1256,9 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
 .sec-title::before,.ticket-title::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--terracotta);margin-right:.45em}
 .add-panel,.list-panel,.explorer-box{border:0;border-radius:28px;box-shadow:0 20px 50px -24px rgba(39,52,139,.38)}
 .btn-add,.btn-action.primary,.fab button{background:linear-gradient(135deg,#ff6a3d,#ff3d71);border:0;color:#fff;border-radius:999px}
-.roulette-stage{background:linear-gradient(135deg,#fff0ec,#eef0fc);border:2px dashed #ff9a86}
 .roulette-stage .roulette-spot{color:#173d31;text-shadow:none;background:rgba(255,255,255,.82);border:1px solid rgba(23,61,49,.14);border-radius:16px;padding:5px 18px}
+.roulette-stage .btn-action{background:#fff;color:#173d31;border-color:#cbd7d1}
+.roulette-stage .btn-action.primary{background:#173d31;color:#fff;border-color:#173d31}
 .region-card{border-radius:24px}.region-card:nth-child(1){--c:#1e7fd0}.region-card:nth-child(2){--c:#0f9d7a}.region-card:nth-child(3){--c:#5b4bd6}.region-card:nth-child(4){--c:#e2603b}.region-card:nth-child(5){--c:#c3326b}.region-card:nth-child(6){--c:#d18a08}.region-card:nth-child(7){--c:#2f9e44}.region-card:nth-child(8){--c:#d93a3a}
 .region-card::after{background:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,0) 45%,color-mix(in srgb,var(--c) 90%,transparent))}
 .region-name,.region-foot{text-shadow:0 2px 10px rgba(0,0,0,.75)}
@@ -1342,49 +1318,6 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
 .bc-diff.up{color:#c0362c}
 </style>
 <style>
-.side-ad{display:none}
-.foot-ad{text-align:center;font-size:12px;color:var(--muted);margin:0;padding:16px}.foot-ad a{color:inherit}
-@media(min-width:1240px){
-  .foot-ad{display:none}
-  .side-ad{display:flex;flex-direction:column;align-items:center;gap:6px;position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:55}
-  .side-ad a{writing-mode:vertical-rl;background:rgba(255,255,255,.9);color:var(--ink);text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.08em;padding:14px 7px;border-radius:12px 0 0 12px;box-shadow:0 6px 20px -8px rgba(20,28,82,.35)}
-  .side-ad small{color:#bf0000;margin-bottom:8px;writing-mode:horizontal-tb}
-  .side-ad button{width:22px;height:22px;border:0;border-radius:50%;background:rgba(255,255,255,.9);color:var(--muted);cursor:pointer;line-height:1}
-}
-/* 控えめなインライン広告：固定表示や追従表示はしない */
-.a8-inline-ad{max-width:360px;margin:24px auto 34px;padding:12px 14px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.78);text-align:center;box-shadow:0 5px 18px -14px rgba(20,40,32,.22)}
-.a8-inline-ad .ad-label{display:block;margin-bottom:8px;color:var(--muted);font-size:10px;letter-spacing:.12em}
-.a8-inline-ad a{display:inline-block;line-height:0;max-width:100%}
-.a8-inline-ad .a8-banner{display:block;width:300px;height:auto;max-width:100%;border:0;border-radius:8px;margin:0 auto}
-.a8-inline-ad .ad-note{margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
-@media print{.side-ad,.foot-ad,.a8-inline-ad{display:none!important}}
-/* Amazon banner: unobtrusive inline placement, never fixed */
-.amazon-inline-ad{max-width:720px;margin:24px auto 34px;padding:12px 14px 14px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.78);text-align:center;box-shadow:0 5px 18px -14px rgba(20,40,32,.22)}
-.amazon-inline-ad .ad-label{display:block;margin-bottom:8px;color:var(--muted);font-size:10px;letter-spacing:.12em}
-.amazon-inline-ad a{display:block;line-height:0;max-width:100%}
-.amazon-inline-ad .amazon-banner{display:block;width:655px;height:auto;max-width:100%;border:0;border-radius:8px;margin:0 auto}
-.amazon-inline-ad .ad-note{margin:8px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
-@media print{.amazon-inline-ad{display:none!important}}
-
-</style>
-
-<style>
-/* 追加：A8 + Amazon ピックアップ広告セクション */
-.ad-section{max-width:1040px;margin:24px auto 34px;padding:20px;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px -14px rgba(20,40,32,.22);text-align:center;box-sizing:border-box}
-.ad-section .ad-label{font-size:11px;color:var(--muted);letter-spacing:.1em;margin:0 0 14px}
-.ad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;align-items:stretch}
-.ad-card{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;border-radius:12px;overflow:hidden;min-height:220px;box-sizing:border-box}
-.ad-banner img:first-child{max-width:100%;height:auto;display:block;border-radius:8px}
-.ad-pixel{position:absolute;width:1px;height:1px;pointer-events:none;border:0}
-.ad-amazon{padding:20px 16px;background:#fff;border:1px solid var(--line);text-decoration:none;color:var(--ink);justify-content:space-between;transition:transform .15s ease,box-shadow .15s ease}
-.ad-amazon:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(16,46,36,.08)}
-.amazon-badge{display:inline-block;padding:3px 11px;background:#ff9900;color:#fff;font-size:11px;font-weight:700;border-radius:999px}
-.amazon-title{font-size:14px;font-weight:700;line-height:1.5;margin:14px 0}
-.amazon-btn{display:inline-block;width:100%;padding:9px 0;background:#232f3e;color:#fff;font-size:12.5px;font-weight:700;border-radius:8px}
-.ad-section .ad-note{font-size:10px;color:var(--muted);margin:14px 0 0;line-height:1.6}
-@media print{.ad-section{display:none!important}}
-</style>
-<style>
 .ad-notice{font-size:12px;color:var(--muted);text-align:center;margin:8px 0;padding:0 12px}
 .disclosure{font-size:12px;line-height:1.8}
 </style>
@@ -1400,7 +1333,6 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
     <button type="button" class="nav-link" id="navPlanBtn">しおり</button>
     <button type="button" class="nav-link" id="navSplitBtn">割り勘</button>
     <button type="button" class="nav-pill" id="navSearchBtn">全国検索</button>
-    <button type="button" class="nav-pill" id="navBackupBtn">データ保存</button>
     <button type="button" class="nav-pill share-site-btn" id="shareSiteBtn" aria-label="このサイトをシェア">↗ シェア</button>
   </div>
 </nav>
@@ -1428,7 +1360,6 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
         <p class="hero-desc">行きたい場所も、これからの予定も、旅の思い出もひとつに。しおりを複数作り、予算を比べ、行った場所や旅のメモを少しずつ積み重ねられます。</p>
         <div class="hero-actions">
           <button type="button" class="btn-hero primary" id="heroExploreBtn">エリアから探す</button>
-          <button type="button" class="btn-hero ghost" id="heroBackupBtn">データを保存</button>
           <a href="#addSection" class="btn-hero ghost">＋ スポットを追加</a>
         </div>
       </div>
@@ -1446,7 +1377,7 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
     </div>
   </div>
   <div class="chapter-bar" aria-label="旅のタイムテーブル">
-    <a class="chapter-pill" href="#boardingSection"><span class="ch-num">01</span>出発・バックアップ</a>
+    <a class="chapter-pill" href="#guideSection"><span class="ch-num">01</span>モデルコース</a>
     <a class="chapter-pill" href="#presetSection"><span class="ch-num">02</span>主要スポット読込</a>
     <a class="chapter-pill" href="#rouletteSection"><span class="ch-num">03</span>旅先ルーレット</a>
     <a class="chapter-pill" href="#addSection"><span class="ch-num">04</span>スポット追加</a>
@@ -1469,7 +1400,7 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
       </div>
       <div class="welcome-actions">
         <button type="button" class="btn-welcome" id="quickStartBtn">人気スポットを入れて始める <span>→</span></button>
-        <span>データはこの端末のブラウザに保存されます</span>
+        <span>日帰り・1泊2日の見本からすぐ作成</span>
       </div>
     </section>
 
@@ -1483,39 +1414,7 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
       <p class="footnote">モデルコースは計画のたたき台です。移動時間・営業日・予約情報は、出発前に公式情報をご確認ください。</p>
     </section>
 
-    <section class="section" id="boardingSection">
-      <div class="ticket-hero">
-        <div class="ticket-main">
-          <div class="ticket-kicker sans-en"><span>01 / BOARDING PASS</span><span>·</span><span>出発設定 & データ保管</span></div>
-          <h2 class="ticket-title serif">旅の記録を保存・引き継ぐ</h2>
-          <div class="field">
-            <label for="originInput">出発地（経路の検索・提案に使います）</label>
-            <input id="originInput" type="text" placeholder="例：東京駅、大阪駅、札幌駅">
-          </div>
-          <div class="actions">
-            <button type="button" class="btn-action primary" id="exportBtn">⬇ バックアップをダウンロード</button>
-            <label class="btn-action">別の端末から読み込む<input type="file" id="importFile" accept=".json,application/json" hidden></label>
-          </div>
-          <div class="backup-guide">
-            <strong>✓ このブラウザには自動保存されます</strong>
-            <p>端末を変えるときや、念のため控えを残すときはバックアップをダウンロードしてください。新しい端末でこのサイトを開き、保存したJSONを読み込めば引き継げます。</p>
-            <small>しおり・旅メモ・実際の費用・行った場所・行きたい場所・追加スポット・出発地・登録した運賃をまとめて保存します。</small>
-          </div>
-        </div>
-        <div class="ticket-stub">
-          <div>
-            <div class="stub-code">JPN</div>
-            <div class="stub-route">47 PREFECTURES</div>
-          </div>
-          <div class="stub-stamp">
-            <span>TRAVEL</span>
-            <strong>ARCHIVE</strong>
-            <span>2026</span>
-          </div>
-          <div class="stub-barcode" aria-hidden="true"></div>
-        </div>
-      </div>
-    </section>
+    
 
     <section class="section" id="presetSection">
       <div class="preset-box">
@@ -1610,7 +1509,36 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
         <p class="add-hint">※追加したスポットは、この端末のブラウザに自動保存され、不要になったらカード左下の「削除」から消せます。</p>
       </div>
     </section>
-  </main>
+  <section class="section" id="boardingSection">
+      <div class="ticket-hero">
+        <div class="ticket-main">
+          <div class="ticket-kicker sans-en"><span>DATA MANAGEMENT</span><span>·</span><span>バックアップと引き継ぎ</span></div>
+          <h2 class="ticket-title serif">データ管理</h2>
+          <div class="actions">
+            <button type="button" class="btn-action primary" id="exportBtn">⬇ バックアップをダウンロード</button>
+            <label class="btn-action">別の端末から読み込む<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+          </div>
+          <div class="backup-guide">
+            <strong>✓ このブラウザには自動保存されます</strong>
+            <p>端末を変えるときや、念のため控えを残すときはバックアップをダウンロードしてください。新しい端末でこのサイトを開き、保存したJSONを読み込めば引き継げます。</p>
+            <small>しおり・旅メモ・持ち物・実際の費用・行った場所・行きたい場所・追加スポット・出発地・登録した運賃をまとめて保存します。</small>
+          </div>
+        </div>
+        <div class="ticket-stub">
+          <div>
+            <div class="stub-code">JPN</div>
+            <div class="stub-route">47 PREFECTURES</div>
+          </div>
+          <div class="stub-stamp">
+            <span>TRAVEL</span>
+            <strong>ARCHIVE</strong>
+            <span>2026</span>
+          </div>
+          <div class="stub-barcode" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+</main>
 </div>
 
 <!-- EXPLORE / SEARCH VIEW -->
@@ -1618,6 +1546,13 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
   <main class="container subpage">
     <div class="back-bar"><button type="button" class="back-btn" id="backFromGuide">← モデルコース一覧</button></div>
     <article class="region-guide-detail" id="regionGuideDetail"></article>
+  </main>
+</div>
+
+<div class="view" id="viewShared">
+  <main class="container subpage">
+    <div class="back-bar"><button type="button" class="back-btn" id="backFromShared">← トップに戻る</button></div>
+    <section class="list-panel shared-panel" id="sharedPanel" aria-live="polite"></section>
   </main>
 </div>
 
@@ -1779,12 +1714,11 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
         <div id="selectedList" class="selected-groups"></div>
         <div class="actions">
           <button type="button" class="btn-action primary" id="copyBtn">選択リストをコピー</button>
+          <button type="button" class="btn-action" id="shareWishlistBtn">🔗 行きたいリストをLINE共有</button>
           <button type="button" class="btn-action" id="csvBtn">CSVで保存</button>
-          <button type="button" class="btn-action" id="exportBtnList">⬇ バックアップをダウンロード</button>
-          <label class="btn-action">別の端末から読み込む<input type="file" id="importFileList" accept=".json,application/json" hidden></label>
           <button type="button" class="btn-action danger" id="clearBtn">すべて解除</button>
         </div>
-        <p class="footnote">このブラウザでは自動保存されます。端末を変えるときはバックアップをダウンロードし、新しい端末で「別の端末から読み込む」を選んでください。読み込みは今ある記録に追加・更新されます。観光地の営業状況・アクセス情報は、旅行前に公式情報をご確認ください。</p>
+        <p class="footnote">このブラウザに自動保存されます。バックアップの保存・読み込みはページ下部の「データ管理」から行えます。</p>
       </div>
     </section>
 
@@ -1799,16 +1733,23 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
     <section class="section" id="planSection">
       <div class="section-head"><div>
         <h2 class="sec-title serif">旅のしおり</h2>
-        <p class="sec-sub">行きたい場所を日ごとに分けて、時間・メモ・おすすめ経路の提案・PDF保存ができます。</p>
+        <p class="sec-sub">行きたい場所を日ごとに分けて、時間・メモ・持ち物を管理できます。おすすめ順から移動時間と滞在時間を加味した時間割も作れます。</p>
       </div></div>
       <div class="list-panel">
         <div id="tripTabs"></div>
         <div class="trip-journey" aria-label="旅の流れ"><span>しおりを作る</span><b>→</b><span>予算を比べる</span><b>→</b><span>旅の記録に残す</span></div>
         <div class="field"><label for="planTitle">旅のタイトル</label><input id="planTitle" type="text" placeholder="例：京都2泊3日"></div>
         <div class="trip-row"><label>出発日 <input type="date" id="tripDate"></label><label>旅の種類 <select id="tripType"><option>旅行</option><option>日帰り</option><option>帰省</option><option>出張</option><option>その他</option></select></label><select id="tripAdd" aria-label="行きたい場所を追加"></select></div>
+        <div class="trip-origin-field"><label for="originInput">出発地（経路提案に使います）</label><input id="originInput" type="text" placeholder="例：東京駅、大阪駅、札幌駅"></div>
         <label class="trip-memory-label" for="tripMemo">旅のメモ</label>
         <textarea id="tripMemo" class="trip-memory" placeholder="予約や持ち物のメモ、旅のあとに思い出や感想を書き足せます。"></textarea>
         <p class="trip-memory-hint">旅のあともこのしおりに書き足して、記録として残せます。</p>
+        <section class="packing-box" aria-labelledby="packingTitle">
+          <div class="packing-heading"><div><h3 id="packingTitle">持ち物チェック</h3><p>テンプレートを追加して、この旅専用のリストにできます。</p></div></div>
+          <div class="packing-tools"><label for="packingTemplate">テンプレート</label><select id="packingTemplate"><option value="基本セット">基本セット</option><option value="1泊2日">1泊2日</option><option value="冬・雪国">冬・雪国</option><option value="海">海</option><option value="飛行機">飛行機</option></select><button type="button" class="bulk-btn" id="packingAddTemplate">テンプレートを追加</button></div>
+          <div class="packing-tools"><label class="sr-only" for="packingCustomText">持ち物を追加</label><input id="packingCustomText" type="text" maxlength="60" placeholder="持ち物を追加…"><button type="button" class="bulk-btn" id="packingAddCustom">＋ 追加</button></div>
+          <div id="packingList" class="packing-list"></div>
+        </section>
         <div class="travel-mode-bar" id="travelModeBar">
           <span class="travel-mode-label">移動手段：</span>
           <button type="button" class="mode-chip" data-tmode="transit">🚃 電車・公共交通</button>
@@ -1819,12 +1760,13 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
         <div class="actions">
           <button type="button" class="btn-action primary" id="planPdfBtn">📄 PDF保存 / 印刷</button>
           <button type="button" class="btn-action" id="planCopyBtn">しおりをコピー</button>
+          <button type="button" class="btn-action" id="shareTripBtn">🔗 しおりをLINE共有</button>
           <button type="button" class="btn-action" id="planSortBtn">時間順に並べ替え</button>
           <button type="button" class="btn-action primary" id="tripBudgetBtn">💰 このしおりの予算を比べる</button>
           <button type="button" class="btn-action" id="tripArchiveBtn">✓ 旅の記録として残す</button>
           <button type="button" class="btn-action danger" id="tripDeleteBtn">このしおりを削除</button>
         </div>
-        <p class="footnote">※PDF保存は、開いた印刷画面で送信先を「PDFに保存」にしてください。A4サイズで見やすく出力されます。</p>
+        <p class="footnote">※自動時間割の移動・滞在時間はスポット名と直線距離からの目安です。実際の交通経路や施設の滞在時間を確認して調整してください。PDF保存は印刷画面の送信先を「PDFに保存」にしてください。</p>
       </div>
     </section>
 
@@ -1906,95 +1848,31 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
   <p class="travel-help-note">※掲載している楽天トラベルへのリンクはアフィリエイト広告です。リンク経由で予約が成立すると、当サイトに紹介料が支払われる場合があります。</p>
 </section>
 
-<section class="a8-inline-ad" aria-label="広告">
-  <small class="ad-label">広告・PR</small>
-  <a href="https://px.a8.net/svt/ejp?a8mat=4BJ2A5+7H3Y7M+57BW+BXB8X" target="_blank" rel="nofollow sponsored noopener">
-    <img class="a8-banner" src="https://www29.a8.net/svt/bgt?aid=261229901452&amp;wid=001&amp;eno=01&amp;mid=s00000024278002003000&amp;mc=1" width="300" height="250" alt="広告">
-  </a>
-  <img src="https://www17.a8.net/0.gif?a8mat=4BJ2A5+7H3Y7M+57BW+BXB8X" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;width:1px;height:1px;border:0">
-  <p class="ad-note">広告リンクを通じて商品・サービスが購入されると、当サイトに報酬が発生する場合があります。</p>
-</section>
+
 
 <section class="faq-section" aria-labelledby="faqTitle">
   <div class="faq-heading"><span class="welcome-kicker">GOOD TO KNOW</span><h2 id="faqTitle" class="serif">はじめる前によくある質問</h2></div>
   <details><summary>本当に無料で使えますか？</summary><p>はい。会員登録なしで、スポット探しからリスト作成、予算比較、しおり作成まで利用できます。</p></details>
   <details><summary>登録した行きたい場所はどこに保存されますか？</summary><p>このブラウザ内に保存されます。同じ端末・ブラウザで再訪すると続きから使えます。JSONバックアップを保存すれば、別の端末へ引き継げます。</p></details>
   <details><summary>旅の実際の費用も記録できますか？</summary><p>しおりの「このしおりの予算を比べる」から、旅行後に1人分の実際の費用を入力できます。概算との差も表示されます。</p></details>
+  <details><summary>しおりや行きたい場所を友だちに送れますか？</summary><p>共有ボタンからリンクを作れます。リンクには旅のメモ・実際の費用・持ち物のチェック状態は含まれません。受け取った人は内容を見て、自分の記録に追加できます。</p></details>
+  <details><summary>持ち物リストは旅ごとに作れますか？</summary><p>はい。しおりごとにチェックリストを持てます。基本セット、1泊2日、冬・雪国、海、飛行機のテンプレートから追加できます。</p></details>
+  <details><summary>自動で作る時間割は正確ですか？</summary><p>スポットの種類と直線距離を使った目安です。実際の経路、施設の営業時間、混雑状況を確認して調整してください。</p></details>
   <details><summary>旅行の予定と過去の記録を両方残せますか？</summary><p>はい。しおりを複数作成でき、出発日を過ぎた旅は「これまでの旅」にまとまります。行った場所に印を付け、旅のメモも残せます。</p></details>
   <details><summary>旅行先の営業時間や料金も正確ですか？</summary><p>予算・移動時間は概算を含みます。営業時間、料金、交通情報は変更されることがあるため、出発前に施設や交通機関の公式情報をご確認ください。</p></details>
 </section>
 
-<section class="a8-inline-ad" aria-label="広告">
-  <small class="ad-label">広告・PR</small>
-  <a href="https://px.a8.net/svt/ejp?a8mat=4BJ2A5+85IQ0I+35F2+64Z8X" target="_blank" rel="nofollow sponsored noopener">
-    <img class="a8-banner" src="https://www29.a8.net/svt/bgt?aid=261229901493&amp;wid=001&amp;eno=01&amp;mid=s00000014699001031000&amp;mc=1" width="300" height="250" alt="広告">
-  </a>
-  <img src="https://www10.a8.net/0.gif?a8mat=4BJ2A5+85IQ0I+35F2+64Z8X" width="1" height="1" alt="" aria-hidden="true" style="position:absolute;width:1px;height:1px;border:0">
-  <p class="ad-note">広告リンクを通じて商品・サービスが購入されると、当サイトに報酬が発生する場合があります。</p>
-</section>
 
-<section class="amazon-inline-ad" aria-label="Amazon広告">
-  <small class="ad-label">広告・PR</small>
-  <a href="https://www.amazon.co.jp/gp/bestsellers?&amp;linkCode=ll2&amp;tag=tabizukan2026-22&amp;linkId=edd9ba00a3ee55fc0d2f4738f62e3f43&amp;ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored noopener">
-    <img class="amazon-banner" src="data:image/webp;base64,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" width="655" height="166" alt="Amazon スマイルSALE 初売り 1月3日から1月7日">
-  </a>
-  <p class="ad-note">Amazonのページへ移動します。リンク経由で商品を購入すると、当サイトに紹介料が発生する場合があります。</p>
-</section>
 
-<section class="ad-section" aria-label="おすすめ商品・広告">
-  <p class="ad-label">広告・PR</p>
-  <div class="ad-grid">
-    <!-- 1. A8.net バナー広告 -->
-    <div class="ad-card ad-banner">
-      <a href="https://px.a8.net/svt/ejp?a8mat=4BJ2A8+8SQMLU+4XZI+BXIYP" rel="nofollow sponsored noopener" target="_blank">
-        <img border="0" width="300" height="250" alt="" src="https://www21.a8.net/svt/bgt?aid=261229904532&amp;wid=001&amp;eno=01&amp;mid=s00000023067002004000&amp;mc=1">
-      </a>
-      <img border="0" width="1" height="1" src="https://www12.a8.net/0.gif?a8mat=4BJ2A8+8SQMLU+4XZI+BXIYP" alt="" class="ad-pixel">
-    </div>
 
-    <!-- 2. Amazon: 富士フイルム instax -->
-    <a href="https://www.amazon.co.jp/FUJIFILM-%E3%82%A4%E3%83%B3%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%88%E3%82%AB%E3%83%A1%E3%83%A9-instax-%E3%82%A2%E3%82%A4%E3%82%B9%E3%83%9B%E3%83%AF%E3%82%A4%E3%83%88-WHITE/dp/B0869FMTCZ?content-id=amzn1.sym.e4192d5d-dcc2-4129-a40c-f1531f6cc042%3Aamzn1.sym.e4192d5d-dcc2-4129-a40c-f1531f6cc042&crid=34CM64JR185EM&cv_ct_cx=instax&keywords=instax&pd_rd_i=B0869FMTCZ&pd_rd_r=d16834e3-c746-4074-b7f1-d010081d5269&pd_rd_w=pCcs4&pd_rd_wg=CbTuF&pf_rd_p=e4192d5d-dcc2-4129-a40c-f1531f6cc042&pf_rd_r=NWMNX5BVX3K6XE7KZQN2&qid=1798556368&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&sprefix=insta%2Caps%2C360&sr=1-2-c0900fc6-21a1-47f2-a93f-b57a4e3ad6bc-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9zZWFyY2hfdGhlbWF0aWM&th=1&linkCode=ll2&tag=tabizukan2026-22&linkId=4648f48f142d0222c718dd36b92de746&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored noopener" class="ad-card ad-amazon">
-      <span class="amazon-badge">Amazon</span>
-      <span class="amazon-title">富士フイルム instax インスタントカメラ（アイスホワイト）</span>
-      <span class="amazon-btn">商品を見る ▶</span>
-    </a>
 
-    <!-- 3. Amazon: NBD デジタルカメラ -->
-    <a href="https://www.amazon.co.jp/NBD-6400%E4%B8%87%E7%94%BB%E7%B4%A0-%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E3%82%AB%E3%83%A1%E3%83%A9-%E3%82%AA%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%BC%E3%82%AB%E3%82%B9-3%E3%82%A4%E3%83%B3%E3%83%81180%C2%B0%E5%9B%9E%E8%BB%A2%E3%83%A2%E3%83%8B%E3%82%BF%E3%83%BC/dp/B0HFMZX1XQ?__mk_ja_JP=%E3%82%AB%E3%82%BF%E3%82%AB%E3%83%8A&dib=eyJ2IjoiMSJ9.9l7UwkN_1Do0Kfw89rmIYZ3_UbPfocpQmUX5fEsAuQQGZ20YLhFTfeAdM2TPVybOL78gy1lZimZUQv6L_WP8iJYYjBzi_RlZ4xA7OPYozU2uEcp-_Gli8V4m0fXmNOHEoK62Vw-eisK3Uv-ileExmCPeigQ6aZaL0V-CD2iPplghyrUMtBfY8PBFK5CQl7rRF4HznFiyjBFaZ_ojB02-iztbLAxILAPBV_7OKAEjvouIvURqdPWYO_3xYc7pyNEOUEz_58UzHTwv27aRMyGh1FWGuDsTqPEjGhvPYC1yvu4.VIjRRZOo0VeJeIf0hKpbtZ3aLAL7OCA2fcLjZoeMrhM&dib_tag=se&keywords=%E3%82%AB%E3%83%A1%E3%83%A9&qid=1798556439&sr=8-4-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9hdGY&th=1&linkCode=ll2&tag=tabizukan2026-22&linkId=ddfedc3139691d39c27769e8f431359c&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored noopener" class="ad-card ad-amazon">
-      <span class="amazon-badge">Amazon</span>
-      <span class="amazon-title">NBD 6400万画素 デジタルカメラ（180°回転モニター）</span>
-      <span class="amazon-btn">商品を見る ▶</span>
-    </a>
 
-    <!-- 4. Amazon: DJI スタンダードコンボ -->
-    <a href="https://www.amazon.co.jp/DJI-%E3%82%B9%E3%82%BF%E3%83%B3%E3%83%80%E3%83%BC%E3%83%89%E3%82%B3%E3%83%B3%E3%83%9C-1%E3%82%A4%E3%83%B3%E3%83%81CMOS-17%E3%82%B9%E3%83%88%E3%83%83%E3%83%97%E3%81%AE%E3%83%80%E3%82%A4%E3%83%8A%E3%83%9F%E3%83%83%E3%82%AF%E3%83%AC%E3%83%B3%E3%82%B8-GB%E3%81%AE%E5%86%85%E8%94%B5%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8/dp/B0H2MRDB2C?dib=eyJ2IjoiMSJ9.z9Fs61PAlBN53PEYzSquiELDaGSqI9oyyVPfB3ckvv3FStqIjM-gEYjcI2Y99Fp4ZC-k_9Yt19SrQvWSC2RAPmtzTlaWMmCsLH_z6WazcV02uE6s2hLBAhwWTedzZrQVmjd3MARUsJ88Bb-egtEjPWh7KjerRz_1pmS_1TaiezqUFRu2BfFVj9o13iWvp-942J-kROh1Ntr3zDnbH5usJcWa3vDRdUBE1zKWUjrHEuqNtdvnpHf8xvfTmw4wxoJXEJZ7fh5fGfyILYqA04uOFNiL5_bUxT7I72uAGGhMu6I.x2aE07f9ZJcceBfhKxcaETkUzGDOjNAzMoDLDLPfg2Y&dib_tag=se&qid=1798556511&refinements=p_36%3A401080011&rnid=401076011&s=sports&sr=1-2&th=1&linkCode=ll2&tag=tabizukan2026-22&linkId=365524f62fd653fb673ac04297cf7da6&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored noopener" class="ad-card ad-amazon">
-      <span class="amazon-badge">Amazon</span>
-      <span class="amazon-title">DJI スタンダードコンボ（1インチCMOS・内蔵ストレージ）</span>
-      <span class="amazon-btn">商品を見る ▶</span>
-    </a>
-
-    <!-- 5. Amazon: その他アイテム（B0GHX27V5K） -->
-    <a href="https://www.amazon.co.jp/gp/aw/d/B0GHX27V5K?pd_rd_plhdr=t&hsa_cr_id=0&qid=1798556558&sr=1-1-0b89668b-46e2-4a12-be66-3c935901d9af&i=aps&aref=g7mbmzm9v9&_encoding=UTF8&pd_rd_w=vyZUJ&content-id=amzn1.sym.19d3aed9-2030-4706-a6b7-c8910bcb337c%3Aamzn1.sym.19d3aed9-2030-4706-a6b7-c8910bcb337c&pf_rd_p=19d3aed9-2030-4706-a6b7-c8910bcb337c&pf_rd_r=79P76ZTVKPWYDZ5VN2R7&pd_rd_wg=6MkyL&pd_rd_r=42cca91b-a32b-47ab-877a-37b43aa5674e&th=1&linkCode=ll2&tag=tabizukan2026-22&linkId=146e31475e2f281106218ca5b606e381&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored noopener" class="ad-card ad-amazon">
-      <span class="amazon-badge">Amazon</span>
-      <span class="amazon-title">おすすめピックアップ商品（Amazonで詳細を確認）</span>
-      <span class="amazon-btn">商品を見る ▶</span>
-    </a>
-
-    <!-- 6. Amazon: ロイヤルカナン キトン -->
-    <a href="https://www.amazon.co.jp/%E3%83%AD%E3%82%A4%E3%83%A4%E3%83%AB%E3%82%AB%E3%83%8A%E3%83%B3-%E3%82%AD%E3%83%88%E3%83%B3-2kg-%E6%88%90%E9%95%B7%E5%BE%8C%E6%9C%9F%E3%81%AE%E5%AD%90%E7%8C%AB%E5%B0%82%E7%94%A8%E3%83%95%E3%83%BC%E3%83%89-%E3%82%AA%E3%83%AA%E3%82%B8%E3%83%8A%E3%83%AB%E3%82%A6%E3%82%A7%E3%83%83%E3%83%88%E3%83%86%E3%82%A3%E3%83%83%E3%82%B7%E3%83%A5/dp/B0FWZW5JJV?content-id=amzn1.sym.e4192d5d-dcc2-4129-a40c-f1531f6cc042%3Aamzn1.sym.e4192d5d-dcc2-4129-a40c-f1531f6cc042&cv_ct_cx=%E7%8C%AB%E7%94%A8%E3%83%95%E3%83%BC%E3%83%89&keywords=%E7%8C%AB%E7%94%A8%E3%83%95%E3%83%BC%E3%83%89&pd_rd_i=B0FWZW5JJV&pd_rd_r=be7856a3-285a-42cb-93b7-771e0f6cc0d0&pd_rd_w=tPMOB&pd_rd_wg=WabGA&pf_rd_p=e4192d5d-dcc2-4129-a40c-f1531f6cc042&pf_rd_r=79P76ZTVKPWYDZ5VN2R7&qid=1798556557&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&sr=1-1-c0900fc6-21a1-47f2-a93f-b57a4e3ad6bc-spons&sp_csd=d2lkZ2V0TmFtZT1zcF9zZWFyY2hfdGhlbWF0aWM&th=1&linkCode=ll2&tag=tabizukan2026-22&linkId=a9dc201217aeeb10a8b5944d58ac8c4c&ref_=as_li_ss_tl" target="_blank" rel="nofollow sponsored noopener" class="ad-card ad-amazon">
-      <span class="amazon-badge">Amazon</span>
-      <span class="amazon-title">ロイヤルカナン キトン 2kg（子猫専用フード）</span>
-      <span class="amazon-btn">商品を見る ▶</span>
-    </a>
-  </div>
-  <p class="ad-note">広告リンクを通じて商品・サービスが購入されると、当サイトに報酬が発生する場合があります。</p>
-</section>
 
 <footer>
   <div class="footer-brand serif">日本全国 旅行スポット図鑑</div>
   <div>TRAVEL ARCHIVE JAPAN</div>
   <p>行きたい場所を集めて、自分だけの日本地図をつくろう。</p>
-<p class="disclosure">当サイトはアフィリエイト広告（楽天アフィリエイト、A8.net、Amazonアソシエイトなど）を利用しています。<br>Amazonのアソシエイトとして、TRAVEL ARCHIVE JAPANは適格販売により収入を得ています。</p>
+<p class="disclosure">旅の予約・体験サービスへのリンクには広告を含む場合があります。リンク経由の予約が成立すると、当サイトに紹介料が発生することがあります。</p>
   <button type="button" class="footer-share" id="footerShareBtn">このサイトを友だちにシェア ↗</button>
   <small>無料で使える旅行計画ツール · 会員登録不要</small>
   <small>Impact-Site-Verification: 92b15e94-8b60-435e-ae96-a9ee6f1abb48</small>
@@ -2083,6 +1961,13 @@ const regionalGuides = [
   { id:"shikoku", region:"四国", title:"高松・琴平 日帰り", days:1, summary:"高松の庭園と琴平の参道をめぐる見本コース。", itinerary:[{day:1,stops:[["香川県","栗林公園","09:30"],["香川県","金刀比羅宮","13:00"]]}] },
   { id:"kyushu", region:"九州・沖縄", title:"福岡・太宰府 日帰り", days:1, summary:"福岡市内と太宰府を組み合わせた見本コース。", itinerary:[{day:1,stops:[["福岡県","大濠公園","09:30"],["福岡県","太宰府天満宮","13:00"],["福岡県","櫛田神社","16:00"]]}] }
 ];
+const packingTemplates = {
+  "基本セット":["財布・身分証","スマートフォン","充電器","常備薬","ハンカチ・ティッシュ"],
+  "1泊2日":["着替え","下着・靴下","洗面用具","寝るときの服","折りたたみ傘"],
+  "冬・雪国":["暖かい上着","手袋","帽子","滑りにくい靴","カイロ"],
+  "海":["水着","タオル","日焼け止め","サンダル","濡れ物用の袋"],
+  "飛行機":["航空券・搭乗用QR","身分証","機内持ち込み用の薬","モバイルバッテリー","液体物用の袋"]
+};
 
 function clean(v) {
   if (typeof v === "string") return v.replace(/[<>"'`]/g, "");
@@ -2282,11 +2167,12 @@ function switchView(viewName) {
   currentView = viewName;
   $("viewHome").classList.toggle("active", viewName === "home");
   $("viewGuide").classList.toggle("active", viewName === "guide");
+  $("viewShared").classList.toggle("active", viewName === "shared");
   $("viewExplore").classList.toggle("active", viewName === "explore");
   $("viewList").classList.toggle("active", viewName === "list");
   $("viewMoney").classList.toggle("active", viewName === "money");
   $("navbar").classList.toggle("solid", viewName !== "home");
-  $("fabBar").classList.toggle("hidden", chosen.size === 0 || viewName === "list" || viewName === "money" || viewName === "guide");
+  $("fabBar").classList.toggle("hidden", chosen.size === 0 || viewName === "list" || viewName === "money" || viewName === "guide" || viewName === "shared");
   window.scrollTo({ top: 0, behavior: "smooth" });
   render();
 }
@@ -2904,19 +2790,39 @@ async function suggestRouteForDay(dayNum) {
   showToast(`${group.label}のおすすめ経路を作成しました`);
 }
 
+function estimateStayMinutes(item) {
+  const name = `${item.s || ""} ${item.p || ""}`;
+  if (/テーマパーク|水族館|動物園|遊園地|美術館|博物館/.test(name)) return /テーマパーク|遊園地|水族館|動物園/.test(name) ? 180 : 120;
+  if (/市場|商店街|茶屋街|街並み|運河|温泉街/.test(name)) return 90;
+  if (/神社|寺|城|庭園|公園|展望台|滝/.test(name)) return 75;
+  return 60;
+}
+function estimateTravelMinutes(km, mode = travelMode) {
+  if (!Number.isFinite(km) || km <= 0) return 0;
+  const routeKm = km * (mode === "walking" ? 1.15 : 1.3);
+  const speed = mode === "walking" ? 4.5 : mode === "driving" ? (routeKm > 50 ? 55 : 25) : (routeKm > 50 ? 50 : 25);
+  const buffer = mode === "transit" ? 15 : 5;
+  return Math.max(10, Math.ceil((routeKm / speed * 60 + buffer) / 5) * 5);
+}
 function applySuggestedOrder(dayNum) {
   const sug = daySuggestions[dayNum];
   if (!sug) return;
-  // 順番を反映するため 09:00 から1時間半おきの目安時刻を設定
+  // 09:00出発を基準に、移動・滞在・小休憩の目安を積み上げる
+  let cursor = 9 * 60;
+  const first = sug.ordered[0];
+  if (first?.fromOrigin && first.legKm !== null) cursor += estimateTravelMinutes(first.legKm) + 15;
   sug.ordered.forEach((item, idx) => {
-    const mins = 9 * 60 + idx * 90;
+    const stay = estimateStayMinutes(item);
+    const travelAfter = idx < sug.ordered.length - 1 ? estimateTravelMinutes(sug.ordered[idx + 1].legKm) : 0;
+    const mins = cursor;
     const hh = String(Math.floor(mins / 60) % 24).padStart(2, "0");
     const mm = String(mins % 60).padStart(2, "0");
-    plan[item.k] = { ...plan[item.k], day: String(dayNum), time: `${hh}:${mm}` };
+    plan[item.k] = { ...plan[item.k], day: String(dayNum), time: `${hh}:${mm}`, stay, travelAfter };
+    cursor += stay + travelAfter + (idx < sug.ordered.length - 1 ? 15 : 0);
   });
   savePlan();
   renderPlan();
-  showToast("提案した順番と目安時間をしおりに反映しました");
+  showToast("移動・滞在時間を加味した時間割を作りました");
 }
 
 function planDays() {
@@ -2955,7 +2861,7 @@ function renderPlan() {
         </li>`).join("")}
       </ol>
       <div class="route-suggestion-actions">
-        <button type="button" class="btn-action primary" data-apply-suggest="${g.d}">この順番を適用（目安時間も入力）</button>
+      <button type="button" class="btn-action primary" data-apply-suggest="${g.d}">移動・滞在時間で時間割を作る</button>
         <a class="btn-action" href="${routeUrl(sug.ordered[sug.ordered.length - 1].p + " " + sug.ordered[sug.ordered.length - 1].s, sug.ordered.slice(0, -1).slice(0, 9).map(x => x.p + " " + x.s))}" target="_blank" rel="noopener">Googleマップでこの順番を開く</a>
       </div>
     </div>` : "";
@@ -2977,7 +2883,7 @@ function renderPlan() {
           </div>`
         : "";
       return legLinks + `<div class="plan-row" data-key="${encodeURIComponent(i.k)}">
-      <strong>${esc(i.s)}（${esc(i.p)}）</strong>
+      <strong>${esc(i.s)}（${esc(i.p)}）<small class="plan-estimate">滞在 ${formatMins(i.stay || estimateStayMinutes(i))}${i.travelAfter ? ` · 次へ ${formatMins(i.travelAfter)}` : ""}</small></strong>
       <select data-f="day" aria-label="何日目">${[0,1,2,3,4,5,6,7].map(d => `<option value="${d}" ${d === i.day ? "selected" : ""}>${d ? d + "日目" : "日付未定"}</option>`).join("")}</select>
       <input data-f="time" type="time" aria-label="時間" value="${esc(i.time)}">
       <input data-f="memo" class="memo" type="text" aria-label="メモ" placeholder="メモ（予約、持ち物など）" value="${esc(i.memo)}">
@@ -3131,7 +3037,7 @@ function renderRecord() {
 
   const tilesHtml = jpTileLayout.map(([p, c, r]) => {
     const isVisited = visitedPrefSet.has(p);
-    const shortName = p.replace(/[都道府県]$/, "");
+    const shortName = p === "北海道" ? "北海道" : p.replace(/[都府県]$/, "");
     const vCnt = visitedCountByPref[p] || 0;
     const title = isVisited ? `${p}：行った（${vCnt}件）` : `${p}：まだ行っていない`;
     return `<button type="button" class="jp-tile ${isVisited ? "visited" : ""}" style="grid-column:${c + 1};grid-row:${r}" data-map-pref="${esc(p)}" title="${esc(title)}">${esc(shortName)}</button>`;
@@ -3139,6 +3045,7 @@ function renderRecord() {
 
   $("record").innerHTML = `<p style="font-size:16px;margin:0 0 6px"><strong>${prefs.length} / ${baseData.length}</strong> 都道府県を制覇（<strong>${rate}%</strong> ／ ${visited.size}スポット）</p>
     <div class="meter"><i style="width:${rate}%"></i></div>
+    <div class="conquest-actions"><button type="button" class="btn-action primary" id="conquestCardSaveBtn">🏆 制覇カードを画像保存</button><button type="button" class="btn-action" id="conquestCardShareBtn">画像を共有</button></div>
     <div class="jp-map-wrap">
       <div class="jp-map-legend">
         <span class="jp-legend-item"><span class="jp-legend-swatch visited"></span>行った県</span>
@@ -3148,6 +3055,9 @@ function renderRecord() {
       <div class="jp-tile-map">${tilesHtml}</div>
     </div>
     <p class="footnote">${prefs.length ? "制覇した都道府県：" + prefs.map(esc).join("、") : "まだ記録はありません。スポットカードの「行った？」ボタンを押すと記録されます。"}</p>`;
+
+  $("conquestCardSaveBtn").onclick = () => createConquestCard(false);
+  $("conquestCardShareBtn").onclick = () => createConquestCard(true);
 
   $("record").querySelectorAll("[data-map-pref]").forEach(btn => {
     btn.onclick = () => {
@@ -3164,6 +3074,56 @@ function renderRecord() {
       }, 150);
     };
   });
+}
+
+async function createConquestCard(share = false) {
+  const canvas = document.createElement("canvas"); canvas.width = 1200; canvas.height = 630;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return showToast("画像を作成できませんでした");
+  try { await document.fonts?.ready; } catch (e) {}
+  const visitedPrefs = new Set([...visited].map(k => splitKey(k)[0]).filter(p => baseData.some(x => x[1] === p)));
+  const count = visitedPrefs.size, percent = Math.round(count / baseData.length * 100);
+  const bg = ctx.createLinearGradient(0, 0, 1200, 630); bg.addColorStop(0, "#102e24"); bg.addColorStop(1, "#245844");
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 1200, 630);
+  ctx.fillStyle = "rgba(255,255,255,.05)"; ctx.beginPath(); ctx.arc(1090, 60, 200, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "rgba(255,255,255,.12)"; ctx.lineWidth = 2; ctx.strokeRect(24, 24, 1152, 582);
+  ctx.textAlign = "left"; ctx.fillStyle = "#a9d5bd"; ctx.font = '700 17px "Plus Jakarta Sans","Noto Sans JP",sans-serif';
+  ctx.fillText("TRAVEL ARCHIVE JAPAN", 72, 78);
+  ctx.fillStyle = "#ffffff"; ctx.font = '600 30px "Noto Serif JP",serif'; ctx.fillText("わたしの旅の記録", 72, 142);
+  ctx.fillStyle = "#f3c56d"; ctx.font = '700 82px "Plus Jakarta Sans","Noto Sans JP",sans-serif'; ctx.fillText(String(count), 68, 260);
+  ctx.fillStyle = "#ffffff"; ctx.font = '600 28px "Noto Sans JP",sans-serif'; ctx.fillText("/ 47 都道府県", 240, 250);
+  ctx.fillStyle = "#ffffff"; ctx.font = '700 34px "Noto Serif JP",serif'; ctx.fillText("制覇！", 72, 322);
+  ctx.fillStyle = "#c9e4d4"; ctx.font = '500 22px "Noto Sans JP",sans-serif'; ctx.fillText(`全国の${percent}%を訪問`, 74, 375);
+  ctx.fillStyle = "#ffffff"; ctx.font = '600 18px "Noto Sans JP",sans-serif'; ctx.fillText(`訪問スポット  ${visited.size}か所`, 74, 435);
+  ctx.fillStyle = "rgba(255,255,255,.66)"; ctx.font = '500 15px "Noto Sans JP",sans-serif'; ctx.fillText(new Date().toLocaleDateString("ja-JP") + " 時点", 74, 558);
+  ctx.textAlign = "center";
+  ctx.fillStyle = "#c9e4d4"; ctx.font = '700 14px "Plus Jakarta Sans","Noto Sans JP",sans-serif'; ctx.fillText("JAPAN TRAVEL MAP", 900, 112);
+  const cellW = 40, cellH = 29, gapX = 6, gapY = 7, mapX = 645, mapY = 145;
+  for (const [pref, col, row] of jpTileLayout) {
+    const x = mapX + col * (cellW + gapX), y = mapY + row * (cellH + gapY), yes = visitedPrefs.has(pref);
+    ctx.fillStyle = yes ? "#ff7757" : "rgba(255,255,255,.16)";
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(x, y, cellW, cellH, 7); else ctx.rect(x, y, cellW, cellH);
+    ctx.fill();
+    ctx.fillStyle = yes ? "#102e24" : "rgba(255,255,255,.72)";
+    ctx.font = '600 10px "Noto Sans JP",sans-serif';
+    ctx.fillText(pref === "北海道" ? "北海道" : pref.replace(/[都府県]$/, ""), x + cellW / 2, y + 19);
+  }
+  ctx.textAlign = "left"; ctx.fillStyle = "#ff7757"; ctx.fillRect(790, 580, 13, 13);
+  ctx.fillStyle = "rgba(255,255,255,.75)"; ctx.font = '500 13px "Noto Sans JP",sans-serif'; ctx.fillText("行った県", 811, 592);
+  const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+  if (!blob) return showToast("画像を保存できませんでした");
+  const now = new Date(), stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`, filename = `travel-conquest-${stamp}.png`;
+  if (share && typeof File !== "undefined" && navigator.canShare && navigator.share) {
+    const file = new File([blob], filename, { type: "image/png" });
+    if (navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ title: "わたしの旅の記録", text: `全国${count}/47都道府県を訪問しました！`, files: [file] }); return; }
+      catch (e) { if (e?.name === "AbortError") return; }
+    }
+  }
+  const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = filename; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1200);
+  showToast(share ? "共有に対応していないため、画像を保存しました" : "制覇カードを保存しました");
 }
 
 function renderSplit() {
@@ -3266,8 +3226,6 @@ $("navBudgetBtn").onclick = () => { switchView("money"); setTimeout(() => $("bud
 $("navPlanBtn").onclick = () => { switchView("list"); setTimeout(() => $("planSection").scrollIntoView({ behavior: "smooth" }), 250); };
 $("navSplitBtn").onclick = () => { switchView("money"); setTimeout(() => $("splitSection").scrollIntoView({ behavior: "smooth" }), 250); };
 $("navSearchBtn").onclick = openAllSearch;
-$("navBackupBtn").onclick = doExport;
-$("heroBackupBtn").onclick = doExport;
 $("allSearchToggle").onclick = openAllSearch;
 $("backFromExplore").onclick = () => switchView("home");
 $("backFromList").onclick = () => switchView("home");
@@ -3287,9 +3245,7 @@ $("originInput").onchange = () => {
 };
 
 $("exportBtn").onclick = doExport;
-$("exportBtnList").onclick = doExport;
 $("importFile").onchange = doImport;
-$("importFileList").onchange = doImport;
 
 $("selectAllVisibleBtn").onclick = () => {
   getVisibleSpots().forEach(({ p, s }) => chosen.add(keyOf(p, s)));
@@ -4116,12 +4072,17 @@ let painted = new Set(safeLoadJSON("travelMap", []));
 .trip-chips button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .trip-row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;font-size:13px}.trip-row input,.trip-row select{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px;max-width:100%}
 .trip-row label{display:grid;gap:4px}.trip-journey{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:14px 0;padding:10px 13px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700}.trip-journey b{color:#91a69d}
+.trip-origin-field{display:grid;gap:4px;max-width:480px;margin:10px 0;font-size:12px;font-weight:700}.trip-origin-field input{width:100%;font:inherit;font-weight:400;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#fff}
 .trip-archive-summary{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}.trip-archive-summary strong{font-family:"Noto Serif JP",serif}.trip-archive-summary span{font-size:12px;color:var(--muted)}
 .trip-memory-label{display:block;font-size:13px;font-weight:700;margin:13px 0 5px}.trip-memory{display:block;width:100%;min-height:82px;resize:vertical;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:13px;background:#fff}.trip-memory:focus{outline:2px solid rgba(26,71,56,.18);border-color:var(--accent)}.trip-memory-hint{font-size:11px;color:var(--muted);margin:5px 0 12px}
+.packing-box{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fbfaf7}.packing-heading h3{font-family:"Noto Serif JP",serif;font-size:17px;margin:0}.packing-heading p{font-size:11px;color:var(--muted);margin:2px 0 10px}.packing-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}.packing-tools label{font-size:12px;font-weight:700}.packing-tools select,.packing-tools input{font:inherit;font-size:13px;min-height:40px;padding:7px 10px;border:1px solid var(--line);border-radius:9px;background:#fff}.packing-tools input{flex:1 1 180px;min-width:0}.packing-list{display:grid;gap:6px;margin-top:12px}.packing-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid #e9e6de;border-radius:10px;background:#fff}.packing-item label{display:flex;align-items:center;gap:9px;min-width:0;font-size:13px}.packing-item label span{overflow-wrap:anywhere}.packing-item input{width:18px;height:18px;accent-color:var(--accent);flex:none}.packing-item input:checked+span{color:var(--muted);text-decoration:line-through}.packing-item button{border:0;background:transparent;color:var(--red);font:inherit;font-size:11px;cursor:pointer;padding:5px}.packing-empty{margin:0;color:var(--muted);font-size:12px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .trip-remove{border:0;background:none;color:#b23b32;font:inherit;font-size:12px;cursor:pointer;justify-self:start}
 .trip-visited{border:0;background:var(--accent-soft);color:var(--accent);font:inherit;font-size:12px;font-weight:700;cursor:pointer;padding:5px 9px;border-radius:999px;justify-self:start}.trip-visited.on{background:#dceee5}
 .trip-sum{border:2px solid var(--accent);border-radius:16px;padding:14px;margin-top:14px;display:grid;gap:6px;font-size:13px}.trip-sum b{font-size:19px}
 .trip-actual-label{display:grid;gap:5px;margin-top:8px;font-size:12px;font-weight:700}.trip-actual-label input{max-width:260px;width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font:inherit;font-weight:500}.trip-cost-diff{margin:0;font-size:12px;font-weight:700;color:var(--accent)}
+.plan-estimate{display:block;margin-top:3px;color:var(--muted);font-size:10px;font-weight:500}
+.shared-panel{max-width:850px;margin:30px auto;padding:clamp(20px,4vw,38px)}.shared-panel h1{font-family:"Noto Serif JP",serif;font-size:clamp(24px,4vw,36px);margin:5px 0}.shared-kind{font-size:12px;font-weight:700;color:var(--accent)}.shared-day{margin:18px 0 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:#fbfaf7}.shared-day h2{font-family:"Noto Serif JP",serif;font-size:17px;margin:0 0 7px}.shared-day p{margin:5px 0;font-size:13px}.shared-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.conquest-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.conquest-actions .btn-action{min-height:42px}
 @media(max-width:600px){.trip-journey{gap:6px;font-size:11px}.trip-journey b{font-size:10px}}
 </style>
 <script>
@@ -4143,13 +4104,13 @@ let painted = new Set(safeLoadJSON("travelMap", []));
   const isArchived = t => t.status === "record" || isPast(t);
   function use(t) {
     cur = t.id; plan = t.plan ||= {}; t.spots ||= [];
-    t.type ||= "旅行"; t.memo ||= ""; t.status ||= "plan";
+    t.type ||= "旅行"; t.memo ||= ""; t.status ||= "plan"; t.packing ||= [];
     daySuggestions = {};
     $("planTitle").value = t.title || ""; $("tripDate").value = t.date || "";
     $("tripType").value = t.type; $("tripMemo").value = t.memo;
   }
   planDays = function () {
-    const items = trip().spots.map(k => ({ k, p: splitKey(k)[0], s: splitKey(k)[1], day: Number(plan[k]?.day) || 0, time: plan[k]?.time || "", memo: plan[k]?.memo || "" }));
+    const items = trip().spots.map(k => ({ k, p: splitKey(k)[0], s: splitKey(k)[1], day: Number(plan[k]?.day) || 0, time: plan[k]?.time || "", memo: plan[k]?.memo || "", stay: Number(plan[k]?.stay) || 0, travelAfter: Number(plan[k]?.travelAfter) || 0 }));
     return [1, 2, 3, 4, 5, 6, 7, 0].map(d => ({ d, label: d ? d + "日目" : "日付未定",
       items: items.filter(i => i.day === d).sort((a, b) => (a.time || "99").localeCompare(b.time || "99")) })).filter(g => g.items.length);
   };
@@ -4171,6 +4132,7 @@ let painted = new Set(safeLoadJSON("travelMap", []));
   renderPlan = function () {
     baseRender();
     tabs();
+    renderPacking();
     if (!trip().spots.length) $("planBox").innerHTML = '<div class="empty">「＋ 行きたい場所を追加」から入れてください。</div>';
     $("planBox").querySelectorAll(".plan-row[data-key]").forEach(row => {
       const k = decodeURIComponent(row.dataset.key);
@@ -4184,6 +4146,33 @@ let painted = new Set(safeLoadJSON("travelMap", []));
       row.append(b);
     });
   };
+  function renderPacking() {
+    const items = trip().packing || [];
+    $("packingList").innerHTML = items.length ? items.map((item, i) => `<div class="packing-item"><label><input type="checkbox" data-packing-check="${i}" ${item.checked ? "checked" : ""}><span>${esc(item.text)}</span></label><button type="button" data-packing-remove="${i}" aria-label="${esc(item.text)}を削除">削除</button></div>`).join("") : '<p class="packing-empty">まだ持ち物がありません。テンプレートから追加できます。</p>';
+  }
+  $("packingAddTemplate").onclick = () => {
+    const name = $("packingTemplate").value, items = trip().packing ||= [];
+    const existing = new Set(items.map(x => x.text));
+    for (const text of packingTemplates[name] || []) if (!existing.has(text)) items.push({ text, checked: false });
+    save(); renderPacking(); showToast(`${name}の持ち物を追加しました`);
+  };
+  $("packingAddCustom").onclick = () => {
+    const text = $("packingCustomText").value.trim();
+    if (!text) return;
+    const items = trip().packing ||= [];
+    if (!items.some(x => x.text === text)) items.push({ text, checked: false });
+    $("packingCustomText").value = ""; save(); renderPacking();
+  };
+  $("packingCustomText").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("packingAddCustom").click(); } });
+  $("packingList").addEventListener("change", e => {
+    const cb = e.target.closest("[data-packing-check]"); if (!cb) return;
+    const item = trip().packing[Number(cb.dataset.packingCheck)]; if (item) item.checked = cb.checked;
+    save();
+  });
+  $("packingList").addEventListener("click", e => {
+    const btn = e.target.closest("[data-packing-remove]"); if (!btn) return;
+    trip().packing.splice(Number(btn.dataset.packingRemove), 1); save(); renderPacking();
+  });
   $("planBox").addEventListener("click", e => {
     const b = e.target.closest("[data-trip-visit]");
     if (!b) return;
@@ -4194,7 +4183,7 @@ let painted = new Set(safeLoadJSON("travelMap", []));
   $("tripTabs").onclick = e => {
     const b = e.target.closest("button");
     if (!b) return;
-    if (b.hasAttribute("data-new")) { const t = { id: newId(), title: "", date: "", type: "旅行", memo: "", status: "plan", spots: [], plan: {} }; trips.push(t); use(t); }
+    if (b.hasAttribute("data-new")) { const t = { id: newId(), title: "", date: "", type: "旅行", memo: "", status: "plan", spots: [], plan: {}, packing: [] }; trips.push(t); use(t); }
     else use(trips.find(t => t.id === b.dataset.trip));
     window.budgetTrip = null; save(); renderPlan(); renderBudget();
   };
@@ -4219,7 +4208,7 @@ let painted = new Set(safeLoadJSON("travelMap", []));
     if (confirming !== trip().id) { confirming = trip().id; btn.textContent = "もう一度押すと削除"; setTimeout(() => { confirming = null; btn.textContent = "このしおりを削除"; }, 3000); return; }
     confirming = null; btn.textContent = "このしおりを削除";
     trips = trips.filter(t => t.id !== trip().id);
-    if (!trips.length) trips = [{ id: newId(), title: "", date: "", type: "旅行", memo: "", status: "plan", spots: [], plan: {} }];
+    if (!trips.length) trips = [{ id: newId(), title: "", date: "", type: "旅行", memo: "", status: "plan", spots: [], plan: {}, packing: [] }];
     use(trips[0]); window.budgetTrip = null; save(); renderPlan(); renderBudget();
   };
   $("tripBudgetBtn").onclick = () => {
@@ -4269,7 +4258,7 @@ let painted = new Set(safeLoadJSON("travelMap", []));
   window.importTrips = d => {
     if (Array.isArray(d.trips)) d.trips.forEach(t => {
       if (!t || !Array.isArray(t.spots)) return;
-      const clean = { id: String(t.id || newId()), title: String(t.title || ""), date: String(t.date || ""), type: String(t.type || "旅行"), memo: String(t.memo || ""), actualCost: t.actualCost == null || t.actualCost === "" ? null : Math.max(0, Number(t.actualCost) || 0), status: t.status === "record" ? "record" : "plan", spots: t.spots.map(String).filter(k => k.includes("|")), plan: t.plan && typeof t.plan === "object" ? t.plan : {} };
+      const clean = { id: String(t.id || newId()), title: String(t.title || ""), date: String(t.date || ""), type: String(t.type || "旅行"), memo: String(t.memo || ""), actualCost: t.actualCost == null || t.actualCost === "" ? null : Math.max(0, Number(t.actualCost) || 0), packing: Array.isArray(t.packing) ? t.packing.map(x => ({ text: String(x.text || "").slice(0, 60), checked: !!x.checked })).filter(x => x.text) : [], status: t.status === "record" ? "record" : "plan", spots: t.spots.map(String).filter(k => k.includes("|")), plan: t.plan && typeof t.plan === "object" ? t.plan : {} };
       trips = trips.filter(x => x.id !== clean.id).concat(clean);
     });
     use(trip()); save(); setTimeout(renderPlan);
@@ -4277,7 +4266,7 @@ let painted = new Set(safeLoadJSON("travelMap", []));
   window.createGuideTrip = id => {
     const guide = regionalGuides.find(g => g.id === id);
     if (!guide) return;
-    const t = { id: newId(), title: guide.title, date: "", type: guide.days === 1 ? "日帰り" : "旅行", memo: "モデルコースから作成しました。日程や順番を旅に合わせて調整してください。", status: "plan", spots: [], plan: {} };
+    const t = { id: newId(), title: guide.title, date: "", type: guide.days === 1 ? "日帰り" : "旅行", memo: "モデルコースから作成しました。日程や順番を旅に合わせて調整してください。", status: "plan", spots: [], plan: {}, packing: [] };
     for (const day of guide.itinerary) for (const [pref, name, time] of day.stops) {
       const region = findRegionByPref(pref);
       if (!region) continue;
@@ -4292,6 +4281,35 @@ let painted = new Set(safeLoadJSON("travelMap", []));
     switchView("list"); renderPlan(); renderBudget();
     setTimeout(() => $("planSection").scrollIntoView({ behavior: "smooth", block: "start" }), 250);
     showToast("モデルコースからしおりを作りました");
+  };
+  window.importSharedPayload = payload => {
+    const raw = Array.isArray(payload?.spots) ? payload.spots.slice(0, 300) : [];
+    const spots = [], seen = new Set();
+    for (const item of raw) {
+      const pref = String(item.pref || ""), name = clean(String(item.name || "")).trim(), region = findRegionByPref(pref);
+      const k = keyOf(pref, name);
+      if (!region || !name || seen.has(k)) continue;
+      seen.add(k); spots.push({ pref, name, region, day: Math.min(7, Math.max(0, Number(item.day) || 0)), time: /^([01]\d|2[0-3]):[0-5]\d$/.test(item.time || "") ? item.time : "", stay: Math.min(480, Math.max(0, Number(item.stay) || 0)), travelAfter: Math.min(480, Math.max(0, Number(item.travelAfter) || 0)) });
+    }
+    if (!spots.length) return showToast("共有リンクに有効なスポットがありません");
+    for (const item of spots) {
+      if (!getCombinedData().some(x => x[1] === item.pref && x[2].includes(item.name)) && !customSpots.some(x => x.pref === item.pref && x.name === item.name)) customSpots.push({ region: item.region, pref: item.pref, name: item.name });
+      chosen.add(keyOf(item.pref, item.name));
+    }
+    if (payload.kind === "trip") {
+      const t = { id: newId(), title: clean(String(payload.title || "共有された旅")).slice(0, 100), date: /^\d{4}-\d{2}-\d{2}$/.test(payload.date || "") ? payload.date : "", type: clean(String(payload.type || "旅行")).slice(0, 30), memo: "", actualCost: null, status: "plan", spots: [], plan: {}, packing: Array.isArray(payload.packing) ? payload.packing.slice(0, 100).map(x => ({ text: clean(String(x)).slice(0, 60), checked: false })).filter(x => x.text) : [] };
+      for (const item of spots) {
+        const k = keyOf(item.pref, item.name); t.spots.push(k);
+        t.plan[k] = { day: String(item.day), time: item.time, stay: item.stay, travelAfter: item.travelAfter, memo: "" };
+      }
+      trips.push(t); use(t); save();
+    } else save();
+    try { localStorage.setItem("travelCustomSpots", JSON.stringify(customSpots)); localStorage.setItem("travelChosen", JSON.stringify([...chosen])); } catch (e) {}
+    window.budgetTrip = null;
+    window.resetSharedRoute?.(false);
+    switchView("list"); renderPlan(); renderBudget();
+    setTimeout(() => $(payload.kind === "trip" ? "planSection" : "listSection").scrollIntoView({ behavior: "smooth", block: "start" }), 250);
+    showToast(payload.kind === "trip" ? "共有されたしおりを保存しました" : "共有された行きたい場所を追加しました");
   };
   use(trip()); save(); renderPlan(); syncNights();
 })();
@@ -4351,17 +4369,140 @@ $("regionGuideDetail").addEventListener("click", async e => {
   }
 });
 $("backFromGuide").onclick = () => window.resetRegionalGuide(true);
+function bytesToUrlBase64(bytes) {
+  let binary = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+function urlBase64ToBytes(value) {
+  const base64 = value.replace(/-/g, "+").replace(/_/g, "/");
+  const binary = atob(base64 + "=".repeat((4 - base64.length % 4) % 4));
+  return Uint8Array.from(binary, c => c.charCodeAt(0));
+}
+async function readStreamBytes(stream, limit = 1000000) {
+  const reader = stream.getReader(), chunks = []; let total = 0;
+  while (true) {
+    const part = await reader.read();
+    if (part.done) break;
+    total += part.value.byteLength;
+    if (total > limit) { await reader.cancel(); throw new Error("share exceeds limit"); }
+    chunks.push(part.value);
+  }
+  const out = new Uint8Array(total); let offset = 0;
+  for (const chunk of chunks) { out.set(chunk, offset); offset += chunk.byteLength; }
+  return out;
+}
+async function encodeSharePayload(payload) {
+  const jsonBytes = new TextEncoder().encode(JSON.stringify(payload));
+  if ("CompressionStream" in window) {
+    try {
+      const stream = new Blob([jsonBytes]).stream().pipeThrough(new CompressionStream("gzip"));
+      return "g" + bytesToUrlBase64(new Uint8Array(await new Response(stream).arrayBuffer()));
+    } catch (e) {}
+  }
+  return "u" + bytesToUrlBase64(jsonBytes);
+}
+async function decodeSharePayload(token) {
+  if (!token || token.length > 12000) throw new Error("bad share length");
+  const method = token[0];
+  let bytes = urlBase64ToBytes(token.slice(1));
+  if (method === "g") {
+    if (!("DecompressionStream" in window)) throw new Error("gzip unsupported");
+    const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+    bytes = await readStreamBytes(stream);
+  } else if (method !== "u") throw new Error("unknown share format");
+  if (bytes.length > 1000000) throw new Error("share too large");
+  const payload = clean(JSON.parse(new TextDecoder().decode(bytes)));
+  if (!payload || !["trip", "wishlist"].includes(payload.kind) || !Array.isArray(payload.spots)) throw new Error("bad share data");
+  return payload;
+}
+async function makeShareUrl(payload) {
+  if (!/^https?:$/.test(location.protocol)) {
+    showToast("共有リンクは、Web公開したサイトから作成できます");
+    return null;
+  }
+  const token = await encodeSharePayload(payload);
+  const url = new URL(location.href); url.searchParams.delete("guide"); url.searchParams.delete("share"); url.searchParams.set("share", token); url.hash = "";
+  if (url.href.length > 7000) { showToast("共有リンクが長すぎます。行き先を少し減らしてください"); return null; }
+  return url.href;
+}
+async function sendShareLink(title, payload) {
+  const url = await makeShareUrl(payload); if (!url) return;
+  const text = `${title}の旅のしおりを共有します`;
+  if (navigator.share) {
+    try { await navigator.share({ title, text, url }); return; }
+    catch (e) { if (e?.name === "AbortError") return; }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast("共有リンクをコピーしました。LINEに貼り付けて送れます");
+  } catch (e) { window.prompt("このリンクをコピーしてLINEなどで共有してください", url); }
+}
+async function shareCurrentTrip() {
+  const t = window.trip?.();
+  if (!t?.spots?.length) return showToast("しおりに行き先を追加してください");
+  const spots = t.spots.map(k => {
+    const [pref, name] = splitKey(k), item = t.plan?.[k] || {};
+    return { pref, name, day: Number(item.day) || 0, time: /^([01]\d|2[0-3]):[0-5]\d$/.test(item.time || "") ? item.time : "", stay: Number(item.stay) || 0, travelAfter: Number(item.travelAfter) || 0 };
+  });
+  await sendShareLink(t.title || "旅", { v: 1, kind: "trip", title: t.title || "旅のしおり", date: t.date || "", type: t.type || "旅行", spots, packing: (t.packing || []).map(x => String(x.text || "")).filter(Boolean) });
+}
+async function shareWishlist() {
+  if (!chosen.size) return showToast("行きたい場所を選んでください");
+  const spots = [...chosen].map(k => { const [pref, name] = splitKey(k); return { pref, name }; });
+  await sendShareLink("行きたい場所リスト", { v: 1, kind: "wishlist", title: "行きたい場所リスト", spots });
+}
+let currentSharedPayload = null;
+function renderSharedPayload(payload) {
+  currentSharedPayload = payload;
+  const isTrip = payload.kind === "trip";
+  const title = clean(String(payload.title || (isTrip ? "共有されたしおり" : "共有された行きたいリスト")));
+  const groups = {};
+  for (const item of payload.spots.slice(0, 300)) {
+    const label = isTrip ? (Number(item.day) > 0 ? `${Number(item.day)}日目` : "日付未定") : item.pref;
+    (groups[label] ||= []).push(item);
+  }
+  const body = Object.entries(groups).map(([label, items]) => `<section class="shared-day"><h2>${esc(label)}</h2>${items.map(item => `<p>${isTrip && item.time ? `<strong>${esc(item.time)}</strong> ` : ""}${esc(item.name || "")}${isTrip ? ` <span>（${esc(item.pref || "")}）${Number(item.stay) ? ` · 滞在約${Math.round(Number(item.stay))}分` : ""}${Number(item.travelAfter) ? ` · 次の移動約${Math.round(Number(item.travelAfter))}分` : ""}</span>` : ""}</p>`).join("")}</section>`).join("");
+  const packing = isTrip && Array.isArray(payload.packing) && payload.packing.length ? `<section class="shared-day"><h2>持ち物</h2>${payload.packing.slice(0, 100).map(x => `<p>□ ${esc(String(x))}</p>`).join("")}</section>` : "";
+  $("sharedPanel").innerHTML = `<span class="shared-kind">${isTrip ? "共有された旅のしおり" : "共有された行きたい場所"}</span><h1>${esc(title)}</h1>${isTrip && payload.date ? `<p>${esc(payload.date)} · ${esc(payload.type || "旅行")}</p>` : ""}<p>このリンクに含まれる内容を確認して、自分の記録に追加できます。</p>${body}${packing}<p class="footnote">旅のメモ・実際の費用・持ち物のチェック状態は共有リンクに含まれません。</p><div class="shared-actions"><button type="button" class="btn-action primary" id="saveSharedBtn">${isTrip ? "自分のしおりに保存" : "行きたいリストに追加"}</button></div>`;
+  $("saveSharedBtn").onclick = () => window.importSharedPayload?.(currentSharedPayload);
+  switchView("shared");
+}
+async function openSharedLink(token) {
+  try { renderSharedPayload(await decodeSharePayload(token)); }
+  catch (e) {
+    currentSharedPayload = null;
+    $("sharedPanel").innerHTML = '<h1>共有リンクを開けませんでした</h1><p>リンクが途中で切れているか、形式が違うようです。</p>';
+    switchView("shared");
+  }
+}
+window.resetSharedRoute = (goHome = true) => {
+  const url = new URL(location.href); url.searchParams.delete("share");
+  history.replaceState({}, "", url.href); currentSharedPayload = null;
+  if (goHome) switchView("home");
+};
+$("shareTripBtn").onclick = shareCurrentTrip;
+$("shareWishlistBtn").onclick = shareWishlist;
+$("backFromShared").onclick = () => window.resetSharedRoute(true);
 window.addEventListener("popstate", () => {
-  const id = new URLSearchParams(location.search).get("guide");
-  if (id) openRegionalGuide(id, false);
+  const params = new URLSearchParams(location.search), share = params.get("share"), guide = params.get("guide");
+  if (share) openSharedLink(share);
+  else if (guide) openRegionalGuide(guide, false);
   else if (currentView === "guide") window.resetRegionalGuide(true);
+  else if (currentView === "shared") window.resetSharedRoute(true);
 });
-const initialGuideId = new URLSearchParams(location.search).get("guide");
-if (initialGuideId) openRegionalGuide(initialGuideId, false);
+const initialParams = new URLSearchParams(location.search);
+if (initialParams.has("share")) openSharedLink(initialParams.get("share"));
+else if (initialParams.has("guide")) openRegionalGuide(initialParams.get("guide"), false);
 </script>
 <style id="mobile-readability">
 @media(max-width:760px){
   .container{padding-left:16px;padding-right:16px}
+  .nav{left:0;right:0;top:0;margin:0;padding:6px 8px;border-radius:0;justify-content:center}
+  .nav-brand{display:none}
+  .nav-links{display:flex!important;flex-wrap:nowrap;justify-content:flex-start;gap:4px;width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-link,.nav-pill{flex:none;white-space:nowrap;font-size:11px;padding:6px 9px}
   .region-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .region-guide-card{padding:13px;min-height:175px}
   .region-guide-card h3{font-size:15px}
@@ -4376,6 +4517,7 @@ if (initialGuideId) openRegionalGuide(initialGuideId, false);
   .plan-row strong,.plan-row .memo{grid-column:1/-1}
   .trip-row{align-items:stretch}
   .trip-row input,.trip-row select{min-height:42px}
+  .packing-tools select,.packing-tools button,.packing-tools input{min-height:44px}
   .guide-detail-actions button{flex:1 1 100%}
 }
 @media(max-width:520px){
@@ -4384,11 +4526,13 @@ if (initialGuideId) openRegionalGuide(initialGuideId, false);
   .b-form{grid-template-columns:1fr}
   .roulette-controls .field{flex-basis:100%}
   .trip-row label,#tripAdd{flex:1 1 100%;width:100%}
+  .trip-origin-field{max-width:none}
   .trip-journey{justify-content:center;text-align:center}
   .welcome-actions .btn-welcome{width:100%;justify-content:center}
   .actions .btn-action{flex:1 1 100%;justify-content:center;min-height:44px}
   .region-guide-detail{padding:22px 16px;margin-top:12px}
   .region-guide-detail .guide-summary{font-size:14px}
+  .nav-link,.nav-pill{font-size:10.5px;padding:6px 8px}
 }
 </style>
 </body>
