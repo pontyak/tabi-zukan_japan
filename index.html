@@ -1408,10 +1408,11 @@ body{font-family:"Zen Kaku Gothic New",system-ui,sans-serif;background:radial-gr
       <div class="section-head"><div>
         <span class="sec-en sans-en">START WITH A SAMPLE TRIP</span>
         <h2 class="sec-title serif">地域別のモデルコースから始める</h2>
-        <p class="sec-sub">日帰り・1泊2日の見本を選ぶと、スポット入りのしおりができます。行き先や順番はあとから自由に変更できます。</p>
+        <p class="sec-sub">まずはおすすめ3コースを表示。夕方の寄り道と、宿・現地費用の目安も見ながら選べます。</p>
       </div></div>
       <div class="region-guide-grid" id="regionGuideGrid"></div>
-      <p class="footnote">モデルコースは計画のたたき台です。移動時間・営業日・予約情報は、出発前に公式情報をご確認ください。</p>
+      <div class="guide-more-wrap"><button type="button" class="chip-btn" id="guideMoreBtn" aria-expanded="false">ほかの5コースを見る</button></div>
+      <p class="footnote">費用は1人あたりの概算です。宿は2名1室を想定し、航空券・新幹線など目的地までの費用は含みません。日程・季節・予約時期で変わります。営業時間や交通手段も出発前にご確認ください。</p>
     </section>
 
     
@@ -1952,14 +1953,14 @@ const prefCoords = {
 };
 
 const regionalGuides = [
-  { id:"hokkaido", region:"北海道", title:"札幌・小樽 1泊2日", days:2, summary:"札幌の街歩きと、小樽の港町を楽しむ見本コース。", itinerary:[{day:1,stops:[["北海道","札幌市時計台","10:00"],["北海道","大通公園","13:00"]]},{day:2,stops:[["北海道","小樽運河","10:00"],["北海道","堺町通り","13:00"]]}] },
-  { id:"tohoku", region:"東北", title:"仙台・松島 1泊2日", days:2, summary:"仙台の歴史スポットから松島の景色へ向かう見本コース。", itinerary:[{day:1,stops:[["宮城県","仙台城跡","10:00"],["宮城県","瑞鳳殿","13:00"]]},{day:2,stops:[["宮城県","松島海岸","10:00"],["宮城県","瑞巌寺","13:00"]]}] },
-  { id:"kanto", region:"関東", title:"鎌倉 日帰り", days:1, summary:"寺社と街歩きを組み合わせた鎌倉の見本コース。", itinerary:[{day:1,stops:[["神奈川県","高徳院（鎌倉大仏）","10:00"],["神奈川県","鶴岡八幡宮","13:00"],["神奈川県","小町通り","15:00"]]}] },
-  { id:"chubu", region:"中部", title:"金沢 日帰り", days:1, summary:"庭園、城跡、茶屋街をめぐる金沢の見本コース。", itinerary:[{day:1,stops:[["石川県","兼六園","10:00"],["石川県","金沢城公園","13:00"],["石川県","ひがし茶屋街","15:00"]]}] },
-  { id:"kansai", region:"近畿", title:"京都 1泊2日", days:2, summary:"東山の寺社と、京都市内の街歩きを楽しむ見本コース。", itinerary:[{day:1,stops:[["京都府","清水寺","10:00"],["京都府","錦市場","13:00"]]},{day:2,stops:[["京都府","伏見稲荷大社","09:00"],["京都府","嵐山","13:00"]]}] },
-  { id:"chugoku", region:"中国", title:"広島・宮島 1泊2日", days:2, summary:"広島市内の平和学習と、宮島の景色を組み合わせた見本コース。", itinerary:[{day:1,stops:[["広島県","平和記念公園","10:00"],["広島県","原爆ドーム","13:00"]]},{day:2,stops:[["広島県","厳島神社","10:00"]]}] },
-  { id:"shikoku", region:"四国", title:"高松・琴平 日帰り", days:1, summary:"高松の庭園と琴平の参道をめぐる見本コース。", itinerary:[{day:1,stops:[["香川県","栗林公園","09:30"],["香川県","金刀比羅宮","13:00"]]}] },
-  { id:"kyushu", region:"九州・沖縄", title:"福岡・太宰府 日帰り", days:1, summary:"福岡市内と太宰府を組み合わせた見本コース。", itinerary:[{day:1,stops:[["福岡県","大濠公園","09:30"],["福岡県","太宰府天満宮","13:00"],["福岡県","櫛田神社","16:00"]]}] }
+  { id:"hokkaido", featured:true, region:"北海道", title:"札幌・小樽 1泊2日", days:2, summary:"札幌の街歩きに夜景を添えて、小樽では廃線跡の散歩と港町の夕景まで楽しむコース。", budget:{total:"約1.8万〜4万円 / 人",hotel:"約1.2万〜4万円 / 室（2名1室）",transport:"約2,500〜4,000円",food:"約7,000〜12,000円",admission:"約1,500〜3,600円"}, itinerary:[{day:1,stops:[["北海道","札幌市時計台","10:00","短時間で見学。周辺の街歩きと組み合わせます。"],["北海道","二条市場","11:30","海鮮ランチの候補。混雑時は時間に余裕を。"],["北海道","大通公園","13:30","テレビ塔や中心部を歩いて回ります。"],["北海道","狸小路商店街","15:30","おやつ・買い物休憩に。"],["北海道","旭山記念公園","18:00","夕景・夜景候補。季節で日没が変わるため時間調整。帰りのバスも確認。"]]},{day:2,stops:[["北海道","堺町通り","10:30","店を見ながらゆっくり散策。"],["北海道","小樽オルゴール堂","12:00","堺町通り周辺で立ち寄り。"],["北海道","旧国鉄手宮線","14:30","廃線跡の散策路。中心街の定番から少し外れた寄り道。"],["北海道","小樽運河","16:30","夕暮れの景色を見てから札幌へ戻ります。日没時刻で調整。"]]}] },
+  { id:"tohoku", region:"東北", title:"仙台・松島 1泊2日", days:2, summary:"仙台城跡から市街の灯りへ。松島では寺社と海辺の小さな名所を歩きます。", budget:{total:"約2万〜4.5万円 / 人",hotel:"約1.4万〜3.2万円 / 室（2名1室）",transport:"約3,000〜5,000円",food:"約8,000〜12,000円",admission:"約1,500〜3,000円"}, itinerary:[{day:1,stops:[["宮城県","瑞鳳殿","10:00","杉木立の中にある伊達家ゆかりの霊屋。"],["宮城県","仙台城跡","12:00","市街を見渡す高台。"],["宮城県","定禅寺通","15:30","並木道を散策。季節のイベントも確認。"],["宮城県","AER 展望テラス","18:00","仙台駅前で夜景を眺める寄り道。営業時間を事前確認。"]]},{day:2,stops:[["宮城県","瑞巌寺","09:30","朝のうちにゆっくり参拝。"],["宮城県","五大堂","11:00","海に近い小さなお堂。足元に注意。"],["宮城県","松島湾","13:00","遊覧船は運航状況と所要時間を確認。"],["宮城県","観瀾亭","15:00","海を眺めながら休憩できる歴史ある茶室。"]]}] },
+  { id:"kanto", featured:true, region:"関東", title:"鎌倉 日帰り", days:1, summary:"寺社と小町通りを歩き、最後は稲村ヶ崎で海に沈む夕日を眺めるコース。", budget:{total:"約7,000〜1.6万円 / 人",hotel:"日帰り（宿泊なし）",transport:"約2,000〜4,000円",food:"約3,000〜6,000円",admission:"約1,000〜5,000円"}, itinerary:[{day:1,stops:[["神奈川県","鶴岡八幡宮","09:30","朝の参拝からスタート。"],["神奈川県","小町通り","11:00","食べ歩きは昼食時間も含めて。"],["神奈川県","高徳院（鎌倉大仏）","13:30","長谷エリアへ移動。"],["神奈川県","極楽寺","15:00","人通りが落ち着いた小さなお寺に寄り道。"],["神奈川県","稲村ヶ崎","16:30","夕景スポット。季節に合わせて到着時刻を調整。"]]}] },
+  { id:"chubu", region:"中部", title:"金沢 日帰り", days:1, summary:"兼六園と茶屋街をめぐり、夕方は観光客が比較的少ないにし茶屋街へ。", budget:{total:"約8,000〜1.8万円 / 人",hotel:"日帰り（宿泊なし）",transport:"約1,500〜3,000円",food:"約4,000〜7,000円",admission:"約1,500〜3,000円"}, itinerary:[{day:1,stops:[["石川県","兼六園","09:00","朝の庭園をゆっくり散策。"],["石川県","金沢城公園","11:00","兼六園から徒歩で移動。"],["石川県","近江町市場","12:30","昼食と市場散策。"],["石川県","ひがし茶屋街","14:30","浅野川沿いも合わせて歩きます。"],["石川県","にし茶屋街","17:00","夕暮れの町並みを楽しむ、少し落ち着いた寄り道。"]]}] },
+  { id:"kansai", featured:true, region:"近畿", title:"京都 東山・伏見 1泊2日", days:2, summary:"清水寺から祇園の夜へ。2日目は伏見の酒蔵街も歩く、エリアをしぼった京都旅。", budget:{total:"約2.3万〜4.8万円 / 人",hotel:"約1.6万〜4万円 / 室（2名1室）",transport:"約2,000〜4,000円",food:"約8,000〜13,000円",admission:"約2,000〜6,000円"}, itinerary:[{day:1,stops:[["京都府","清水寺","09:00","朝の時間帯に訪れて混雑を避けます。"],["京都府","二年坂・三年坂","11:00","坂道と町家の通りを散策。"],["京都府","八坂神社","16:00","夕方から夜の参拝にも。"],["京都府","祇園白川","18:00","灯りがともる川沿いを散歩。静かに景色を楽しみます。"]]},{day:2,stops:[["京都府","伏見稲荷大社","08:00","朝早めに参拝。山道は体力に合わせて。"],["京都府","錦市場","12:00","昼食・買い物休憩。"],["京都府","伏見の酒蔵街","15:00","運河沿いの町並みを歩く寄り道。施設は営業時間を確認。"]]}] },
+  { id:"chugoku", region:"中国", title:"広島・宮島 1泊2日", days:2, summary:"平和記念公園をじっくり訪れ、宮島では大聖院まで足をのばすコース。", budget:{total:"約2.5万〜5万円 / 人",hotel:"約1.4万〜3.5万円 / 室（2名1室）",transport:"約3,000〜6,000円",food:"約8,000〜14,000円",admission:"約3,000〜8,000円"}, itinerary:[{day:1,stops:[["広島県","平和記念公園","10:00","資料館を含めて時間に余裕を取ります。"],["広島県","原爆ドーム","13:30","公園内を歩いて見学。"],["広島県","おりづるタワー","16:00","展望台から夕景を眺める候補。料金・営業時間を確認。"],["広島県","本通商店街","18:30","夕食はお好み焼きなどを楽しみます。"]]},{day:2,stops:[["広島県","厳島神社","09:30","潮位で景色が変わるため当日の潮見表も確認。"],["広島県","大聖院","11:30","表参道から少し外れた寺院へ寄り道。"],["広島県","宮島表参道商店街","14:00","昼食と買い物。"],["広島県","宮島ロープウエー","15:30","天候・運行状況がよければ弥山方面へ。"]]}] },
+  { id:"shikoku", region:"四国", title:"高松・琴平 1泊2日", days:2, summary:"高松の庭園と倉庫街、屋島の夜景を楽しみ、翌日はこんぴらさんへ。", budget:{total:"約2万〜4.2万円 / 人",hotel:"約1.2万〜3万円 / 室（2名1室）",transport:"約3,000〜6,000円",food:"約7,000〜12,000円",admission:"約1,000〜5,000円"}, itinerary:[{day:1,stops:[["香川県","栗林公園","09:00","庭園散策は1.5〜2時間ほど見込みます。"],["香川県","北浜alley","13:00","倉庫を活用した店が並ぶ、港近くの寄り道。"],["香川県","屋島","17:30","夕景・夜景候補。山上への移動手段と帰りの便を確認。"]]},{day:2,stops:[["香川県","金刀比羅宮","09:00","石段が多いので、歩きやすい靴で。"],["香川県","琴平の町並み","13:30","参拝後は門前町で昼食・休憩。"]]}] },
+  { id:"kyushu", region:"九州・沖縄", title:"福岡・太宰府 日帰り", days:1, summary:"太宰府から福岡市内へ。城跡の夕景と中洲の川沿いまで楽しむコース。", budget:{total:"約8,000〜2万円 / 人",hotel:"日帰り（宿泊なし）",transport:"約2,000〜4,000円",food:"約4,000〜8,000円",admission:"約1,000〜3,000円"}, itinerary:[{day:1,stops:[["福岡県","太宰府天満宮","09:30","参道の店も見ながら参拝。"],["福岡県","九州国立博物館","11:30","展示内容と開館日を確認。"],["福岡県","大濠公園","14:30","福岡市内へ戻って水辺を散歩。"],["福岡県","福岡城跡（舞鶴公園）","16:00","石垣や広場を歩く、中心部近くの寄り道。"],["福岡県","中洲・那珂川沿い","19:00","夜の川沿いと屋台の雰囲気を楽しみます。"]]}] }
 ];
 const packingTemplates = {
   "基本セット":["財布・身分証","スマートフォン","充電器","常備薬","ハンカチ・ティッシュ"],
@@ -4049,11 +4050,14 @@ let painted = new Set(safeLoadJSON("travelMap", []));
 })();
 </script>
 <style>
-.region-guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.region-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .region-guide-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:190px;padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow-sm)}
+.region-guide-card[hidden]{display:none}
 .region-guide-card .guide-region{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--accent)}
 .region-guide-card h3{font-family:"Noto Serif JP",serif;font-size:17px;line-height:1.4;margin:0;color:var(--ink)}
 .region-guide-card p{font-size:12px;line-height:1.65;color:var(--muted);margin:0;flex:1}
+.guide-budget-chip{font-size:11px;color:var(--accent);line-height:1.5}
+.guide-more-wrap{display:flex;justify-content:center;margin-top:16px}
 .guide-card-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
 .guide-card-actions button,.guide-card-actions a{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font:inherit;font-size:12px;font-weight:700;min-height:40px;padding:7px 11px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--accent);cursor:pointer}
 .guide-card-actions button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
@@ -4061,9 +4065,18 @@ let painted = new Set(safeLoadJSON("travelMap", []));
 .region-guide-detail .guide-kicker{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--accent)}
 .region-guide-detail h1{font-family:"Noto Serif JP",serif;font-size:clamp(28px,5vw,42px);line-height:1.3;margin:8px 0 10px}
 .region-guide-detail .guide-summary{font-size:15px;color:var(--muted);line-height:1.8}
+.guide-budget{display:grid;grid-template-columns:minmax(160px,.8fr) 1.2fr;gap:16px;margin-top:24px;padding:18px;border:1px solid #dbe8df;border-radius:16px;background:#f4f8f5}
+.guide-budget h2{font-family:"Noto Serif JP",serif;font-size:18px;margin:3px 0 5px}
+.guide-budget-total{font-size:17px;color:var(--accent)}
+.guide-budget-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px}
+.guide-budget-grid p{display:grid;gap:3px;margin:0;padding:9px 10px;border:1px solid #e2eae4;border-radius:10px;background:#fff}
+.guide-budget-grid span{font-size:10px;color:var(--muted)}
+.guide-budget-grid strong{font-size:12px;color:var(--ink)}
+.guide-budget>small{grid-column:1/-1;color:var(--muted);font-size:10px;line-height:1.6}
 .guide-day{margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fbfaf7}
 .guide-day h2{font-family:"Noto Serif JP",serif;font-size:19px;margin:0 0 10px}
 .guide-day ol{margin:0;padding-left:23px}.guide-day li{padding:5px 0;font-size:14px}
+.guide-stop-note{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.6}
 .guide-detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .guide-detail-actions button{min-height:46px}
 .trip-group{font-size:12px;font-weight:700;color:var(--muted);margin:0 0 6px}
@@ -4266,14 +4279,14 @@ let painted = new Set(safeLoadJSON("travelMap", []));
   window.createGuideTrip = id => {
     const guide = regionalGuides.find(g => g.id === id);
     if (!guide) return;
-    const t = { id: newId(), title: guide.title, date: "", type: guide.days === 1 ? "日帰り" : "旅行", memo: "モデルコースから作成しました。日程や順番を旅に合わせて調整してください。", status: "plan", spots: [], plan: {}, packing: [] };
-    for (const day of guide.itinerary) for (const [pref, name, time] of day.stops) {
+    const t = { id: newId(), title: guide.title, date: "", type: guide.days === 1 ? "日帰り" : "旅行", memo: `モデルコースから作成しました。予算目安 ${guide.budget.total}、宿泊 ${guide.budget.hotel}。日程や順番は旅に合わせて調整してください。`, status: "plan", spots: [], plan: {}, packing: [] };
+    for (const day of guide.itinerary) for (const [pref, name, time, note] of day.stops) {
       const region = findRegionByPref(pref);
       if (!region) continue;
       const exists = getCombinedData().some(x => x[1] === pref && x[2].includes(name));
       if (!exists && !customSpots.some(x => x.pref === pref && x.name === name)) customSpots.push({ region, pref, name });
       const k = keyOf(pref, name);
-      chosen.add(k); t.spots.push(k); t.plan[k] = { day: String(day.day), time, memo: "モデルコース" };
+      chosen.add(k); t.spots.push(k); t.plan[k] = { day: String(day.day), time, memo: note || "モデルコース" };
     }
     trips.push(t); use(t); window.budgetTrip = null; save();
     try { localStorage.setItem("travelCustomSpots", JSON.stringify(customSpots)); localStorage.setItem("travelChosen", JSON.stringify([...chosen])); } catch (e) {}
@@ -4323,13 +4336,19 @@ const siteMetaBase = {
   ogUrl: document.querySelector('meta[property="og:url"]')?.content || location.href
 };
 function renderRegionalGuideCards() {
-  $("regionGuideGrid").innerHTML = regionalGuides.map(g => `<article class="region-guide-card"><span class="guide-region">${esc(g.region)} · ${g.days === 1 ? "日帰り" : "1泊2日"}</span><h3>${esc(g.title)}</h3><p>${esc(g.summary)}</p><div class="guide-card-actions"><a href="?guide=${encodeURIComponent(g.id)}" data-guide-open="${esc(g.id)}">コースを見る</a><button type="button" class="primary" data-guide-start="${esc(g.id)}">この見本で始める</button></div></article>`).join("");
+  const ordered = [...regionalGuides.filter(g => g.featured), ...regionalGuides.filter(g => !g.featured)];
+  $("regionGuideGrid").innerHTML = ordered.map(g => `<article class="region-guide-card" ${g.featured ? "" : "data-guide-extra hidden"}><span class="guide-region">${esc(g.region)} · ${g.days === 1 ? "日帰り" : "1泊2日"}</span><h3>${esc(g.title)}</h3><p>${esc(g.summary)}</p><strong class="guide-budget-chip">予算目安 ${esc(g.budget.total)}</strong><div class="guide-card-actions"><a href="?guide=${encodeURIComponent(g.id)}" data-guide-open="${esc(g.id)}">コースを見る</a><button type="button" class="primary" data-guide-start="${esc(g.id)}">このコースで始める</button></div></article>`).join("");
+  const extraCount = ordered.length - ordered.filter(g => g.featured).length;
+  const more = $("guideMoreBtn");
+  more.hidden = extraCount <= 0;
+  more.textContent = `ほかの${extraCount}コースを見る`;
 }
 function openRegionalGuide(id, push = true) {
   const guide = regionalGuides.find(g => g.id === id);
   if (!guide) return false;
-  const days = guide.itinerary.map(day => `<section class="guide-day"><h2>${day.day}日目</h2><ol>${day.stops.map(([pref, name, time]) => `<li>${time ? `<strong>${esc(time)}</strong> ` : ""}${esc(name)}（${esc(pref)}）</li>`).join("")}</ol></section>`).join("");
-  $("regionGuideDetail").innerHTML = `<span class="guide-kicker">${esc(guide.region)} · ${guide.days === 1 ? "日帰りモデルコース" : "1泊2日モデルコース"}</span><h1>${esc(guide.title)}</h1><p class="guide-summary">${esc(guide.summary)} スポットの順番や日程は、作成後にしおりで変更できます。</p>${days}<p class="footnote">移動時間や営業状況は季節・交通手段で変わります。訪問前に各施設の公式情報をご確認ください。</p><div class="guide-detail-actions"><button type="button" class="btn-action primary" data-guide-start="${esc(guide.id)}">このモデルコースでしおりを作る</button><button type="button" class="btn-action" id="guideShareBtn">このコースのURLをコピー</button></div>`;
+  const days = guide.itinerary.map(day => `<section class="guide-day"><h2>${day.day}日目</h2><ol>${day.stops.map(([pref, name, time, note]) => `<li>${time ? `<strong>${esc(time)}</strong> ` : ""}${esc(name)}（${esc(pref)}）${note ? `<small class="guide-stop-note">${esc(note)}</small>` : ""}</li>`).join("")}</ol></section>`).join("");
+  const budget = `<section class="guide-budget"><div><span class="guide-region">BUDGET ESTIMATE</span><h2>費用の目安</h2><strong class="guide-budget-total">${esc(guide.budget.total)}</strong></div><div class="guide-budget-grid"><p><span>宿泊</span><strong>${esc(guide.budget.hotel)}</strong></p><p><span>現地交通</span><strong>${esc(guide.budget.transport)}</strong></p><p><span>食事</span><strong>${esc(guide.budget.food)}</strong></p><p><span>観光・入場</span><strong>${esc(guide.budget.admission)}</strong></p></div><small>航空券・新幹線など目的地までの費用、おみやげ代は別です。宿泊を含むコースは2名1室で計算しています。</small></section>`;
+  $("regionGuideDetail").innerHTML = `<span class="guide-kicker">${esc(guide.region)} · ${guide.days === 1 ? "日帰りモデルコース" : "1泊2日モデルコース"}</span><h1>${esc(guide.title)}</h1><p class="guide-summary">${esc(guide.summary)} スポットの順番や日程は、作成後にしおりで変更できます。</p>${budget}${days}<p class="footnote">費用・移動時間は計画用の目安です。宿泊料金、営業日、交通手段、日没時刻は季節や予約時期で変わるため、出発前に公式情報をご確認ください。</p><div class="guide-detail-actions"><button type="button" class="btn-action primary" data-guide-start="${esc(guide.id)}">このコースでしおりを作る</button><button type="button" class="btn-action" id="guideShareBtn">このコースのURLをコピー</button></div>`;
   const url = new URL(location.href); url.searchParams.set("guide", guide.id);
   document.title = `${guide.title}｜${guide.region}の旅モデルコース｜TRAVEL ARCHIVE JAPAN`;
   const desc = `${guide.summary} ${guide.days === 1 ? "日帰り" : "1泊2日"}の見本から旅のしおりを作れます。`;
@@ -4358,6 +4377,12 @@ $("regionGuideGrid").addEventListener("click", e => {
   const open = e.target.closest("[data-guide-open]"), start = e.target.closest("[data-guide-start]");
   if (open) { e.preventDefault(); openRegionalGuide(open.dataset.guideOpen); }
   if (start) window.createGuideTrip(start.dataset.guideStart);
+});
+$("guideMoreBtn").addEventListener("click", e => {
+  const button = e.currentTarget, expanded = button.getAttribute("aria-expanded") !== "true";
+  document.querySelectorAll("[data-guide-extra]").forEach(card => { card.hidden = !expanded; });
+  button.setAttribute("aria-expanded", String(expanded));
+  button.textContent = expanded ? "おすすめ3コースだけ表示" : `ほかの${regionalGuides.length - regionalGuides.filter(g => g.featured).length}コースを見る`;
 });
 $("regionGuideDetail").addEventListener("click", async e => {
   const start = e.target.closest("[data-guide-start]");
@@ -4519,6 +4544,8 @@ else if (initialParams.has("guide")) openRegionalGuide(initialParams.get("guide"
   .trip-row input,.trip-row select{min-height:42px}
   .packing-tools select,.packing-tools button,.packing-tools input{min-height:44px}
   .guide-detail-actions button{flex:1 1 100%}
+  .guide-budget{grid-template-columns:1fr;padding:14px}
+  .guide-budget>small{grid-column:auto}
 }
 @media(max-width:520px){
   .region-guide-grid{grid-template-columns:1fr}
